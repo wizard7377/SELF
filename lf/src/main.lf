@@ -1,0 +1,165 @@
+%prose markdown
+# The syntax of SELF
+%scope lf %{
+
+  ## Names
+  Names of variables, types, and kinds.
+  %sort name %.
+
+  ## Expressions
+  The expressions of SELF.
+  Unlike in the original Canonical LF, SELF does not distinguish syntactically between heads and tails
+
+  %sort mexp %.
+  Monomorphic expressions.
+  Sans the distinction mentioned above, the only change is requiring that the type of a lambda abstraction be given
+
+  %sort pexp %.
+  Polymorphic expressions.
+  The only addition of polymorphic expressions is the addition of $\Lambda \kappa . e$.
+
+  ## Types
+  The types of SELF.
+  The only change from the original Canonical LF is that SELF does not distinguish syntactically between heads and tails.
+
+  %sort mtyp %.
+  Monomorphic types.
+  No distinction between this and LF
+  %sort ptyp %.
+  Polymorphic types.
+  The only addition is the addition of $\forall \kappa . A$.
+
+  %sort kind %.
+  The largest change, $\Pi$ at the kind level is replaced by $\implies$, which is not dependent
+
+  ## Contexts
+
+  %sort ctxi %.
+  Contexts items of SELF.
+
+  %sort ctx %.
+  Contexts of SELF.
+
+  %scope name %{
+    %term zero name %.
+    The most recent name
+
+    %term succ %pi name %-> name %.
+    The next most recent name
+
+  %}
+
+  %scope mexp %{
+    %term tm %pi name %-> mexp %.
+    %term lam
+        %pi mtyp
+        %-> mexp
+        %-> mexp
+    %.
+    Lambda abstraction.
+
+    %term app
+        %pi mexp
+        %-> mexp
+        %-> mexp
+    %.
+    Application.
+  %}
+
+  %scope pexp %{
+    %term fun
+        %pi mtyp
+        %-> pexp
+        %-> pexp
+    %.
+    Functors (polymorphic functions).
+
+    %term just
+        %pi mexp
+        %-> pexp
+    %.
+    Make a monomorphic expression into a polymorphic expression.
+
+  %}
+
+  %scope mtyp %{
+    %term pi
+        %pi mtyp
+        %-> mtyp
+        %-> mtyp
+        %.
+
+    %term spc
+        %pi mtyp
+        %-> mexp
+        %-> mtyp
+        %.
+
+    %term ty %pi name %-> mtyp %.
+  %}
+
+  %scope ptyp %{
+    %term forall
+        %pi kind
+        %-> ptyp
+        %-> ptyp
+        %.
+
+    %term lift
+        %pi mtyp
+        %-> ptyp
+        %.
+  %}
+
+  %scope kind %{
+    %term set kind
+    %term arrow
+        %pi mtyp
+        %-> kind
+        %-> kind
+        %.
+  %}
+
+  %scope ctxi %{
+    %term term
+        %pi mtyp
+        %-> ctxi
+        %.
+    %term sort
+        %pi mtyp
+        %-> ctxi
+        %.
+
+%}
+%scope ctx %{
+    %term nil ctx
+    %term cons
+        %pi ctxi
+        %-> ctx
+        %-> ctx
+        %.
+  %}
+
+%scope arity %{
+  %sort arity %.
+  %term omega arity %.
+  %term arrow %pi arity %-> arity %-> arity %.
+
+    %sort erase {_ mtyp} {_ arity} %.
+    Erasure of types to simple types
+
+    %term erase/const
+        {N name}
+        erase N omega
+        %.
+    %term erase/pi
+        {(T U) mtyp}
+        {(A B) arity}
+        %if erase T A
+        %-> erase U B
+        %-> erase (%(mtyp pi) T U) (arrow A B)
+
+    %term
+  %}
+
+  %}

@@ -1,0 +1,5 @@
+[[group]]
+name = "self"
+main = "src/main.lf"
+src = ["src"]
+dependencies = []

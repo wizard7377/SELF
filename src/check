@@ -1,0 +1,2 @@
+#!/usr/bin/bash
+swipl -s "$PWD/test.pl" -g halt

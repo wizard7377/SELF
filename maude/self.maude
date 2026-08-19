@@ -1,0 +1,69 @@
+fmod NAME is 
+    sort Name .
+    op z : -> Name [ctor] . --- Zero
+    op s : Name -> Name [ctor] . --- Successor
+    op _+_ : Name Name -> Name [assoc comm] . --- Addition
+    eq z + N:Name = N:Name .
+    eq s(N:Name) + M:Name = s(N:Name + M:Name) .
+endfm
+    
+fmod SYNTAX is 
+    pr NAME .
+    sorts Expr Type Kind Ctx1 Ctx .
+    subsort Type Kind < Ctx1 < Ctx .
+    op app : Expr Expr -> Expr [ctor] . --- Application of terms
+    op spc : Type Expr -> Type [ctor] . --- Specification of predicates
+    op use : Expr Type -> Type [ctor] . --- Polymorphic initialization (dosen't occur)
+    
+    op lam : Type Expr -> Expr [ctor] . --- Lambda abstraction
+    op aka : Type Type -> Type [ctor] . --- Type aliasing (dosen't occur in the main grammar)
+    op fun : Kind Expr -> Expr [ctor] . --- Functors (polymorphic inhabitents)
+
+    op exp : Name -> Expr [ctor] . --- Expression variables
+    op typ : Name -> Type [ctor] . --- Type variables
+
+    op uni : -> Kind [ctor] . --- Set of all sets
+    
+    op pi : Type Type -> Type [ctor] . --- Pi types
+    op con : Type Kind -> Kind [ctor] . --- Function signatures
+
+    op _;_ : Ctx1 Ctx -> Ctx [ctor] . --- Context concatenation
+    op empty : -> Ctx1 [ctor] . --- Empty context
+endfm
+
+fmod ARITY is 
+ 
+    pr BOOL .
+    sort Arity .
+    op omega : -> Arity [ctor] . --- constant 
+    op arrow : Arity Arity -> Arity [ctor] . --- arrow constructor
+
+    op _>_ : Arity Arity -> Bool . --- Whether the "greater" arity generalizes the "lesser" arity
+
+    eq omega > A:Arity = true . --- Omega is the most general arity
+    eq arrow(A1:Arity, A2:Arity) > omega = false . --- No arrow is more general than omega
+    eq arrow(A1:Arity, A2:Arity) > arrow(B1:Arity, B2:Arity) = (A1:Arity > B1:Arity) and (A2:Arity > B2:Arity) . --- Arity comparison for arrows
+
+endfm
+
+
+mod ARITY-LOGIC is 
+    pr ARITY .
+    pr SYNTAX .
+    op erase : Ctx Type -> Arity . --- Erasure of arities to types
+    op infer : Ctx Expr -> Arity . --- Inference of arities from expressions
+    var C G : Ctx .
+    var T U : Type .
+    var X Y Z F H : Expr .
+    var N : Name .
+    eq erase(G, typ(N)) = omega .
+    eq erase(G, spc(T, X)) = erase(G, T) . --- Erasure of specifications
+    eq erase(G, use(F, T)) = erase(G, T) . --- Erasure of polymorphic initializations
+    eq erase(G, pi(T, U)) = arrow(erase(G, T), erase((T ; G), U)) . --- Erasure of pi types
+
+    rl [arity-lam] : infer(G, lam(T, Y)) => arrow(erase(G, T), infer((T ; G), Y)) .
+    eq infer(G, app(exp(N), Y)) = omega .
+    eq infer(G, app(lam(T, X), Y)) = infer(())
+endm
+
+reduce in ARITY-LOGIC : infer(empty, lam(typ(z), exp(z))) . --- This should reduce to arrow(omega, omega)
