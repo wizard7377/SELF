@@ -1,0 +1,38 @@
+
+sload ./self.maude
+
+fmod SELF-TERM is
+    pr SELF-LANG .
+    var T : Term .
+    sort Term .
+    subsorts Head Expr Form Sort Type Poly Kind < Term .
+
+    op try-head : Term ~> Head .
+    op try-expr : Term ~> Expr .
+    op try-form : Term ~> Form .
+    op try-sort : Term ~> Sort .
+    op try-type : Term ~> Type .
+    op try-poly : Term ~> Poly .
+    op try-kind : Term ~> Head .
+
+    ceq try-head(T) = T if T : Head . 
+    ceq try-expr(T) = T if T : Expr .
+    ceq try-form(T) = T if T : Form .
+    ceq try-sort(T) = T if T : Sort .
+    ceq try-type(T) = T if T : Type .
+    ceq try-poly(T) = T if T : Poly .
+    ceq try-kind(T) = T if T : Kind .
+endfm
+
+   
+mod ELAB is
+    inc SELF-TERM .
+    vars A B C F G H P Q R S T W X Y Z .
+    op mu : Term Term -> Term .
+    op __ : Term Term -> Term [prec 10 gather (e E)] .
+    op _-->_ : Term Term -> Term [prec 10 gather (E e)] .
+    op fn_._ : Term Term -> Term .
+    eq F X = app(F, X) if F : Head /\ X : Expr .
+    eq F X = spec(F, X) if F : Sort /\ X : Expr .
+    eq F X = 
+endm

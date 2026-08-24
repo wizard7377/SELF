@@ -1,69 +1,311 @@
-fmod NAME is 
+--- NOTES
+--- Need to check that kind is set when infering
+
+fmod SELF-NAME is
     sort Name .
-    op z : -> Name [ctor] . --- Zero
-    op s : Name -> Name [ctor] . --- Successor
-    op _+_ : Name Name -> Name [assoc comm] . --- Addition
-    eq z + N:Name = N:Name .
-    eq s(N:Name) + M:Name = s(N:Name + M:Name) .
-endfm
+    op z : -> Name [ctor] .
+    op s : Name -> Name [ctor iter] .
     
-fmod SYNTAX is 
-    pr NAME .
-    sorts Expr Type Kind Ctx1 Ctx .
-    subsort Type Kind < Ctx1 < Ctx .
-    op app : Expr Expr -> Expr [ctor] . --- Application of terms
-    op spc : Type Expr -> Type [ctor] . --- Specification of predicates
-    op use : Expr Type -> Type [ctor] . --- Polymorphic initialization (dosen't occur)
-    
-    op lam : Type Expr -> Expr [ctor] . --- Lambda abstraction
-    op aka : Type Type -> Type [ctor] . --- Type aliasing (dosen't occur in the main grammar)
-    op fun : Kind Expr -> Expr [ctor] . --- Functors (polymorphic inhabitents)
-
-    op exp : Name -> Expr [ctor] . --- Expression variables
-    op typ : Name -> Type [ctor] . --- Type variables
-
-    op uni : -> Kind [ctor] . --- Set of all sets
-    
-    op pi : Type Type -> Type [ctor] . --- Pi types
-    op con : Type Kind -> Kind [ctor] . --- Function signatures
-
-    op _;_ : Ctx1 Ctx -> Ctx [ctor] . --- Context concatenation
-    op empty : -> Ctx1 [ctor] . --- Empty context
-endfm
-
-fmod ARITY is 
- 
-    pr BOOL .
-    sort Arity .
-    op omega : -> Arity [ctor] . --- constant 
-    op arrow : Arity Arity -> Arity [ctor] . --- arrow constructor
-
-    op _>_ : Arity Arity -> Bool . --- Whether the "greater" arity generalizes the "lesser" arity
-
-    eq omega > A:Arity = true . --- Omega is the most general arity
-    eq arrow(A1:Arity, A2:Arity) > omega = false . --- No arrow is more general than omega
-    eq arrow(A1:Arity, A2:Arity) > arrow(B1:Arity, B2:Arity) = (A1:Arity > B1:Arity) and (A2:Arity > B2:Arity) . --- Arity comparison for arrows
+    op _+_ : Name Name -> Name [assoc comm] .
+    eq [plus-zero] : z + N:Name = N:Name .
+    eq [plus-succ] : s(N:Name) + M:Name = s(N:Name + M:Name) .
 
 endfm
 
+fth LANG is
+    pr SELF-NAME .
+    sorts Head Expr Form .
+    ***(
+    The expression language.
+    Split up into Head (terms that are constructors or applied to arguemetns),
+    Expr, which are η-long versions nested lambdas, and finally
+    Form, which η-long versions of functors
+    )
+    sorts Sort Type Poly .
+    ***(
+    The distinction was chosen to re-add a seperate syntactic form for atomic vs canonical types because of the relative flexibility of Maude's syntax (ie, it is just easier to ask about elements of sorts than things for which a given statement hold true)
+    )
+    sorts Kind .
+    ***(
+    Kinds, either * or => on kinds
+  )
 
-mod ARITY-LOGIC is 
-    pr ARITY .
-    pr SYNTAX .
-    op erase : Ctx Type -> Arity . --- Erasure of arities to types
-    op infer : Ctx Expr -> Arity . --- Inference of arities from expressions
-    var C G : Ctx .
-    var T U : Type .
-    var X Y Z F H : Expr .
-    var N : Name .
-    eq erase(G, typ(N)) = omega .
-    eq erase(G, spc(T, X)) = erase(G, T) . --- Erasure of specifications
-    eq erase(G, use(F, T)) = erase(G, T) . --- Erasure of polymorphic initializations
-    eq erase(G, pi(T, U)) = arrow(erase(G, T), erase((T ; G), U)) . --- Erasure of pi types
+  ***(
 
-    rl [arity-lam] : infer(G, lam(T, Y)) => arrow(erase(G, T), infer((T ; G), Y)) .
-    eq infer(G, app(exp(N), Y)) = omega .
-    eq infer(G, app(lam(T, X), Y)) = infer(())
-endm
+  Arities.
+  We make a slight deviation from the original Twelf paper by having only ø and ->>, and not distinguishing between atomic simple types (hence the name)
+  The reason for this is that arities never actually need to know that a term is well typed, they just need to know that it is at least possible for them to be.
 
-reduce in ARITY-LOGIC : infer(empty, lam(typ(z), exp(z))) . --- This should reduce to arrow(omega, omega)
+)
+    sorts Arity .
+
+    op trm : Name -> Head [ctor] . --- Term names
+    op app : Head Expr -> Head [ctor] .  --- Term applications
+    op lambda : Type Expr -> Expr [ctor] . --- Lambda bindings
+    op functor : Kind Form -> Form [ctor] . --- Polymorphic terms
+
+    op typ : Name -> Sort [ctor] .
+    op spec : Sort Expr -> Sort [ctor] . 
+    op pi : Type Type -> Type [ctor] .
+    op forall : Kind Poly -> Poly [ctor] .
+
+
+    op set : -> Kind [ctor] .
+    op arr : Type Kind -> Kind [ctor] .
+
+    op null : -> Arity [ctor] .
+    op over : Arity Arity -> Arity [ctor] .
+
+endfth
+fmod SELF-LANG is
+    pr SELF-NAME .
+    sorts Head Expr Form .
+    ***(
+    The expression language.
+    Split up into Head (terms that are constructors or applied to arguemetns),
+    Expr, which are η-long versions nested lambdas, and finally
+    Form, which η-long versions of functors
+    )
+    sorts Sort Type Poly .
+    ***(
+    The distinction was chosen to re-add a seperate syntactic form for atomic vs canonical types because of the relative flexibility of Maude's syntax (ie, it is just easier to ask about elements of sorts than things for which a given statement hold true)
+    )
+    sorts Kind .
+    ***(
+    Kinds, either * or => on kinds
+  )
+
+  ***(
+
+  Arities.
+  We make a slight deviation from the original Twelf paper by having only ø and ->>, and not distinguishing between atomic simple types (hence the name)
+  The reason for this is that arities never actually need to know that a term is well typed, they just need to know that it is at least possible for them to be.
+
+)
+    sorts Arity .
+
+
+    var H : Head .
+    var E : Expr .
+    var F : Form .
+    vars T U : Type .
+    vars P Q : Poly .
+    var K : Kind .
+    vars M N : Name .
+    subsort Head < Expr .
+    subsort Expr < Form .
+    subsort Sort < Type < Poly .
+
+    op trm : Name -> Head [ctor] . --- Term names
+    op app : Head Expr -> Head [ctor] .  --- Term applications
+    op lambda : Type Expr -> Expr [ctor] . --- Lambda bindings
+    op functor : Kind Form -> Form [ctor] . --- Polymorphic terms
+
+    op typ : Name -> Sort [ctor] .
+    op spec : Sort Expr -> Sort [ctor] . 
+    op pi : Type Type -> Type [ctor] .
+    op forall : Kind Poly -> Poly [ctor] .
+
+
+    op set : -> Kind [ctor] .
+    op arr : Type Kind -> Kind [ctor] .
+
+    op null : -> Arity [ctor] .
+    op over : Arity Arity -> Arity [ctor] .
+
+    op erase : Type -> Arity .
+    eq [erase-typ] : erase(typ(N)) = null .
+    eq [erase-spec] : erase(spec(S:Sort, E)) = erase(S:Sort) .
+    eq [erase-pi] : erase(pi(T, U)) = over(erase(T), erase(U)) .
+
+
+
+    op shift-expr : Name Expr -> Expr .
+    op shift-head : Name Head -> Head .
+    op shift-form : Name Form -> Form .
+    op shift-type : Name Type -> Type .
+    op shift-sort : Name Sort -> Sort .
+    op shift-poly : Name Poly -> Poly .
+    op shift-kind : Name Kind -> Kind .
+    eq [shift-head-zero] : shift-head(M, trm(N)) = trm(M + N) . 
+    eq [shift-head-app] : shift-head(M, app(H, E)) = app(shift-head(M, H), shift-expr(M, E)) .
+    eq [shift-expr-lambda] : shift-expr(M, lambda(T, E)) = lambda(shift-type(M, T), shift-expr(s(M), E)) .
+    ceq [shift-expr-head] : shift-expr(M, E) = shift-head(M, E) if E : Head .
+    eq [shift-form-functor] : shift-form(M, functor(K, F)) = functor(shift-kind(M, K), shift-form(s(M), F)) .
+    ceq [shift-form-expr] : shift-form(M, F) = shift-expr(M, F) if F : Expr .
+    eq [shift-sort-typ] : shift-sort(M, typ(N)) = typ(M + N) .
+    eq [shift-sort-spec] : shift-sort(M, spec(T, E)) = spec(shift-sort(M, T), shift-expr(M, E)) .
+    eq [shift-type-pi] : shift-type(M, pi(T, U)) = pi(shift-type(M, T), shift-type(s(M), U)) .
+    ceq [shift-type-sort] : shift-type(M, T) = shift-sort(M, T) if T : Sort .
+
+    eq [shift-poly-forall] : shift-poly(M, forall(K, P)) = forall(shift-kind(M, K), shift-poly(s(M), P)) .
+    ceq [shift-poly-type] : shift-poly(M, P) = shift-type(M, P) if P : Type . 
+    eq [shift-kind-set] : shift-kind(M, set) = set .
+    eq [shift-kind-arr] : shift-kind(M, arr(T, K)) = arr(shift-type(M, T), shift-kind(M, K)) .
+    
+
+    op replace-name : Name Name Head -> Head .
+    eq [replace-name-head-trm] : replace-name(M, N, trm(M)) = trm(N) .
+    eq [replace-name-head-app] : replace-name(M, N, app(H, E)) = app(replace-name(M, N, H), replace-name(M, N, E)) .
+    ceq [replace-name-head-expr] : replace-name(M, N, E) = replace-name(M, N, E) if E : Expr .
+    op replace-name : Name Name Expr -> Expr .
+    eq [replace-name-expr-lambda] : replace-name(M, N, lambda(T, E)) = lambda(replace-name(M, N, T), replace-name(M, N, E)) .
+    ceq [replace-name-expr-head] : replace-name(M, N, E) = replace-name(M, N, E) if E : Head .
+    op replace-name : Name Name Form -> Form .
+    eq [replace-name-form-functor] : replace-name(M, N, functor(K, F)) = functor(replace-name(M, N, K), replace-name(M, N, F)) .
+    op replace-name : Name Name Sort -> Sort .
+    eq [replace-name-sort-typ] : replace-name(M, N, typ(M)) = typ(N) .
+    eq [replace-name-sort-spec] : replace-name(M, N, spec(S:Sort, E)) = spec(replace-name(M, N, S:Sort), replace-name(M, N, E)) .
+    op replace-name : Name Name Type -> Type .
+    eq [replace-name-type-pi] : replace-name(M, N, pi(T, U)) = pi(replace-name(M, N, T), replace-name(M, N, U)) .
+    ceq [replace-name-type-sort] : replace-name(M, N, T) = replace-name(M, N, T) if T : Sort .
+    op replace-name : Name Name Poly -> Poly .
+    eq [replace-name-poly-forall] : replace-name(M, N, forall(K, P)) = forall(replace-name(M, N, K), replace-name(M, N, P)) .
+    ceq [replace-name-poly-type] : replace-name(M, N, P) = replace-name(M, N, P) if P : Type . 
+    op replace-name : Name Name Kind -> Kind .
+    eq [replace-name-kind-set] : replace-name(M, N, set) = set .
+    eq [replace-name-kind-arr] : replace-name(M, N, arr(T, K)) = arr(replace-name(M, N, T), replace-name(M, N, K)) .
+
+endfm
+
+
+view VIEW-SELF-LANG from LANG to SELF-LANG is
+
+endv 
+   
+fth CTX is
+    pr SELF-NAME .
+    inc LANG .
+    sort Ctxi Ctx .
+    op term : Type -> Ctxi [ctor] .
+    op type : Kind -> Ctxi [ctor] .
+    op nil : -> Ctx [ctor].
+    op _dot_ : Ctxi Ctx -> Ctx [ctor prec 2 gather (E e)].
+    op _at_ : Ctx Name ~> Ctxi [prec 9] .
+    op shift-ctxi : Name Ctxi -> Ctxi .
+    op ctxi-to-term : Ctxi ~> Type .
+    op ctxi-to-type : Ctxi ~> Kind .
+    op _term-at_ : Ctx Name ~> Type [prec 9] .
+    op _type-at_ : Ctx Name ~> Kind [prec 9] .
+endfth
+fmod SELF-CTX is
+    pr SELF-LANG .
+    sort Ctxi Ctx .
+    op term : Type -> Ctxi [ctor] .
+    op type : Kind -> Ctxi [ctor] .
+    op nil : -> Ctx [ctor].
+    op _dot_ : Ctxi Ctx -> Ctx [ctor prec 2 gather (E e)].
+    op _at-raw_ : Ctx Name ~> Ctxi [prec 9] .
+
+    eq [at-raw-zero] : (I:Ctxi dot G:Ctx) at-raw z = I:Ctxi .
+    eq [at-raw-succ] : (I:Ctxi dot G:Ctx) at-raw s(N:Name) = G:Ctx at-raw N:Name .
+
+    op shift-ctxi : Name Ctxi -> Ctxi .
+    eq [shift-ctxi-type] : shift-ctxi(M:Name, type(K:Kind)) = type(shift-kind(M:Name, K:Kind)) .
+    eq [shift-ctxi-term] : shift-ctxi(M:Name, term(T:Type)) = term(shift-type(M:Name, T:Type)) .
+
+    op _at_ : Ctx Name ~> Ctxi [prec 9] .
+    eq [at-def] : G:Ctx at N:Name = shift-ctxi(s(N:Name), (G:Ctx at-raw N:Name)) .
+
+    op ctxi-to-term : Ctxi ~> Type .
+    eq [ctxi-to-term-def] : ctxi-to-term(term(T:Type)) = T:Type .
+
+    op ctxi-to-type : Ctxi ~> Kind .
+    eq [ctxi-to-type-def] : ctxi-to-type(type(K:Kind)) = K:Kind .
+    op _term-at_ : Ctx Name ~> Type [prec 9] .
+    eq [term-at-def] : G:Ctx term-at N:Name = ctxi-to-term(G:Ctx at N:Name) .
+    op _type-at_ : Ctx Name ~> Kind [prec 9] .
+    eq [type-at-def] : G:Ctx type-at N:Name = ctxi-to-type(G:Ctx at N:Name) .
+    
+endfm
+fmod SELF-HSUB is
+    pr SELF-LANG .
+    pr SELF-CTX .
+
+    vars A B : Arity .
+    var H C : Head .
+    var E W X Y Z : Expr .
+    var F : Form .
+    vars T U V : Type .
+    vars P Q : Poly .
+    var K : Kind .
+    vars M N : Name .
+    vars G : Ctx .
+    vars I : Ctxi .
+    
+
+    op hsub-head : Name Arity Expr Head ~> Expr .
+    ceq [hsub-head-trm] : hsub-head(N, A, E, trm(M)) = E if N = M .
+    op hsub-expr : Name Arity Expr Expr ~> Expr .
+    ceq [hsub-expr-head] : hsub-expr(N, A, E, X) = hsub-head(N, A, E, X) if X : Head .
+    ceq [hsub-expr-app] : hsub-expr(N, A, E, app(H, W)) = hsub-expr(z, erase(T), hsub-expr(N, A, E, W), X) 
+        if lambda(T, X) := hsub-head(N, A, E, H) .
+    eq [hsub-expr-lambda] : hsub-expr(N, A, E, lambda(T, X)) = lambda(T, hsub-expr(s(N), A, E, X)) .    
+    
+    op hsub-sort : Name Arity Expr Sort ~> Sort .
+    op hsub-type : Name Arity Expr Type ~> Type .
+    ceq [hsub-type-sort] : hsub-type(N, A, E, T) = hsub-sort(N, A, E, T) if T : Sort .
+    eq [hsub-type-pi] : hsub-type(N, A, E, pi(T, U)) = pi(hsub-type(N, A, E, T), hsub-type(s(N), A, E, U)) .
+    
+    op hsub-kind : Name Arity Expr Kind ~> Kind .
+    eq [hsub-kind-set] : hsub-kind(N, A, E, set) = set .
+    eq [hsub-kind-arr] : hsub-kind(N, A, E, arr(T, K)) = arr(hsub-type(N, A, E, T), hsub-kind(s(N), A, E, K)) .
+endfm
+fmod SELF-CORE is 
+    pr SELF-LANG .
+    pr SELF-CTX .
+    pr SELF-HSUB .
+
+    var H C : Head .
+    var E X Y Z : Expr .
+    var F : Form .
+    vars S : Sort .
+    vars T U V : Type .
+    vars P Q : Poly .
+    var K : Kind .
+    vars M N : Name .
+    vars G : Ctx .
+    vars I : Ctxi .
+
+    op arity-infer : Ctx Expr ~> Arity .
+
+    eq [arity-infer-lambda] : arity-infer(G, lambda(T, X)) = over(erase(T), arity-infer((term(T) dot G), X)) .
+    eq [arity-infer-trm] : arity-infer(G, trm(N)) = erase(G term-at N) .
+    ceq [arity-infer-app] : arity-infer(G, app(H, X)) = C:Arity
+      if A:Arity := arity-infer(G, X)
+        /\ over(B:Arity, C:Arity) := arity-infer(G, H) 
+        /\ A:Arity = B:Arity .
+    op infer : Ctx Head ~> Type . 
+    
+    op check : Ctx Type ~> Kind .
+    eq [check-typ] : check(G, typ(N)) = G type-at N .
+    ceq [check-spec] : check(G, spec(S, E)) = K 
+        if arr(T, K) := check(G, S)
+        /\ infer(G, E) = T .
+    op solve-mono : Ctx Expr Type -> Bool . --- MONOMORPHIC
+    op solve-poly : Ctx Form Poly -> Bool . --- POLYMORPHIC 
+    
+    eq [infer-trm] : infer(G, trm(N)) = (G term-at N) .
+    --- If a named term, then
+    ceq [infer-app] : infer(G, app(H, X)) = V
+        if pi(T, U) := infer(G, H)
+        /\ true = solve-mono(G, X, T)
+        /\ V := hsub-type(z, erase(T), X, U)
+        .
+
+    eq [solve-mono-lambda] : solve-mono(G, lambda(T, X), pi(T, U)) = solve-mono((term(T) dot G), X, U) .
+    ceq [solve-mono-head] : solve-mono(G, X, T) = true if X : Head /\ T : Sort /\ set = check(G, T) /\ infer(G, X) = T .
+    eq [solve-poly-functor] : solve-poly(G, functor(K, F), forall(K, P)) = solve-poly((type(K) dot G), F, P) .
+    ceq [solve-poly-expr] : solve-poly(G, F, P) = solve-mono(G, F, P) if F : Expr .
+    eq [solve-mono-owise] : solve-mono(G, X, T) = false [owise] .
+    eq [solve-poly-owise] : solve-poly(G, F, P) = false [owise] .
+endfm
+
+
+fmod ITSELF is 
+    pr SELF-CORE .
+    pr SELF-CTX .
+    pr SELF-HSUB .
+    op mu : Type Expr -> Expr .
+    op case : Type Name Expr Expr Expr -> Expr .
+endfm

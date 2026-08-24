@@ -3,17 +3,16 @@
 :- use_module('eval').
 :- use_module('logic').
 
-build_sort1([], [], Goal) ::= Goal.
+build_sort1([], [], Goal) ::= #ty_ref(Goal).
 build_sort1([(X : T)|Sig], Ctx, Goal) ::= forall(X : T, #build_sort1(Sig, Ctx, Goal)).
 build_sort1([], [(X : T)|Ctx], Goal) ::= pi(X : T, #build_sort1([], Ctx, Goal)).
 
-build_term1([], [], Goal) ::= Goal.
+build_term1([], [], Goal) ::= #tm_ref(Goal).
 build_term1([(X : T)|Sig], Ctx, Goal) ::= fun(X : T, #build_term1(Sig, Ctx, Goal)).
 build_term1([], [(X : T)|Ctx], Goal) ::= lam(X : T, #build_term1([], Ctx, Goal)).
 
 build_sort(Sig, Ctx, Goal) ::= #build(#build_sort1(Sig, Ctx, Goal)).
 build_term(Sig, Ctx, Goal) ::= #build(#build_term1(Sig, Ctx, Goal)).
-
 
 prove(Sig, Ctx, (X : T)) :-
   get_flag(self_prove_verbose, F),

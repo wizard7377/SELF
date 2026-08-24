@@ -1,0 +1,148 @@
+#+title: Simple Edinbrugh Logical Framework
+#+author: Asher Frost
+#+bibliography: ./paper/refs.bib
+#+STARTUP: latexpreview
+#+TODO: WRITE CODE CITE PROVE CHECK | DONE
+
+* SELF
+The simplified logical framework
+** Introduction
+*** The original Twelf :NOCODE:
+** Metasyntax
+*** Basic properties
+**** Goals and contexts
+Goals are judgements, contexts form a regular class of terms
+Specifically, contexts are ordered (cons) lists of either =term(\sigma)= (which denotates a term of the given /sort/) or =type(\kappa)= (sort of given /kind/)
+**** CITE Names
+Names are DB indexed, thus inductivily getting rid of the problem of \alpha/\delta redices
+In addition, this allows judgements on the terms to be a simple rewriting of =zero= is most recent and =succ= is pop and then inner name
+***** CITE Names in contexts
+DB indices while they work well have some problems being retrived from a context.
+Namely, if we have a context of length two, where the first (highest) name references nothing and the second references the first, the second references the first as =0=
+***** Disambiguiating names
+We write type names and term names seperately as to preserve [[Closed Syntax]]
+In the prolog, we write them as tm and ty, which are printed as ~$n~ and ~@n~
+
+ 
+*** The metalogic
+**** contexts
+While the class =ctx= is like that of a hypothetical judgement, it is very different in one important way.
+Namely, it is /not/ a list of judgements
+Instead, its just a list of the terms bound previously
+Arbitrary judgements are disallowed, with context just acting as a part of the expression
+
+**** Closed syntax
+Rather than admitting an unbound set of names, instead the syntax of SELF is quite closed (names closed per [[names]])
+Syntactic classes are simple and work to check that the terms make sense, that is, checking that the term consists of a constructor of that class applied to a certain list of other classes (ie =app \in expr expr -> expr=)
+Every syntactic class and constructor is unique
+We delay checking that names are well formed till later
+**** Denial of inferecnce rules
+***** Weakening
+Left weaking =\Gamma |- \Sigma --> \Gamma, A |- \Sigma=) is denied (it makes term names ill-formed), and the right form isn't even possible (there is no result conjunction)
+***** Contraction
+See weakening
+***** Exchange
+See above
+
+***** Cut
+The only one to not be (fully) denied. To make it work, we have to work with it a little to get
+=[\Gamma] x : A = and =\Gamma, term(A) |- \Delta= then =\Gamma |- \Delta= (for each possible form =\Delta=)
+Similar for types
+
+
+*** Syntax
+**** Expressions
+There are two types of expressions, monomorphic expressions (which encompass the original LF) and polymorphic LF which allow us to embed a signature in a term
+***** Monomorphic expressions
+Monomorphic expressions are expressions that correspond to terms inside a signature
+The following are mono expressions
+- =\lambda(T, X)= is the lambda expression binding a new name of monosort =T= in =X=
+- =tm(NAME)= is the given term
+- =app(F, X)= (or just =F(X)=)is the application of a functino to an arguement
+
+
+***** Polymorphic expressions 
+- =\Lambda(K, X)= is the lambda binding a kind =K= to a new name in =X=
+- =use(P, T)= is the polyterm =P= specialized to =U= (never actually occurs)
+**** Types
+**** Kinds
+
+*** Type Systems
+**** Subsitutions 
+We split the heridatary subsitution of Twelf into three distinct parts for easier implementation
+1. Lookahead, where we check that the following steps will terminate by trying to deduce an arity (a simple type) for the expression
+2. Regular subsitution, where we replace =tm N= (at the given point) with some other expression
+3. Normalization (which also is used in [[Elaboration]]) where a term is \beta (\eta long terms never become \eta short, and the core syntax dosen't have any other normalization rules), thus yielding a new normal form
+
+Notably, this allows us to make a number of operations simpler and more efficent.
+Firstly, the regular subsitution /and/ normalization do not require a context parameter (as they both
+**** Judgements 
+
+
+** Results
+*** Propositional irrelevance
+
+** Elaboration
+*** \beta normalization 
+\beta normalization refers to the process of turning a term into \beta-normal form.
+\beta normalization is not terminating in the UTLC (Curry's paradox is =(\x . x x) (\y . y y)=, which is a term that reduces to itself).
+This thus requires that elaboration have a target type, so that 
+
+*** \eta expansion
+\eta expansion is more complex yet ultimately simpler than \beta normalization.
+This is because of the fact that \beta normalization itself makes sure that we don't write terms in too long forms.
+For instance, if =p[s]= normalizes (where =s : nat -> nat=), then so will =p[\lambda \alpha . s(\alpha)]=,
+Thus, the process of eta normalization is quite simple
+
+1. Given that each term is given a type in a binder, it is also true that we can associate each term with it's type.
+2. For a given term =f= of type =t=, define its expansion =long(f, t)= as follows
+   A. =long(f, \Pi \alpha . \beta) \equiv \lambda \alpha . long(f (long($0, \alpha)), \beta)=, if =\forall x . long(x, \alpha) \equiv x=, then this just becomes =long(f, \Pi \alpha . \beta) \equiv \lambda \alpha . long(f $0, \beta)=
+   
+*** \mu forms :unsafe: 
+*** \delta reduction
+*** =case= forms
+=case= forms, combined with =\mu= combinators, allow for a second language that has inductive proofs.
+Case forms are as follows:
+:CASEDEF:
+=case(TYPE, NAME, MATCH, ELSE, INPUT)= is a valid elaborator expression that is a (non-exhaustive) match statement
+It works as follows.
+
+Firstly, NAME must refer to a valid term in context. If that is the head-constant of 
+#+BEGIN_SRC
+\mu(me : \Pi (n : nat) . add n 0 n, \lambda n . case(
+add n 0 n,
+s, 
+\lambda n' . add_succ (me n'),
+add_zero))
+#+END_SRC
+:END:
+
+*** Syntactic nicities
+**** Names and contexts
+Names and contexts are the biggest readibility issue here. Not only are names not descriptive, they also long and inconsistent.
+Furthermore, each decleration has to be restated, once in the type and once in the term [fn:1].
+Fortanetly, both of these have pretty much the same solution
+
+The first is hiding DB indexs (which most TP do anyway)
+
+The second is adding a shared psuedo context to the types and terms
+
+
+
+
+** Implementations 
+*** Prolog
+
+*** CODE Maude 
+
+* Proofs of importance
+Here are a couple complete sets of proofs of interest here
+** Arities and Canonicity
+That the arity system $\omega$ $\rightrightarrow$  
+*** Arity inference is decidable
+**** Erasure is decidable
+Trivially true
+*** If 
+* CITE Footnotes 
+
+[fn:1] The Canonical LF paper only has them in terms, but for elegance and symettry (and also to preserve uniqueness) we do not.

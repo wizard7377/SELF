@@ -145,21 +145,52 @@
   %term omega arity %.
   %term arrow %pi arity %-> arity %-> arity %.
 
-    %sort erase {_ mtyp} {_ arity} %.
-    Erasure of types to simple types
+  %sort erase {_ mtyp} {_ arity} %.
+  Erasure of types to simple types.
+  Maps all terms to the simple $\omega$
+
+    %sort match {_ arity} {_ arity} %.
+    Whether the first arity is more general than the second
+
+    %sort infer {_ ctx} {_ mexp} {_ arity} %.
+    Inference of arities, rather than bootstrapping type inference, we instead use this to infer the arity of the term for subsitution
 
     %term erase/const
         {N name}
-        erase N omega
+        erase (ty N) omega
         %.
+    Every constant has the most general arity
     %term erase/pi
         {(T U) mtyp}
         {(A B) arity}
         %if erase T A
         %-> erase U B
         %-> erase (%(mtyp pi) T U) (arrow A B)
+        %.
+    %term erase/spc
+        {T mtyp} % As of now the `U` part is required for STELF to infer the correct signature
+        {U mexp}
+        {A arity}
+        %if erase T A
+        %-> erase (%(mtyp spc) T U) A
+        %.
 
-    %term
+    %mode erase %in %out %.
+    %worlds () (erase _ _) %.
+    %total X (erase X _) %.
+
+
+    %term match/omega match omega _ %.
+    %term match/arrow
+        {(A B A' B') arity}
+        %if match A A'
+        %-> match B B'
+        %-> match (arrow A B) (arrow A' B')
+        %.
+
+    %mode match %in %in %.
+
+    %terminates ([X Y]) (match X Y)
   %}
 
   %}

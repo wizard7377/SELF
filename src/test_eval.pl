@@ -1,10 +1,9 @@
 :- module(test_eval, []).
 % Run with:  swipl -g run_tests -t halt test_eval.pl
-%
-% This file is deliberately a *named module* that is neither `eval` nor `user`.
-% Goals produced by `eval/3` have to resolve in whoever wrote the expression,
-% so a test suite living in `user` would pass even if that were broken. The
-% predicates the tests evaluate are defined here for the same reason.
+% A *named module* that is neither `eval` nor `user`, fixtures defined here
+% rather than imported: goals emitted by `eval/3` resolve in whoever wrote the
+% expression, so a suite in `user` or in the module under test would pass even
+% when that is broken. Keep new suites that way.
 
 :- use_module(eval).
 :- use_module(library(plunit)).
@@ -40,12 +39,11 @@ test(caller_module_resolution) :-
 
 % --- translation ---------------------------------------------------------
 
-  % The rewritten term must never be unified with the original: that would
-  % bind the fresh output back to the `#` term and defeat the translation.
-  % `nondet` throughout this section: eval/3 yields exactly one solution (see
-  % the `deterministic` test) but leaves a residual choicepoint behind it,
-  % because its clauses are selected on the second argument and Prolog indexes
-  % on the first. eval/2 wraps the translation in once/1.
+  % The rewritten term must never be unified with the original: that would bind
+  % the fresh output back to the `#` term and defeat the translation.
+  % `nondet` throughout this section — eval/3 yields one solution (the
+  % `deterministic` test) but leaves a residual choicepoint, for the reason
+  % eval/3's docblock gives. eval/2 wraps the translation in once/1.
 test(no_unification_goals, [nondet]) :-
     eval(_, #add(_, #mult(_, _)), Goals),
     \+ ( member(G, Goals), nonvar(G), G = (_ = _) ).
@@ -94,7 +92,6 @@ test(mixed) :-
 
 % --- constructs ----------------------------------------------------------
 
-
 test(when) :-
     eval(R, (X when add(zero, succ(zero), X))),
     R == succ(zero).
@@ -116,10 +113,9 @@ test(let) :-
     R == succ(zero),
     X == R.
 
-  % A `let` on the left of `in`, which is where the form is actually useful:
-  % the binding is named once and referred to twice afterwards. Here the left
-  % of `in` is a *goal*, so nothing binds X at translation time and the emitted
-  % `let/2` call has to do it at run time.
+  % A `let` on the left of `in`, where the form is actually useful: named once,
+  % referred to twice. The left of `in` is a *goal*, so nothing binds X at
+  % translation time and the emitted `let/2` does it at run time.
 test(let_in_binds_for_the_rest) :-
     eval(R, let(X, #add(zero, succ(zero))) in #add(X, X)),
     X == succ(zero),

@@ -1,88 +1,72 @@
 :- module(helpers, [op(100, xfx, ':'),
-% xfy, not xfx: these are function types, so they have to chain. As `xfx` they
-% were non-associative, and `A ==> B ==> C` was a priority clash at the second
-% arrow — 1100 in an argument slot capped at 1099 (test_logic.pl:17).
-op(1100, xfy, -->),
-op(1100, xfy, ==>),
-op(1000, xfy, ?),
+% xfy, not xfx: function types have to chain, and as `xfx` `A ==> B ==> C` was a
+% priority clash at the second arrow. Nothing pins these from *above* — SWI does
+% not enforce a compound's 999 argument cap — so only the associativity is
+% load-bearing (test_front.pl's surface_syntax_parses_at_the_intended_priorities).
+op(999, xfy, -->),
+op(999, xfy, ==>),
+op(900, xfy, ?),
+op(1, fy, freshen),
+% 10, not 100: application must fit *inside* an annotation, and `:` above is 100
+% xfx, capping its arguments at 99. At 100 `tm f @ tm x : ty g @@ tm y` did not
+% parse — and a clause that does not parse is not one that fails, it is one that
+% is silently *absent*. Three tests in test_logic.pl and every annotated binder
+% in mm/ax.pl vanished that way, leaving only a syntax error on stderr.
 op(10, yfx, @),
 op(10, yfx, @@),
                   build/2, build/3, ctx/3,
                   scope/3, index/2, at_index/3,
+                  ty_ref/2, tm_ref/2,
                   lam/3, 
                   app/3, 
                   use/3, 
                   spc/3,
                   fun/3, tm/2,
-                  pi/3, forall/3, ty/2,
+                  pi/3, forall/3, ty/2, freshen/2,
                   set/1, arr/3,
                   term/2, type/2, raw/2]).
 :- use_module('../eval').
 :- use_module('../logic').
 :- use_module('../front/show').
 
+freshen([], []).
+freshen([P|Ps], [Q|Qs]) :- copy_term(P, Q), freshen(Ps, Qs).
+
 /** <module> Named surface syntax for the object language
 
 logic.pl works in raw De Bruijn indices, where a variable is
-=|term(succ(succ(zero)))|= and a binder carries no name at all. This module is
-the nominal layer over it: every constructor of logic.pl gets a form that takes
-names, and building the term resolves them into indices.
+=|term(succ(succ(zero)))|= and a binder carries no name. This module is the
+nominal layer over it: every logic.pl constructor gets a form taking names, and
+building resolves them into indices — =|fun(t : set, lam(x : ty(t), tm(x)))|=
+becomes =|fun(set, lam(type(zero), term(zero)))|=.
 
-==
-?- build(fun(t : set, lam(x : ty(t), tm(x))), R).
-R = fun(set, lam(type(zero), term(zero))).
-==
+*The calling convention.* A surface constructor of arity N is a predicate of
+arity N+1, so a surface term is a *closure* awaiting the argument its value comes
+back in. Sub-terms are written **unapplied** and invoked with =|#call/1|=, never
+=|#|=. That deferral is what makes a binder work: scope/3 pushes a name and only
+then applies the body with call/2. Order matters as much — eval_args/3 emits
+argument goals left to right, so a binder's annotation resolves *outside* the
+scope it introduces (the rule for Π, λ, ∀ and Λ), where passing it as plain data
+would hoist its goal ahead of every enclosing scope.
 
-## The calling convention
+*Implicit =|ty|= and =|tm|=.* An operand may be a bare name and the constructor
+supplies the wrapper — =|f @ x|= is =|tm f @ tm x|=. Nothing is inferred from
+the *name*: the wrapper is fixed by logic.pl's grammar for that constructor, so
+every operand below invokes ty_call/2 or tm_call/2 by the class of its own
+position, kind positions keeping plain =|#call|= for want of a name form.
 
-A surface constructor =|c|= of arity N is a predicate =|c/(N+1)|=, so a surface
-term is a *closure*: something waiting for the argument its value comes back in.
-Sub-terms are therefore written **unapplied**, and a constructor invokes them
-with =|#call/1|= rather than =|#|=.
-
-That is what makes a binder work. scope/3 pushes a name and then applies its
-body with call/2, so the body's names resolve inside the scope rather than
-before it. Nothing in the surface language is written with =|#|=; build/2 is
-the entry point that runs a surface term.
-
-The order matters as much as the deferral. eval_args/3 emits argument goals
-left to right, so in
-
-==
-lam(Name : Sort, Expr) ::= lam(#call(Sort), #scope(Name, Expr)).
-==
-
-the =|call(Sort, _)|= goal precedes scope/3's push, which is exactly the scoping
-rule for Π, λ, ∀ and Λ: a binder's annotation is not in scope of the binder
-itself. Passing Sort through as plain data instead would let eval_args hoist its
-goal ahead of every enclosing scope, and an annotation nested two binders deep
-would resolve its names in the outermost scope.
-
-## Raw terms
-
-A surface term is not a raw term and the two cannot be mixed: =|type(zero)|= in
-argument position is a call to =|type/2|= with a raw name where a *kind* closure
-belongs. Wrap an already-built raw term in raw/1 to embed it.
-
-## The `:` operator
-
-An annotation is written =|Name : Sort|=, so this module exports =|:|= at 100
-xfx rather than leaving it at its standard 200 xfy. That makes a malformed
-annotation a syntax error instead of something that quietly parses, at one cost
-to any module that imports this one: =|:|= is no longer associative, so a
-*nested* qualification like =|Mod:Mod2:Goal|= is a priority clash. Ordinary
-=|Mod:Goal|=, =|Mod:Name/Arity|= and =|library(...)|= are all unaffected.
+*Importer notes.* Raw and surface terms cannot be mixed, so wrap an already-built
+raw term in raw/1. And =|:|= is exported at 100 xfx rather than its standard 200
+xfy, making a malformed annotation a syntax error rather than something that
+quietly parses; the cost is that nested =|Mod:Mod2:Goal|= clashes.
 
 @see logic.pl for the raw syntax these constructors build.
 */
 
 %!  scope(+Name, +Goal, -Result) is nondet.
-%
-%   Result is the value of Goal with Name bound as the innermost name. The
-%   store is restored afterwards, so a binder's scope ends where the binder
-%   does. Goal is a surface term, applied with call/2 rather than called
-%   directly, which is what defers its names to here.
-
+%   Goal's value with Name bound as the innermost name; the store is restored
+%   afterwards, so a binder's scope ends where the binder does. Goal is applied
+%   with call/2 rather than called, which is what defers its names.
 scope(Name, Goal, Result) :-
   b_getval(name_store, Store),
   b_setval(name_store, [Name|Store]),
@@ -90,134 +74,136 @@ scope(Name, Goal, Result) :-
   b_setval(name_store, Store).
 
 %!  at_index(+Store:list, +Name, -Index) is det.
-%
-%   Index is Name's position in Store as a unary numeral. The comparison is
-%   =|==|= rather than =|=|=: unification would *bind* an unbound name to the
-%   first entry in the store, so =|lam(_ : S, B)|= would silently capture. With
-%   =|==|= the fresh variable an anonymous binder pushes can never be matched,
-%   which is what makes =|_|= correctly unreferenceable.
-%
-%   Duplicate names are fine, and the innermost one wins: that is shadowing.
-
+%   Name's position in Store as a unary numeral; duplicates are fine and the
+%   innermost wins, which is shadowing. The comparison is =|==|=, not =|=|=:
+%   unification would *bind* an unbound name to the first store entry, so
+%   =|lam(_ : S, B)|= would silently capture. Under =|==|= an anonymous binder's
+%   fresh variable never matches, making =|_|= correctly unreferenceable.
 at_index([X|Xs], Y) ::= (X == Y -> zero ; succ(#at_index(Xs, Y))).
 
-  % Both branches carry the offending term itself, not a sentence about it. A
-  % formatted string here reads well in a toplevel backtrace and is useless to
-  % everything else: `catch/3` can no longer match on the name, and the two
-  % test_front.pl assertions that say a free name names *itself* in the error
-  % went red against a payload they could not spell. SWI renders the bare forms
-  % perfectly well on their own — `type_error(atom, succ@_G1)` prints the
-  % compound that was mistaken for a name, which is the thing worth seeing.
+  % Both branches carry the offending term itself, not a sentence about it: a
+  % formatted string reads well in a backtrace but `catch/3` cannot match on it,
+  % which turned the two assertions that a free name names *itself* red against
+  % a payload they could not spell.
 at_index([], Y, _) :- (atomic(Y) -> existence_error(name, Y) ; type_error(atom, Y)).
 %!  index(+Name, -Index) is det.
-%
-%   Index is Name's De Bruijn index in the current scope. The two goals are
-%   joined by =|in|= rather than =|,|=, which is not optional: =|,|= is priority
-%   1000 and =|in|= is 999, so a comma would parse as one term and eval/3 would
-%   traverse it as plain data, compiling this to a fact whose "index" is the
-%   conjunction itself.
-
+%   Name's De Bruijn index in the current scope. The two goals are joined by
+%   =|in|=, not =|,|=, and this is the reference case for it: =|,|= is 1000 and
+%   =|in|= is 999, so a comma makes the whole right-hand side one comma term,
+%   which eval/3 traverses as plain *data*, compiling to a fact whose "index" is
+%   the conjunction itself. Every =|::=|= here chains with =|in|=.
 index(Name) ::= b_getval(name_store, Store) in #at_index(Store, Name).
 
+%!  name_ref(@X) is semidet.
+%   True when X is a name rather than a surface term: every constructor below
+%   takes an argument except =set=, so a surface term is a compound or that atom.
+%   =|\+ compound|=, not =|atom/1|= — an annotated binder pushes whatever sits
+%   left of the =|:|=, normally an unbound Prolog *variable*, which at_index/3
+%   matches with =|==|=; under =|atom/1|= a bare =|P|= would fall through to
+%   =|#call|= and throw. Excluding =set= is defensive, else it would raise
+%   =|existence_error(name, set)|= (set_is_never_read_as_a_name).
+name_ref(X) :- \+ compound(X), X \== set.
+
+%!  ty_ref(+Operand, -Surface) is det.
+%!  tm_ref(+Operand, -Surface) is det.
+%   Surface is Operand as a surface term, wrapping a bare name in =|ty|= or
+%   =|tm|= by the class of the position it was written in; a surface term comes
+%   back unchanged, so both are idempotent. =|ty(X)|=/=|tm(X)|= on the right are
+%   plain *data*, so what comes back is a closure still awaiting its output —
+%   why front.pl's build_sort1/build_term1 base clauses use these rather than
+%   ty_call/tm_call (bare_goal_with_no_binders_names_itself).
+%
+%   Both are pure term rewriting and **must stay that way**: no b_getval, no
+%   b_setval, no index/2. That is why a binder can pre-normalise its body with
+%   =|#scope(Name, #ty_ref(Body))|= — eval_args/3 hoists the ty_ref goal ahead of
+%   scope/3's push, harmless only because it resolves nothing, the lookup
+%   happening later inside =|call(ty(X), R)|=. Add a store access and every
+%   nested annotation mis-indexes (implicit_annotation_resolves_in_enclosing_scope).
+ty_ref(X) ::= (name_ref(X) -> ty(X) ; X).
+tm_ref(X) ::= (name_ref(X) -> tm(X) ; X).
+
+  % Normalise an operand and apply it: the drop-in replacement for `#call`, used
+  % by every constructor below in a sort or expr position.
+ty_call(X) ::= #call(#ty_ref(X)).
+tm_call(X) ::= #call(#tm_ref(X)).
+
   % Binders. The annotation is evaluated before scope/3 pushes the name, so it
-  % is resolved outside the scope it introduces.
-lam(Name : Sort, Expr)    ::= lam(#call(Sort), #scope(Name, Expr)).
-pi(Name : Sort, Body)     ::= pi(#call(Sort), #scope(Name, Body)).
-fun(Name : Kind, Body)    ::= fun(#call(Kind), #scope(Name, Body)).
-forall(Name : Kind, Body) ::= forall(#call(Kind), #scope(Name, Body)).
-  % The same two binders with the name made optional: `(x : T) --> B` names the
-  % bound variable, a bare `T --> B` leaves it anonymous. The branch is written
-  % with the `(Cond -> Then ; Else)` form eval already knows (eval.pl:254) and
-  % *not* with an `if/3` term: `if` is absent from special_form/1
-  % (eval.pl:140-146), so an `if(...)` right-hand side was traversed as plain
-  % data — it emitted both branches' goals unconditionally and handed back the
-  % `if/3` term itself where a `pi` belongs, which made every `-->` throw
-  % `Arguments are not sufficiently instantiated` from `call(T, _)` on the
-  % branch that was never meant to run.
-  %
-  % The guard is `subsumes_term/2` rather than `C = (X : T)`: on an unbound `C`
-  % a plain unification would *bind* it to an annotation instead of testing it,
-  % which is the hazard at eval.pl:250. The destructuring `=` is safe only once
-  % that test has passed, and it is joined with `in` (999) rather than `,`
-  % (1000), or the branch would parse as one comma term and be traversed as
-  % data.
+  % resolves outside the scope it introduces; the body is *normalised* before
+  % the push but not resolved, for the reason ty_ref/2 gives.
+lam(Name : Sort, Expr)    ::= lam(#ty_call(Sort), #scope(Name, #tm_ref(Expr))).
+pi(Name : Sort, Body)     ::= pi(#ty_call(Sort), #scope(Name, #ty_ref(Body))).
+fun(Name : Kind, Body)    ::= fun(#call(Kind), #scope(Name, #tm_ref(Body))).
+forall(Name : Kind, Body) ::= forall(#call(Kind), #scope(Name, #ty_ref(Body))).
+  % The same two binders with the name optional: `(x : T) --> B` names the bound
+  % variable, bare `T --> B` leaves it anonymous. Three choices, each against a
+  % bug this line had. Eval's `(Cond -> Then ; Else)`, *not* an `if/3` term —
+  % `if` is absent from eval's `special_form/1`, so an `if(...)` right-hand side
+  % was traversed as data, emitting both branches' goals and handing back the
+  % `if/3` term where a `pi` belongs. `subsumes_term/2`, not `C = (X : T)`,
+  % which on an unbound `C` would *bind* it (`at_index/3`). And `in`, not `,`,
+  % joining the destructuring `=` (`index/2`).
 C --> Body ::= (subsumes_term((_ : _), C)
-                 -> C = (X : T) in pi(#call(T), #scope(X, Body))
-                 ;  pi(#call(C), #scope(_, Body))).
-  % `?` is the expr-level counterpart of `-->`: same optional name, but a λ
-  % rather than a Π. Its annotated branch used to build `pi`, left over from
-  % copying the two lines above and editing only the last. That could not have
-  % been right whichever binder `?` was meant to be, because both branches share
-  % one `Body`: `pi/2` is `pi(#sort, #sort)` and `lam/2` is `lam(#sort, #expr)`
-  % (logic.pl:38, 33), so a `pi` branch beside a `lam` branch demands that Body
-  % be a sort and an expr at once. Nothing outside this line ever used `?`, so
-  % the disagreement never surfaced.
+                 -> C = (X : T) in pi(#ty_call(T), #scope(X, #ty_ref(Body)))
+                 ;  pi(#ty_call(C), #scope(_, #ty_ref(Body)))).
+  % `?` is the expr-level counterpart of `-->`: same optional name, a λ rather
+  % than a Π. Its annotated branch used to build `pi`, copied from above. A
+  % constructor's branches must agree on what their shared sub-term is, and that
+  % could not have been right either way: both share one `Body`, and logic.pl
+  % has `pi(#sort, #sort)` against `lam(#sort, #expr)`, so Body would be a sort
+  % and an expr at once. Nothing used `?`, so it never surfaced.
 C ? Body ::= (subsumes_term((_ : _), C)
-               -> C = (X : T) in lam(#call(T), #scope(X, Body))
-               ;  lam(#call(C), #scope(_, Body))).
-  % Constructors that bind nothing, so both sub-terms see the same scope.
-app(F, X) ::= app(#call(F), #call(X)).
-F @ X ::= app(#call(F), #call(X)).
-F @@ X ::= spc(#call(F), #call(X)).
-use(F, S) ::= use(#call(F), #call(S)).
-spc(S, X) ::= spc(#call(S), #call(X)).
-arr(S, K) ::= arr(#call(S), #call(K)).
-T ==> U ::= arr(#call(T), #call(U)).
+               -> C = (X : T) in lam(#ty_call(T), #scope(X, #tm_ref(Body)))
+               ;  lam(#ty_call(C), #scope(_, #tm_ref(Body)))).
+  % Constructors that bind nothing, so both sub-terms see the same scope. Each
+  % wrapper is the class logic.pl's grammar gives that position — `arr`'s second
+  % operand being a kind, which has no name form to infer.
+app(F, X) ::= app(#tm_call(F), #tm_call(X)).
+F @ X ::= app(#tm_call(F), #tm_call(X)).
+F @@ X ::= spc(#ty_call(F), #tm_call(X)).
+use(F, S) ::= use(#tm_call(F), #ty_call(S)).
+spc(S, X) ::= spc(#ty_call(S), #tm_call(X)).
+arr(S, K) ::= arr(#ty_call(S), #call(K)).
+T ==> U ::= arr(#ty_call(T), #call(U)).
 set       ::= set.
 
-  % References. `ty` and `tm` are the two ways a name is used, and they differ
-  % only in the tag the index ends up under.
+  % References: the two ways a name is used, differing only in the tag the index
+  % ends up under. Neither is idempotent nor must become so — `tm (f @ x)` has
+  % to keep raising `type_error(atom, f @ x)` rather than reading an application
+  % as a name (test_front.pl's non_atomic_name_is_reported).
 ty(Name) ::= type(#index(Name)).
 tm(Name) ::= term(#index(Name)).
 
 %!  raw(+Term, -Term) is det.
-%
-%   Escape hatch: a term that is already raw, embedded in a surface term
-%   unchanged. Nothing inside it is resolved.
-
+%   Escape hatch: an already-raw term embedded in a surface term unchanged.
+%   Nothing inside it is resolved.
 raw(X) ::= X.
 
-  % Context items. `term`/`type` tag a ctx entry with the class of the name it
-  % binds, where `tm`/`ty` above refer to one that is already bound.
-term(Sort) ::= term(#call(Sort)).
+  % Context items: `term`/`type` tag a ctx entry with the class of the name it
+  % binds, where `tm`/`ty` above refer to one already bound.
+term(Sort) ::= term(#ty_call(Sort)).
 type(Kind) ::= type(#call(Kind)).
 
 %!  build(+Names:list, +Surface, -Raw) is nondet.
-%
 %   Raw is the raw term Surface denotes, with Names in scope innermost first.
 %   Names is normally ctx/3's third argument.
-
 build(Names, Surface, Raw) :-
     b_setval(name_store, Names),
     call(Surface, Raw).
 
-
 %!  build(+Surface, -Raw) is nondet.
-%
-%   As build/3 for a closed term. Any name Surface does not bind itself is an
+%   As build/3 for a closed term: any name Surface does not bind itself is an
 %   existence_error.
-
 build(Surface, Raw) :- build([], Surface, Raw).
 
 %!  ctx(+Items:list, -Ctx, -Names:list) is nondet.
-%
-%   Ctx is the raw context the named Items denote, and Names is their names in
-%   the order build/3 wants. Each item is =|Name : term(Sort)|= or
-%   =|Name : type(Kind)|=.
-%
-%   Items runs innermost first, matching both the dot/2 chain it builds — whose
-%   head is index zero, the most recent binding — and the store itself. The
-%   recursion therefore goes to the tail before resolving an item, so an item's
-%   annotation sees only the entries to its right.
-%
-%   Two outputs rather than one is why this is a plain clause and not a =|::=|=
-%   definition.
-%
-%   Note that this is *not* scope-neutral: it exits with the store holding the
-%   tail's names rather than all of them. Calling build/3 with Names afterwards
-%   sets the store correctly; applying a surface term with call/2 directly
-%   instead gives indices quietly shifted by one.
-
+%   Ctx is the raw context the named Items denote, Names their names in the order
+%   build/3 wants; each item is =|Name : term(Sort)|= or =|Name : type(Kind)|=.
+%   Two outputs is why this is a plain clause and not a =|::=|= definition. Items
+%   runs innermost first, matching both the dot/2 chain it builds — head is index
+%   zero — and the store, so an item's annotation sees only the entries to its
+%   right. *Not* scope-neutral: it exits with the store holding the tail's names
+%   only, so build/3 with Names must follow, a bare call/2 giving indices
+%   quietly shifted by one.
 ctx([], nil, []).
 ctx([Name : Item | Rest], dot(RawItem, RawRest), [Name|Names]) :-
     ctx(Rest, RawRest, Names),

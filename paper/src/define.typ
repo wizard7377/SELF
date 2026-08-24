@@ -15,3 +15,4 @@ However, just like the $lambda_Pi$ calclus presented by Harper et al. #inline-no
 - As a logic programming language #inline-note[Link lambda prolog], with types being identified with programs and terms being identified with executions of those programs.
 - As a very minimal metalogic, denying the structural rules, without variable names where every judgement can be made into an equivalent categorical judgement
 
+Ultimately, SELF is described as a lambda calculus with top-level term polymorphism.

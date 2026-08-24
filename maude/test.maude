@@ -1,0 +1,9 @@
+sload ./self.maude
+sload ./util.maude
+
+--- `infer` is Ctx Head ~> Type, two arguments. The three-place reading is
+--- `solve : Ctx Expr Type -> Bool`, which is declared with no equations yet.
+--- The answer is ty 1, not ty 0: `_at_` shifts the entry it finds by its own
+--- index, so an entry read at index 1 comes back shifted by one.
+red in FULL : infer(ty 0 ; set, tm 0) .
+red in FULL : infer(ty 0 ; set, tm 1) .
