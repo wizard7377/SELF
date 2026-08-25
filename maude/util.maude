@@ -1,38 +1,69 @@
 
 sload ./self.maude
 
-fmod SELF-TERM is
+    
+mod SELF-BINDER is     
     pr SELF-LANG .
-    var T : Term .
+    sort Binder .
+    subsort Type < Binder .
+    op _::_ : Qid Type -> Binder [].
+endm
+mod SELF-TERM is
+    pr SELF-LANG .
+    vars T U V : Term .
     sort Term .
-    subsorts Head Expr Form Sort Type Poly Kind < Term .
+    subsorts Head Expr Form Sort Type Poly Kind Qid < Term .
+    sort Cls CExpr CType CKind CNone COver .
+    subsort CExpr CType CKind CNone COver < Cls .
+    op cExpr : -> CExpr .
+    op cType : -> CType .
+    op cKind : -> CKind .
+    op cNone : -> CNone .
+    op cOver : Cls Cls -> COver .
 
-    op try-head : Term ~> Head .
-    op try-expr : Term ~> Expr .
-    op try-form : Term ~> Form .
-    op try-sort : Term ~> Sort .
-    op try-type : Term ~> Type .
-    op try-poly : Term ~> Poly .
-    op try-kind : Term ~> Head .
+    op __ : Term Term -> Term .
+    op _-->_ : Binder Term -> Term . 
+    op fn_._ : Binder Term -> Term .
 
-    ceq try-head(T) = T if T : Head . 
-    ceq try-expr(T) = T if T : Expr .
-    ceq try-form(T) = T if T : Form .
-    ceq try-sort(T) = T if T : Sort .
-    ceq try-type(T) = T if T : Type .
-    ceq try-poly(T) = T if T : Poly .
-    ceq try-kind(T) = T if T : Kind .
 endfm
 
-   
-mod ELAB is
-    inc SELF-TERM .
-    vars A B C F G H P Q R S T W X Y Z .
-    op mu : Term Term -> Term .
-    op __ : Term Term -> Term [prec 10 gather (e E)] .
-    op _-->_ : Term Term -> Term [prec 10 gather (E e)] .
-    op fn_._ : Term Term -> Term .
-    eq F X = app(F, X) if F : Head /\ X : Expr .
-    eq F X = spec(F, X) if F : Sort /\ X : Expr .
-    eq F X = 
-endm
+
+mod SELF-STORE is
+    pr SELF-TERM .
+    sort Store .
+    vars A B C : Term .
+    vars S T : Store .
+    vars X Y Z : Qid .
+    vars I J : Info .
+
+    sort Maybe-Qid .
+    subsort Qid < Maybe-Qid .
+    op nothing : -> Maybe-Qid .
+
+    op empty : Cls -> Store .
+    op binds : Maybe-Qid Cls Store -> Store .
+
+    sort Info .
+    op info : Cls Name -> Info [ctor] .
+    op get-cls : Info -> Cls .
+    op get-name : Info -> Name .
+    eq get-cls(C:Cls, N:Name) = C:Cls .
+    eq get-name(C:Cls, N:Name) = N:Name .
+    op at-qid : Qid Store ~> Info
+    ceq at-qid(X, binds(Y, C:Cls, S)) = info(C:Cls, z) if X = Y .
+    ceq at-qid(X, binds(Y, C:Cls, S)) = info(D:Cls, s(N:Name)) if info(D:Cls, N:Name) = at-qid(X, S) .
+
+
+    op cls-of : Store Term -> Cls .
+    eq cls-of(T, app(A, B)) = cExpr .
+    eq cls-of(T, spec(A, B)) = cType .
+    eq cls-of(T, set) = cKind .
+    ceq cls-of(T, __(A, B)) = C:Cls if cOver(D:Cls, C:Cls) := cls-of(T, A) .
+    eq cls-of(T, arrow(A, B)) = cKind .
+    eq cls-of(T, forall(A, B)) = cType .
+    eq cls-of(T, pi(A, B)) = cType .
+    ceq cls-of(T, A) = get-cls(at-qid(A, T)) if A : Qid .
+    eq cls-of(T, A) = cNone [owise] .
+
+
+endm 
