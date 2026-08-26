@@ -1,9 +1,51 @@
-sload ./self.maude
 sload ./util.maude
 
---- `infer` is Ctx Head ~> Type, two arguments. The three-place reading is
---- `solve : Ctx Expr Type -> Bool`, which is declared with no equations yet.
---- The answer is ty 1, not ty 0: `_at_` shifts the entry it finds by its own
---- index, so an entry read at index 1 comes back shifted by one.
-red in FULL : infer(ty 0 ; set, tm 0) .
-red in FULL : infer(ty 0 ; set, tm 1) .
+***(
+
+Tests for the surface syntax in util.maude. One top-level command per check,
+each asserting against a core term written out by hand -- never against a
+re-derivation of the same thing through the same code.
+
+Read stderr before reading the results. A statement that fails to parse is not
+a statement that fails, it is one that is ABSENT, and an absent check cannot go
+red. Grepping the output for false is therefore not enough: a skipped command
+prints nothing at all. Count instead --
+
+    maude -no-banner ./test.maude > o.txt 2> e.txt < /dev/null
+    grep -c '^result Bool: true' o.txt
+    grep -c '^reduce in SELF-TEST' o.txt
+    grep -c '^red in SELF-TEST' test.maude     --- these three must agree
+    grep -c '^Term:' o.txt
+    grep -c '^parse in SELF-TEST' test.maude   --- and these two
+
+-- and check each Term line against the --- comment under the parse that
+produced it. Redirect stdin: with a file argument Maude still opens its
+interactive loop afterwards and will sit there.
+
+This file's whole previous version was lost that way. It joined 48 rows into
+one term and reduced it once; the rows spelled the telescope separator & while
+util.maude declares _;_, so both the fixture and the suite failed to parse and
+"red suite ." reported the constant suite at 0 rewrites -- green-looking output
+from a file that had never run a single check. Separate commands are what
+contain that: a command that does not parse is skipped on its own.
+
+The expected stderr is exactly twelve Advisories -- thirty-six lines, since
+each wraps to three -- about replace-name being ad-hoc overloaded, a pair per
+module importing SELF-LANG. They come from self.maude declaring replace-name
+seven times over unrelated sorts and predate all of this. Anything else,
+including "ambiguous term, two parses", means Maude picked a reading
+arbitrarily and the check below it is answering a question you did not ask.
+
+)
+
+fmod SELF-TEST is
+    pr SELF-FULL .
+    op sig : -> Sig .
+    eq sig = (
+          'nat :: set ;
+          'add :: 'nat --> 'nat --> 'nat --> 'set ;
+          '0 :: 'nat ;
+          's :: 'nat --> 'nat ;
+          'add-0 :: ('x :: 'nat) --> 'add 'x '0 'x ;
+          'add-s :: ('x 'y 'z :: 'nat) --> 'add
+        )

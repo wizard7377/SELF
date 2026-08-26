@@ -187,6 +187,7 @@ fth CTX is
     op ctxi-to-type : Ctxi ~> Kind .
     op _term-at_ : Ctx Name ~> Type [prec 9] .
     op _type-at_ : Ctx Name ~> Kind [prec 9] .
+    
 endfth
 fmod SELF-CTX is
     pr SELF-LANG .
@@ -217,6 +218,16 @@ fmod SELF-CTX is
     op _type-at_ : Ctx Name ~> Kind [prec 9] .
     eq [type-at-def] : G:Ctx type-at N:Name = ctxi-to-type(G:Ctx at N:Name) .
     
+
+    op _embed_ : Form Ctx -> Form .
+    op _given_ : Poly Ctx -> Poly .
+    eq F:Form embed nil = F:Form .
+    eq F:Form embed (term(T:Type) dot C:Ctx) = lambda(T:Type, F:Form) embed C:Ctx .
+    eq F:Form embed (type(K:Kind) dot C:Ctx) = functor(K:Kind, F:Form) embed C:Ctx .
+    eq P:Poly given nil = P:Poly .
+    eq P:Poly given (term(T:Type) dot C:Ctx) = pi(T:Type, P:Poly) given C:Ctx .
+    eq P:Poly given (type(K:Kind) dot C:Ctx) = forall(K:Kind, P:Poly) given C:Ctx .
+
 endfm
 fmod SELF-HSUB is
     pr SELF-LANG .
@@ -233,7 +244,7 @@ fmod SELF-HSUB is
     vars G : Ctx .
     vars I : Ctxi .
     
-
+    --- Arity needs to be like this so that the remains functional 
     op hsub-head : Name Arity Expr Head ~> Expr .
     ceq [hsub-head-trm] : hsub-head(N, A, E, trm(M)) = E if N = M .
     op hsub-expr : Name Arity Expr Expr ~> Expr .
@@ -301,11 +312,20 @@ fmod SELF-CORE is
     eq [solve-poly-owise] : solve-poly(G, F, P) = false [owise] .
 endfm
 
-
-fmod ITSELF is 
+fmod SELF-CHECK is
     pr SELF-CORE .
-    pr SELF-CTX .
-    pr SELF-HSUB .
-    op mu : Type Expr -> Expr .
-    op case : Type Name Expr Expr Expr -> Expr .
+
+    op is-of-raw : Ctx Form Poly ~> Bool .
+    eq is-of-raw(C:Ctx, F:Form, P:Poly) = solve-poly(C:Ctx, F:Form, P:Poly) or (infer(C:Ctx, F:Form) == P:Poly) .
+
+    op is-of : Ctx Form Poly ~> Bool .
+    eq is-of(C:Ctx, F:Form, P:Poly) = is-of-raw(nil, F:Form embed C:Ctx, P:Poly given C:Ctx) and is-of-raw(C:Ctx, F:Form, P:Poly) .
+
 endfm
+    
+
+
+--- The surface syntax that once started here (SELF-PExpr, and a SELF-FULL with
+--- `ty_`/`tm_` on Qid) lives in util.maude now, which reuses the name SELF-FULL.
+--- Both stubs were unterminated, so Maude discarded them with a syntax error at
+--- load; that error was this file's only one.

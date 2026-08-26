@@ -1,69 +1,429 @@
+--- TODO Better names
+in ./self.maude
 
-sload ./self.maude
+***(
 
+A surface syntax for SELF.
+
+self.maude is raw De Bruijn: three hierarchies (Head < Expr < Form for terms,
+Sort < Type < Poly for types, and Kind) with a separate constructor per
+combination, so writing a term by hand means picking the constructor AND
+counting indices. This file adds one arrow _-->_, one application __, one
+abstraction fn_._, named binders _::_, and define, and elaborates them down in
+two phases:
+
+  nf   normalize -- unfold defines, eta-expand every fn-bound name at its
+       annotation, contract beta redexes. Nominal, on the Uids, before any
+       index exists.
+  el   elaborate -- resolve names to De Bruijn indices, and pick the core
+       constructor from the SORT of each already-elaborated subterm.
+
+SELF-SURFACE, SELF-NORM, SELF-ELAB and SELF-FRONT import SELF-LANG and SELF-CTX
+but never SELF-CORE, so the pass finishes -- with one result, or none -- before
+infer, check and solve-* come into scope in SELF-FULL.
+
+nf does not terminate on a surface term with no normal form, nor on a cyclic
+define. Both are ruled out by construction rather than checked for.
+
+A block comment runs to its matching close paren, and two things break that
+match: a backquote against a paren, the backquote being Maude's escape
+character, and a comment-opening sequence written out inside a comment. Either
+silently deletes whole modules with no diagnostic at all -- the only symptom is
+a later module reporting that this one does not exist. So: no backquotes
+anywhere in this file, and quote code in a comment plainly.
+
+A line comment is NOT immune, and this is the one that has actually bitten: a
+dashed comment whose text opens with a paren is a BLOCK comment, and it ends at
+the matching close paren rather than at the end of the line. Whatever follows on
+that line is live code. A balanced one-line aside survives by accident, since
+its paren closes where the line would have ended anyway; anything else feeds the
+parser garbage several statements later. Never start a comment's text with a
+paren -- reword instead.
+
+)
+
+fmod SELF-SURFACE is
+    pr QID .
+    pr SELF-LANG .
+
+    sorts Term Binder Sig Idx Core IdxSet Uid .
+
+    --- Core is the pass's success predicate: X : Core holds exactly when
+    --- elaboration produced a core term. It merges [Form], [Poly] and [Kind]
+    --- into one kind, so a failed core reduction prints as [Sig], not [Type].
+    --- Uid must stay OUT of it: el's raw-core clause is written over Core, so a
+    --- Uid inside would make it match every unresolved name and shadow the two
+    --- find clauses, and ok? would call an unbound qid a success.
+    subsorts Form Poly Kind < Core < Term .
+    subsort Qid < Uid < Idx < Term .
     
-mod SELF-BINDER is     
-    pr SELF-LANG .
-    sort Binder .
-    subsort Type < Binder .
-    op _::_ : Qid Type -> Binder [].
-endm
-mod SELF-TERM is
-    pr SELF-LANG .
-    vars T U V : Term .
-    sort Term .
-    subsorts Head Expr Form Sort Type Poly Kind Qid < Term .
-    sort Cls CExpr CType CKind CNone COver .
-    subsort CExpr CType CKind CNone COver < Cls .
-    op cExpr : -> CExpr .
-    op cType : -> CType .
-    op cKind : -> CKind .
-    op cNone : -> CNone .
-    op cOver : Cls Cls -> COver .
+    --- A bare annotation binds no name and a bare binder is a one-entry
+    --- signature, so both chains go upward.
+    subsort Term < Binder < Sig .
 
-    op __ : Term Term -> Term .
-    op _-->_ : Binder Term -> Term . 
-    op fn_._ : Binder Term -> Term .
+    op _#_ : Uid Name -> Idx [prec 5] .
+    --- Internal. A freshened binder name, from sub's capture avoidance.
+    --- Counting in a constructor of our own cannot collide with a user's Uid.
 
+    op anon : -> Idx .
+    --- Internal. The name of an unannotated binder; find is never asked for it.
+
+    op _::_ : Idx Term -> Binder [prec 23] .
+    --- Over Term, not the overloads Uid Type and Uid Kind: term-binder vs
+    --- type-binder is settled by push, from the sort the annotation ELABORATES
+    --- to. Split, the declaration would not let 'x :: 'nat work at all.
+
+    --- Three facts, each found by experiment and each the opposite of the
+    --- obvious guess. . works as a mixfix token despite terminating statements.
+    --- In a gather pattern E is equal-or-lower precedence and e strictly lower,
+    --- so (E e) is LEFT associative and (e E) RIGHT; swapped, they do not
+    --- misbehave, they fail to parse, and a statement that fails to parse is
+    --- absent. gather (& E) is what lets fn's body be another fn.
+    op __ : Term Term -> Term [prec 21 gather (E e)] .
+    op _-->_ : Binder Term -> Term [prec 35 gather (e E)] .
+    op fn_._ : Binder Term -> Term [prec 62 gather (& E)] .
+
+    op tnil : -> Sig .
+    op _;_ : Sig Sig -> Sig [assoc id: tnil prec 75] .
+    --- ; and not , : with , an inline signature in elabIn's first argument is
+    --- genuinely ambiguous and Maude resolves it arbitrarily. SELF-ELAB declares
+    --- _;_ again over Frame Env; that overload is unambiguous, since fr builds
+    --- nothing that is also a Sig.
+
+    op define : Uid ~> Term .
+    --- Partial, deliberately equation-free: a user module adds them. Unfolding
+    --- happens in nf, not here -- see the note there for why it cannot be global.
+
+    op declare : Uid Term ~> Term .
+    op named : Uid Term ~> Term .
+    var NM : Idx .
+    var SS : IdxSet .
+    vars SA SB : Term .
+    var CC : Core .
+    vars M N P : Name .
+
+    op none : -> IdxSet .
+    op one : Idx -> IdxSet .
+    op _|_ : IdxSet IdxSet -> IdxSet [assoc comm id: none prec 78] .
+    --- one rather than subsort Idx < IdxSet, which would put _|_ in scope on
+    --- surface terms by connecting IdxSet to Term's component.
+
+    op _in_ : Idx IdxSet -> Bool [prec 79] .
+    eq NM in (one(NM) | SS) = true .
+    eq NM in SS = false [owise] .
+
+    op _\_ : IdxSet Idx -> IdxSet [prec 79] .
+    eq (one(NM) | SS) \ NM = SS \ NM .
+    eq SS \ NM = SS [owise] .
+
+    op free-vars : Term -> IdxSet .
+    --- A raw core subterm is nameless. An annotation is outside the scope its
+    --- own binder opens, so only the BODY loses the bound name.
+    eq free-vars(CC) = none .
+    eq free-vars(NM) = one(NM) .
+    eq free-vars(SA SB) = free-vars(SA) | free-vars(SB) .
+    eq free-vars(SA --> SB) = free-vars(SA) | free-vars(SB) .
+    eq free-vars((NM :: SA) --> SB) = free-vars(SA) | (free-vars(SB) \ NM) .
+    eq free-vars(fn SA . SB) = free-vars(SA) | free-vars(SB) .
+    eq free-vars(fn (NM :: SA) . SB) = free-vars(SA) | (free-vars(SB) \ NM) .
+
+    op bump : Name Name Name -> Name .
+    --- bump(Amount, Cutoff, Index): raise a free index, leave a bound one. The
+    --- succ case leans on SELF-NAME declaring _+_ assoc comm -- that is what
+    --- reduces M + s(P) to s(M + P) for a variable M.
+    eq bump(M, z, P) = M + P .
+    eq bump(M, s(N), z) = z .
+    eq bump(M, s(N), s(P)) = s(bump(M, N, P)) .
+
+    op lft : Name Name Core ~> Core .
+    --- lft(Amount, Cutoff, Term): shift the free indices of a raw core term.
+    --- Not SELF-LANG's shift-* family, which increments the shift AMOUNT on
+    --- crossing a binder where a cutoff should rise, and so moves bound indices.
+
+    --- arr is treated as BINDING. self.maude contradicts itself -- hsub-kind's
+    --- arr clause recurses with s(N), shift-kind's does not -- so the frontend
+    --- has to pick, and binding is what makes arr : Type Kind mirror
+    --- pi : Type Type. el pushes a frame for arr for the same reason. The cost:
+    --- a dependent kind becomes writable and check-spec leaves its index 0
+    --- dangling, unobserved so far only because _at_ mis-shifts such a kind
+    --- first (the shift note in test.maude).
+    eq lft(M, N, trm(P)) = trm(bump(M, N, P)) .
+    eq lft(M, N, app(H:Head, E:Expr)) = app(lft(M, N, H:Head), lft(M, N, E:Expr)) .
+    eq lft(M, N, lambda(T:Type, E:Expr)) = lambda(lft(M, N, T:Type), lft(M, s(N), E:Expr)) .
+    eq lft(M, N, functor(K:Kind, F:Form)) = functor(lft(M, N, K:Kind), lft(M, s(N), F:Form)) .
+    eq lft(M, N, typ(P)) = typ(bump(M, N, P)) .
+    eq lft(M, N, spec(S:Sort, E:Expr)) = spec(lft(M, N, S:Sort), lft(M, N, E:Expr)) .
+    eq lft(M, N, pi(T:Type, U:Type)) = pi(lft(M, N, T:Type), lft(M, s(N), U:Type)) .
+    eq lft(M, N, forall(K:Kind, Q:Poly)) = forall(lft(M, N, K:Kind), lft(M, s(N), Q:Poly)) .
+    eq lft(M, N, set) = set .
+    eq lft(M, N, arr(T:Type, K:Kind)) = arr(lft(M, N, T:Type), lft(M, s(N), K:Kind)) .
 endfm
 
+fmod SELF-NORM is
+    pr SELF-SURFACE .
 
-mod SELF-STORE is
-    pr SELF-TERM .
-    sort Store .
-    vars A B C : Term .
-    vars S T : Store .
-    vars X Y Z : Qid .
-    vars I J : Info .
+    vars NM NB NC : Idx .
+    var SS : IdxSet .
+    var QQ : Uid .
+    var NN M N : Name .
+    vars SA SB SN SX SD T U V : Term .
+    var CC : Core .
 
-    sort Maybe-Qid .
-    subsort Qid < Maybe-Qid .
-    op nothing : -> Maybe-Qid .
+    op fresh : Idx IdxSet -> Idx .
+    op base : Idx -> Uid .
+    op try : Uid Name IdxSet ~> Idx .
+    eq base(QQ) = QQ .
+    eq base(QQ # NN) = QQ .
+    eq base(anon) = 'anon .
+    eq fresh(NM, SS) = try(base(NM), z, SS) .
+    ceq try(QQ, NN, SS) = (QQ # NN) if (QQ # NN) in SS = false .
+    ceq try(QQ, NN, SS) = try(QQ, s(NN), SS) if (QQ # NN) in SS = true .
 
-    op empty : Cls -> Store .
-    op binds : Maybe-Qid Cls Store -> Store .
+    op sub : Idx Term Term -> Term .
+    --- sub(N, X, T): capture-avoiding, replace N by X throughout T.
+    eq sub(NM, SX, CC) = CC .
+    eq sub(NM, SX, NM) = SX .
+    ceq sub(NM, SX, NB) = NB if NM =/= NB .
+    eq sub(NM, SX, SA SB) = sub(NM, SX, SA) sub(NM, SX, SB) .
 
-    sort Info .
-    op info : Cls Name -> Info [ctor] .
-    op get-cls : Info -> Cls .
-    op get-name : Info -> Name .
-    eq get-cls(C:Cls, N:Name) = C:Cls .
-    eq get-name(C:Cls, N:Name) = N:Name .
-    op at-qid : Qid Store ~> Info
-    ceq at-qid(X, binds(Y, C:Cls, S)) = info(C:Cls, z) if X = Y .
-    ceq at-qid(X, binds(Y, C:Cls, S)) = info(D:Cls, s(N:Name)) if info(D:Cls, N:Name) = at-qid(X, S) .
+    --- Unannotated: binds no name, so neither shadowing nor capture arises.
+    eq sub(NM, SX, SA --> SB) = sub(NM, SX, SA) --> sub(NM, SX, SB) .
+    eq sub(NM, SX, fn SA . SB) = fn sub(NM, SX, SA) . sub(NM, SX, SB) .
 
+    --- Shadowed: the body is already finished, the annotation is not -- it sits
+    --- outside the scope its binder opens.
+    eq sub(NM, SX, (NM :: SA) --> SB) = (NM :: sub(NM, SX, SA)) --> SB .
+    eq sub(NM, SX, fn (NM :: SA) . SB) = fn (NM :: sub(NM, SX, SA)) . SB .
 
-    op cls-of : Store Term -> Cls .
-    eq cls-of(T, app(A, B)) = cExpr .
-    eq cls-of(T, spec(A, B)) = cType .
-    eq cls-of(T, set) = cKind .
-    ceq cls-of(T, __(A, B)) = C:Cls if cOver(D:Cls, C:Cls) := cls-of(T, A) .
-    eq cls-of(T, arrow(A, B)) = cKind .
-    eq cls-of(T, forall(A, B)) = cType .
-    eq cls-of(T, pi(A, B)) = cType .
-    ceq cls-of(T, A) = get-cls(at-qid(A, T)) if A : Qid .
-    eq cls-of(T, A) = cNone [owise] .
+    --- A different name that X does not mention free: descend, binder intact.
+    ceq sub(NM, SX, (NB :: SA) --> SB) = (NB :: sub(NM, SX, SA)) --> sub(NM, SX, SB)
+        if NM =/= NB /\ NB in free-vars(SX) = false .
+    ceq sub(NM, SX, fn (NB :: SA) . SB) = fn (NB :: sub(NM, SX, SA)) . sub(NM, SX, SB)
+        if NM =/= NB /\ NB in free-vars(SX) = false .
 
+    --- A different name that X does mention free: rename it or the binder
+    --- captures.
+    ceq sub(NM, SX, (NB :: SA) --> SB) = (NC :: sub(NM, SX, SA)) --> sub(NM, SX, sub(NB, NC, SB))
+        if NM =/= NB /\ NB in free-vars(SX) = true /\ NC := fresh(NB, free-vars(SX) | free-vars(SB)) .
+    ceq sub(NM, SX, fn (NB :: SA) . SB) = fn (NC :: sub(NM, SX, SA)) . sub(NM, SX, sub(NB, NC, SB))
+        if NM =/= NB /\ NB in free-vars(SX) = true /\ NC := fresh(NB, free-vars(SX) | free-vars(SB)) .
 
-endm 
+    op elongate : Term Term -> Term .
+    --- elongate(T, U): T eta-expanded at type U, hereditarily. Every argument U
+    --- takes is made explicit, and each argument is itself elongated at its own
+    --- annotation. A U with no argument to make explicit falls to owise.
+    ---
+    --- The recursion is on the APPLIED term, elongate(T Arg, V) -- not
+    --- elongate(T, V) applied to Arg, which expands T at a type it does not
+    --- have. On A --> B --> C that spelling yields fn X :: A . (fn Y :: B . T Y)
+    --- X: one binder where two are due, and beta eats even that. test.maude's
+    --- elongate rows pin the binder count, which is what tells the two apart.
+    ---
+    --- The binder is freshened rather than reused: T is arbitrary and may
+    --- already mention the name a dependent arrow binds.
+    ceq elongate(T, U --> V) = fn (NC :: U) . elongate(T SX, V)
+        if NC := fresh(anon, free-vars(T) | free-vars(U) | free-vars(V))
+        /\ SX := elongate(NC, U) .
+    --- Dependent: V is under the arrow's binder, so the new name has to be
+    --- substituted through it, not just applied.
+    ceq elongate(T, (NM :: U) --> V) = fn (NC :: U) . elongate(T SX, sub(NM, SX, V))
+        if NC := fresh(NM, free-vars(T) | free-vars(U) | free-vars(V))
+        /\ SX := elongate(NC, U) .
+    eq elongate(T, U) = T [owise] .
+
+    --- Two things owise swallows with no signal, both unreachable today. An
+    --- annotation that arrives as raw core pi -- through a raw define -- is not
+    --- the surface _-->_ and gets no expansion. And a kind arrow, 'a --> set,
+    --- would expand a type family into fn X :: 'a . F X, which mk-lam has no
+    --- equation for, the core having no type-level lambda; that one needs a fn
+    --- binding a type family to bite, and only fn is hooked below.
+
+    op nf : IdxSet Term -> Term .
+    op beta : IdxSet Term Term -> Term .
+    --- nf(Bound, T): normalize T, where Bound is the names a binder has claimed
+    --- and a define therefore must not touch.
+
+    --- The unfold cannot be global. As ceq X = Y if Y := define(X) it stack-
+    --- overflows, since Maude normalizes define(Q)'s argument -- the very Uid
+    --- being rewritten -- before applying equations to it. Fixing the loop would
+    --- not help: a global equation on Uid has nowhere to put the shadowing test,
+    --- and would rewrite the name in _::_'s own BINDER position.
+
+    --- A definition BODY is captured by whatever binder it lands under, so it
+    --- normalizes under none rather than SS. The raw form define('nat) = typ(z)
+    --- is immune, since el lifts it.
+
+    --- owise covers every name the unfold does not reach: bound, undefined, and
+    --- the internal _#_ and anon forms. Undefined is the SD := condition's doing
+    --- -- define(QQ) with no equation stays an error term, which no Term variable
+    --- matches -- so the unfold cannot be inlined as nf(none, define(QQ)).
+    eq nf(SS, CC) = CC .
+    ceq nf(SS, QQ) = nf(none, SD) if QQ in SS = false /\ SD := define(QQ) .
+    eq nf(SS, NM) = NM [owise] .
+    eq nf(SS, SA SB) = beta(SS, nf(SS, SA), nf(SS, SB)) .
+    eq nf(SS, SA --> SB) = nf(SS, SA) --> nf(SS, SB) .
+    eq nf(SS, (NM :: SA) --> SB) = (NM :: nf(SS, SA)) --> nf(one(NM) | SS, SB) .
+    eq nf(SS, fn SA . SB) = fn nf(SS, SA) . nf(SS, SB) .
+    --- Eta before beta: every occurrence of the bound name becomes the
+    --- ELONGATION of that name, and only then is the body normalized. The
+    --- annotation is normalized first or a define standing for an arrow type
+    --- looks like an atom and expands to nothing.
+    ---
+    --- Beta then undoes the expansion wherever the occurrence was already
+    --- applied -- (fn X :: U . NM X) Arg contracts straight back -- so this
+    --- clause is a fixed point on a term that needed nothing. What survives is
+    --- the occurrences that were NOT applied, which is the whole point.
+    ---
+    --- This REPLACES the plain fn clause rather than sitting beside it: two eqs
+    --- matching the same fn and Maude picks between them arbitrarily.
+    ceq nf(SS, fn (NM :: SA) . SB) = fn (NM :: SN) . nf(one(NM) | SS, sub(NM, elongate(NM, SN), SB))
+        if SN := nf(SS, SA) .
+
+    --- A core beta redex is unrepresentable -- app is Head Expr -> Head, lambda
+    --- is Type Expr -> Expr, and Expr is not < Head -- so every surface redex
+    --- must be gone before el runs. That is also what lets fn quantify over a
+    --- kind and return a type. Only ANNOTATED redexes contract: an unannotated
+    --- one binds no name, so it falls to owise and then dies in el at mk-app.
+    eq beta(SS, fn (NM :: SA) . SB, SX) = nf(SS, sub(NM, SX, SB)) .
+    eq beta(SS, SA, SX) = SA SX [owise] .
+endfm
+
+fmod SELF-ELAB is
+    pr SELF-NORM .
+    pr SELF-CTX .
+
+    sorts Cls Slot Frame Env TRes .
+    ops tmC tyC : -> Cls .
+    op slot : Cls Name -> Slot .
+    op fr : Cls Idx -> Frame .
+    op mt : -> Env .
+    op _;_ : Frame Env -> Env [prec 40 gather (e E)] .
+    op tres : Env Ctx -> TRes .
+    op envP : TRes -> Env .
+    op ctxP : TRes -> Ctx .
+
+    vars NM NB : Idx .
+    vars CA CB : Cls .
+    vars IX LD : Name .
+    var E : Env .
+    vars SA SB : Term .
+    var CC : Core .
+    var BB : Binder .
+    var TL : Sig .
+    var G : Ctx .
+
+    eq envP(tres(E, G)) = E .
+    eq ctxP(tres(E, G)) = G .
+
+    op find : Idx Env ~> Slot .
+    --- Innermost frame first, so the nearest binder wins and an unbound name has
+    --- no Slot at all -- which is how el fails on one.
+    eq find(NM, fr(CA, NM) ; E) = slot(CA, z) .
+    ceq find(NM, fr(CA, NB) ; E) = slot(CB, s(IX))
+        if NM =/= NB /\ slot(CB, IX) := find(NM, E) .
+
+    op nms : Env -> IdxSet .
+    eq nms(mt) = none .
+    eq nms(fr(CA, NM) ; E) = one(NM) | nms(E) .
+
+    --- Head/Sort, Type/Kind and Expr/Form/Poly sit in different components, so
+    --- at most one equation matches any pair: the dispatch is deterministic with
+    --- no owise anywhere. Where none matches -- mk-lam(set, pi(..)), a type-level
+    --- lambda -- the term sticks in the kind, and that IS the failure signal.
+    op mk-app : Core Core ~> Core .
+    eq mk-app(H:Head, Y:Expr) = app(H:Head, Y:Expr) .
+    eq mk-app(S:Sort, Y:Expr) = spec(S:Sort, Y:Expr) .
+
+    op mk-arr : Core Core ~> Core .
+    eq mk-arr(T:Type, U:Type) = pi(T:Type, U:Type) .
+    eq mk-arr(K:Kind, Q:Poly) = forall(K:Kind, Q:Poly) .
+    eq mk-arr(T:Type, K:Kind) = arr(T:Type, K:Kind) .
+
+    op mk-lam : Core Core ~> Core .
+    eq mk-lam(T:Type, Y:Expr) = lambda(T:Type, Y:Expr) .
+    eq mk-lam(K:Kind, F:Form) = functor(K:Kind, F:Form) .
+
+    op push : Idx Core Env ~> Env .
+    --- The class of a binder is read off the sort of its elaborated annotation,
+    --- and that decides whether an occurrence comes back as trm or typ.
+    eq push(NM, T:Type, E) = fr(tmC, NM) ; E .
+    eq push(NM, K:Kind, E) = fr(tyC, NM) ; E .
+
+    op ctxi : Core ~> Ctxi .
+    eq ctxi(T:Type) = term(T:Type) .
+    eq ctxi(K:Kind) = type(K:Kind) .
+
+    op el : Env Name Term ~> Core .
+    --- el(Env, LiftDepth, T). Surface names need no shifting: a binder elaborates
+    --- its body under an EXTENDED environment. LiftDepth is only for raw core
+    --- subterms, which have indices already -- one is read in the ambient context
+    --- and lifted by the number of binders it sits under. Signature entries
+    --- elaborate at depth z, so define('nat) = typ(z) names the signature entry
+    --- rather than index 0 of wherever it lands.
+    eq el(E, LD, CC) = lft(LD, z, CC) .
+    ceq el(E, LD, NM) = trm(IX) if slot(tmC, IX) := find(NM, E) .
+    ceq el(E, LD, NM) = typ(IX) if slot(tyC, IX) := find(NM, E) .
+    eq el(E, LD, SA SB) = mk-app(el(E, LD, SA), el(E, LD, SB)) .
+    ceq el(E, LD, SA --> SB) = mk-arr(CC, el(push(anon, CC, E), s(LD), SB))
+        if CC := el(E, LD, SA) .
+    ceq el(E, LD, (NM :: SA) --> SB) = mk-arr(CC, el(push(NM, CC, E), s(LD), SB))
+        if CC := el(E, LD, SA) .
+    ceq el(E, LD, fn SA . SB) = mk-lam(CC, el(push(anon, CC, E), s(LD), SB))
+        if CC := el(E, LD, SA) .
+    ceq el(E, LD, fn (NM :: SA) . SB) = mk-lam(CC, el(push(NM, CC, E), s(LD), SB))
+        if CC := el(E, LD, SA) .
+
+    op elab : Env Term ~> Core .
+    --- The whole pass on one surface term: normalize under the names E binds,
+    --- then elaborate at depth z. tstep and elabIn both run exactly this.
+    eq elab(E, SA) = el(E, z, nf(nms(E), SA)) .
+
+    op telab : Sig ~> TRes .
+    op tstep : Binder TRes ~> TRes .
+    --- A signature reads outermost-first and builds the Ctx inward, so entry k's
+    --- annotation is elaborated in the environment of the entries AFTER it --
+    --- exactly the frame of reference SELF-CTX's _at_ shifts it out of.
+    eq telab(tnil) = tres(mt, nil) .
+    eq telab(TL ; BB) = tstep(BB, telab(TL)) .
+    ceq tstep(NM :: SA, tres(E, G)) = tres(push(NM, CC, E), ctxi(CC) dot G)
+        if CC := elab(E, SA) .
+    ceq tstep(SA, tres(E, G)) = tres(push(anon, CC, E), ctxi(CC) dot G)
+        if CC := elab(E, SA) .
+
+    op ctxOf : Sig ~> Ctx .
+    eq ctxOf(TL) = ctxP(telab(TL)) .
+
+    op elabIn : Sig Term ~> Core .
+    eq elabIn(TL, SA) = elab(envP(telab(TL)), SA) .
+
+    op desugar : Term ~> Core .
+    eq desugar(SA) = elabIn(tnil, SA) .
+
+    op ok? : [Core] -> Bool .
+    --- The pass's verdict. desugar always reduces to one term; ok? says whether
+    --- it is a core one. An unbound qid reduces to itself, which has a perfectly
+    --- good sort and is still a failure, so "did it reduce" would not do. No
+    --- explicit sort test is needed: ok? is declared on the KIND, so a Core
+    --- variable matches only a core term.
+    eq ok?(CC) = true .
+    eq ok?(X:[Core]) = false [owise] .
+endfm
+
+fmod SELF-FRONT is
+    pr SELF-CHECK .
+    pr SELF-ELAB .
+    op _|-_?_ : Sig Term Term ~> Bool [prec 0 gather (& & &)].
+    eq S:Sig |- T:Term ? U:Term = is-of(ctxOf(S:Sig), elabIn(S:Sig, T:Term), elabIn(S:Sig, U:Term)) .
+    op _|-_?-raw_ : Sig Term Term ~> Bool [prec 0 gather (& & &)].
+    eq S:Sig |- T:Term ?-raw U:Term = is-of-raw(ctxOf(S:Sig), elabIn(S:Sig, T:Term), elabIn(S:Sig, U:Term)) .
+    --- The module to extend with your own define equations and signatures. Still
+    --- below the core logic: nothing here can call infer or solve-*.
+endfm
+
+fmod SELF-FULL is
+    pr SELF-FRONT .
+    pr SELF-CORE .
+    --- The only place the frontend and the core judgements meet. Maude reduces
+    --- innermost, so infer(ctxOf(S), elabIn(S, T)) runs the whole pass to a
+    --- single result before infer sees anything.
+endfm
