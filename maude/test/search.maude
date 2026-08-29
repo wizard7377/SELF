@@ -1,0 +1,103 @@
+sload ./defs.maude
+
+--- Backward proof search and the strategies that make it terminate. Standalone:
+--- maude -no-banner test/search.maude -- 11 reduce, 5 srewrite, 1 search,
+--- exactly 1 No solution (the bound-too-low row), 0 false; stderr per
+--- test/elab.maude's header.
+--- Slow: ~4s for the deepening row against 65ms for the same goal at a fixed
+--- bound -- see search.maude's deepen block. That row is deliberately the last
+--- one, and its own comment says why.
+
+select SELF-TEST-SEARCH .
+
+--- The might-solve filter, equationally. Nothing here runs the search itself:
+--- an unbounded rew on it takes the Maude PROCESS down rather than failing a
+--- row. The bounded srew rows below are what exercise the search.
+red cod-fam(infer(ctxOf(sig), trm(z)), z) == s^4(z) .   --- 8 - 4 under four pi's
+red fam(goal-1-1-2) == s^4(z) .                         --- the index the goal names
+
+--- One row per quadrant. The third is the loop state: adds offered for a nat
+--- subgoal whose domain IS that subgoal, so search-with-app reproduced its own
+--- call and never reached search-with-done.
+red might-solve(goal-1-1-2, infer(ctxOf(sig), trm(z))) == true .        --- adds for the add goal
+red might-solve(goal-1-1-2, infer(ctxOf(sig), trm(s^2(z)))) == false .  --- succ for the add goal
+red might-solve(typ(s^5(z)), infer(ctxOf(sig), trm(z))) == false .      --- adds for a nat goal
+red might-solve(typ(s^5(z)), infer(ctxOf(sig), trm(s^3(z)))) == true .  --- zero for a nat goal
+--- cod-fam's owise arm, below the depth: z - s(z) sticks at kind level, so ==
+--- is false rather than throwing. No type family index in sig is ever bound.
+red might-solve(typ(z), pi(typ(z), typ(z))) == false .
+
+--- get-solve's condition, in the exact shape it passes it. search-poly runs at
+--- nil against P given G, so what comes back is already embedded: is-of-raw at
+--- nil accepts it, and rejects a goal it does not prove.
+red is-of-raw(nil, trm(z) embed ctxOf(tiny), elabIn(tiny, 'nat) given ctxOf(tiny)) == true .
+red is-of-raw(nil, prf-1-1-2 embed ctxOf(sig), goal-1-1-2 given ctxOf(sig)) == true .
+red is-of-raw(nil, prf-1-1-2 embed ctxOf(sig),
+              elabIn(sig, prop 1 + 1 is 3) given ctxOf(sig)) == false .
+--- is-of(G, -, P) -- the spelling get-solve had -- re-embeds an already
+--- embedded form and sticks at kind level, so it is not false, it is not a Bool
+--- at all. A condition that can never succeed leaves the rewrite search under it
+--- with nothing to stop on: restore it and the tiny search row below stops
+--- returning a Form and overflows the stack instead.
+red (is-of(ctxOf(tiny), trm(z) embed ctxOf(tiny), elabIn(tiny, 'nat)) == true) == false .
+
+--- The srew rows below ASSERT rather than print: the trailing match binds the
+--- whole answer and tests it against test/defs.maude's hand-written term, so a
+--- wrong or half-finished proof reports No solution instead of a green-looking
+--- Solution 1. A bare match cannot do that -- a strategy pattern is not
+--- reduced, so prf-1-1-2 embed ctxOf(sig) never matches as a pattern; the
+--- equality has to sit in the s.t. condition, where both sides reduce.
+
+--- The atomic entry: goal already a Sort, so sm goes straight to its head arm.
+--- Bound 12 is one past what the proof needs. Nothing wraps the redex here, so
+--- this row stays green under both strategy bugs below -- it is the baseline
+--- that says the head search itself is intact.
+srew [1] search-mono(ctxOf(sig), goal-1-1-2)
+    using (sm(s^12(z)) ; match H:Head s.t. H:Head == prf-1-1-2) .
+
+--- The surface entry, end to end: _solve_ down through get-solve's rewrite
+--- condition into sp. _given_ turns every context entry into a pi or forall, so
+--- sp and sm strip six binders before the head arm can run -- which is what
+--- makes this the row that pins BOTH strategy fixes, sw's amatch and sm's
+--- lambda continuation. With either reverted it goes No solution while the
+--- atomic row above stays green.
+srew [1] sig solve prop 1 + 1 is 2
+    using (sv(s^12(z)) ; match F:Form s.t. F:Form == (prf-1-1-2 embed ctxOf(sig))) .
+
+--- The raw half, which searches IN the context rather than under it: the answer
+--- is prf-1-1-2 itself, not its embedding, and nothing wraps the redex. So this
+--- row is get-solve-raw's only coverage and NOT a second guard on the two
+--- strategy fixes -- it stays green under both, the way the atomic row does.
+--- It is here because a live half and a dead half of one pair drifting apart is
+--- how the get-solve statements got as far as they did unparsed.
+srew [1] sig solve-raw prop 1 + 1 is 2
+    using (sv-raw(s^12(z)) ; match F:Form s.t. F:Form == prf-1-1-2) .
+
+--- A bound one step short, and at the search layer rather than through _solve_.
+--- No solution is character for character what an unprovable goal reports --
+--- which is the whole case for the deepening entry below. It is also the second
+--- guard on sm's lambda continuation: without it the lambda arm is terminal and
+--- this row reports Solution 1, handing back a lambda whose body is an unsolved
+--- search-mono. Read the rows together to place a failure: this one red says
+--- sm; the _solve_ row red with this one green says sw or the entry, and the
+--- tiny search row below dying rather than reporting says the entry.
+srew [1] search-poly(nil, goal-1-1-2 given ctxOf(sig)) using sp(s^10(z)) .
+
+--- SELF-SOLVE without any strategy: rule-defined, so search and not red. This
+--- is the one row that does not go through SELF-SOLVE-STRAT, which is why it
+--- stays -- with SELF-SOLVE unparsed the sd's above lose the rule label they
+--- name and go absent, and an absent row cannot go red. tiny is small enough to
+--- finish unbounded; sig is not, per search.maude's note on that entry.
+search [1] tiny solve 'nat =>+ F:Form .
+
+--- LAST, and last on purpose: the no-guess entry is the one row here that does
+--- not go red when what it drives is broken -- deepen-* never fails, so it
+--- climbs forever looking for an answer that cannot come, and the run hangs
+--- instead of reporting. Every fix above is already pinned by a bounded row,
+--- so nothing is lost when this one is the casualty. Keep any new row above it.
+set clear profile on .
+set profile on .
+set clear profile off .
+srew [1] sig solve prop 1 + 1 is 2
+    using (deepen-solve(z)) .
+show profile .

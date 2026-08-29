@@ -1,0 +1,35 @@
+sload ./defs.maude
+
+--- Elaboration: util.maude's surface syntax down to self.maude's core terms.
+--- Standalone: maude -no-banner test/elab.maude -- 11 reduce, 0 false.
+---
+--- STDERR CONTRACT (one home; both siblings cite this): 18 Advisories, 4
+--- Warnings, 0 'redefining module', whichever of the three is run -- all 22
+--- come from the shared test/defs.maude load, not from any row. Advisories are
+--- replace-name ad-hoc overloaded, 2 per module importing SELF-LANG; Warnings
+--- are SELF-SOLVE's two unparsed equations. Count modules, not numbers.
+--- 'redefining module' is the only signal for the in-instead-of-sload hazard.
+
+select SELF-TEST-NAT .
+
+--- one row per arrow: _==>_ crosses no binder, so all three 'nat come back as
+--- index 0, while _-->_ binds and its two differ
+red elabIn(('nat :: set), 'nat ==> 'nat ==> set) == arr(typ(z), arr(typ(z), set)) .
+red elabIn(('nat :: set), 'nat --> 'nat) == pi(typ(z), typ(s(z))) .
+
+reduce prop 2 + 2 is 4 .
+reduce that 2 + 2 is 4 .
+red ctxOf(nested) .
+set print with parentheses on .
+reduce sig .
+red nested .
+set print with parentheses off .
+reduce ctxOf(sig) .
+
+reduce elabIn(sig, prop 2 + 2 is 4) .
+
+--- test/defs.maude's hand-written core constants against the surface spellings
+--- they stand for. Without these, test/search.maude's rows would be
+--- re-derivations of the code that produces them.
+red elabIn(sig, that 1 + 1 is 2) == prf-1-1-2 .
+red elabIn(sig, prop 1 + 1 is 2) == goal-1-1-2 .

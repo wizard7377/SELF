@@ -1,0 +1,42 @@
+sload self .
+
+fth TYPESET is 
+    ex STRING .
+    pr LIST{String} .
+    op pi-cmd : List{String} String -> String .
+    op for-cmd : List{String} String -> String .
+    op arr-cmd : List{String} String -> String .
+    op app-cmd : String List{String} -> String .
+    op spc-cmd : String List{String} -> String .
+    op typ-cmd : nat -> string .
+    op trm-cmd : nat -> string .
+    op set-cmd : -> string .
+    op lam-cmd : List{String} String -> String .
+    op fun-cmd : List{String} String -> String .
+endfth
+fmod TYPST-TYPESET is
+        
+    ex STRING .
+    pr LIST{String} .
+    vars L : List{String} .
+    vars R S T U V W X Y Z : String .
+    op pi-cmd : List{String} String -> String .
+    op for-cmd : List{String} String -> String .
+    op arr-cmd : List{String} String -> String .
+    op app-cmd : String List{String} -> String .
+    op spc-cmd : String List{String} -> String .
+    op typ-cmd : nat -> string .
+    op trm-cmd : nat -> string .
+    op set-cmd : -> string .
+    op lam-cmd : List{String} String -> String .
+    op fun-cmd : List{String} String -> String .
+
+    op lst-cmd : List{String} -> String .
+    op lst-cmd-raw : List{String} -> String .
+    eq lst-cmd-raw(nil) = "" .
+    eq lst-cmd-raw(L S) = lst-cmd-raw(L) + "," + S .
+    eq lst-cmd(L) = "(" + lst-cmd-raw(L) + ")" .
+endfm
+fmod SELF-SHOW{T :: TYPESET} is
+
+endfm

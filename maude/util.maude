@@ -1,5 +1,5 @@
 --- TODO Better names
-in ./self.maude
+in ./search.maude
 
 ***(
 
@@ -8,9 +8,9 @@ A surface syntax for SELF.
 self.maude is raw De Bruijn: three hierarchies (Head < Expr < Form for terms,
 Sort < Type < Poly for types, and Kind) with a separate constructor per
 combination, so writing a term by hand means picking the constructor AND
-counting indices. This file adds one arrow _-->_, one application __, one
-abstraction fn_._, named binders _::_, and define, and elaborates them down in
-two phases:
+counting indices. This file adds two arrows -- _-->_ for the binding ones and
+_==>_ for the kind arrow -- one application __, one abstraction fn_._, named
+binders _::_, and define, and elaborates them down in two phases:
 
   nf   normalize -- unfold defines, eta-expand every fn-bound name at its
        annotation, contract beta redexes. Nominal, on the Uids, before any
@@ -46,7 +46,7 @@ fmod SELF-SURFACE is
     pr QID .
     pr SELF-LANG .
 
-    sorts Term Binder Sig Idx Core IdxSet Uid .
+    sorts Term Binder Sig Idx Idxs Core IdxSet Uid .
 
     --- Core is the pass's success predicate: X : Core holds exactly when
     --- elaboration produced a core term. It merges [Form], [Poly] and [Kind]
@@ -55,7 +55,7 @@ fmod SELF-SURFACE is
     --- Uid inside would make it match every unresolved name and shadow the two
     --- find clauses, and ok? would call an unbound qid a success.
     subsorts Form Poly Kind < Core < Term .
-    subsort Qid < Uid < Idx < Term .
+    subsort Qid < Uid < Idx < Idxs < Term .
     
     --- A bare annotation binds no name and a bare binder is a one-entry
     --- signature, so both chains go upward.
@@ -68,7 +68,19 @@ fmod SELF-SURFACE is
     op anon : -> Idx .
     --- Internal. The name of an unannotated binder; find is never asked for it.
 
-    op _::_ : Idx Term -> Binder [prec 23] .
+    op __ : Idxs Idxs -> Idxs [prec 21 gather (E e)] .
+    --- A group of names sharing one annotation: X Y Z :: A. Idxs sits INSIDE
+    --- Term's component so this subsort-overloads the application __ below --
+    --- two Idx arguments then have least sort Idxs, the module stays preregular
+    --- and there is one parse. Its own kind would need ad-hoc overloading, and
+    --- would not let a lone Idx match a group pattern. A juxtaposition of bare
+    --- names therefore reports as Idxs rather than Term -- test.maude's demo
+    --- rows print that sort -- and every Term-sorted pattern still matches one.
+    --- prec and gather must match the application __ exactly: left
+    --- associativity is what makes X Y Z parse as (X Y) Z, which is the shape
+    --- the expansion peels.
+
+    op _::_ : Idxs Term -> Binder [prec 23 gather (e E)] .
     --- Over Term, not the overloads Uid Type and Uid Kind: term-binder vs
     --- type-binder is settled by push, from the sort the annotation ELABORATES
     --- to. Split, the declaration would not let 'x :: 'nat work at all.
@@ -81,7 +93,15 @@ fmod SELF-SURFACE is
     --- absent. gather (& E) is what lets fn's body be another fn.
     op __ : Term Term -> Term [prec 21 gather (E e)] .
     op _-->_ : Binder Term -> Term [prec 35 gather (e E)] .
+    op _==>_ : Term Term -> Term [prec 35 gather (e E)] .
     op fn_._ : Binder Term -> Term [prec 62 gather (& E)] .
+
+    --- _==>_ is the kind arrow and elaborates to arr; _-->_ covers the two that
+    --- bind, pi and forall. Term on the left, not Binder: arr binds nothing, so
+    --- a binder written left of it, X :: A ==> B, is ill-sorted: Binder is not a
+    --- Term, so it parses into the error kind and ok? calls it false. Sharing
+    --- _-->_'s prec and gather leaves a mixed chain unambiguous and right-nested,
+    --- since either arrow's LEFT operand is at strictly lower precedence.
 
     op tnil : -> Sig .
     op _;_ : Sig Sig -> Sig [assoc id: tnil prec 75] .
@@ -97,6 +117,7 @@ fmod SELF-SURFACE is
     op declare : Uid Term ~> Term .
     op named : Uid Term ~> Term .
     var NM : Idx .
+    var NS : Idxs .
     var SS : IdxSet .
     vars SA SB : Term .
     var CC : Core .
@@ -124,29 +145,41 @@ fmod SELF-SURFACE is
     eq free-vars(SA SB) = free-vars(SA) | free-vars(SB) .
     eq free-vars(SA --> SB) = free-vars(SA) | free-vars(SB) .
     eq free-vars((NM :: SA) --> SB) = free-vars(SA) | (free-vars(SB) \ NM) .
+    eq free-vars(SA ==> SB) = free-vars(SA) | free-vars(SB) .
     eq free-vars(fn SA . SB) = free-vars(SA) | free-vars(SB) .
     eq free-vars(fn (NM :: SA) . SB) = free-vars(SA) | (free-vars(SB) \ NM) .
 
-    op bump : Name Name Name -> Name .
-    --- bump(Amount, Cutoff, Index): raise a free index, leave a bound one. The
-    --- succ case leans on SELF-NAME declaring _+_ assoc comm -- that is what
-    --- reduces M + s(P) to s(M + P) for a variable M.
-    eq bump(M, z, P) = M + P .
-    eq bump(M, s(N), z) = z .
-    eq bump(M, s(N), s(P)) = s(bump(M, N, P)) .
+    op mentions? : Idxs Term -> Bool .
+    --- Does the annotation name any member of the group it annotates? Idx and
+    --- a juxtaposition are different shapes, so the two clauses cannot overlap.
+    eq mentions?(NM, SA) = NM in free-vars(SA) .
+    eq mentions?(NS NM, SA) = (NM in free-vars(SA)) or mentions?(NS, SA) .
+
+    --- X Y Z :: A binds each name at its OWN copy of A, outermost name first.
+    --- Every copy after the first lands inside the earlier binders' scopes, so
+    --- an annotation naming a member of its own group would be captured -- the
+    --- guard rejects the group instead, leaving it unexpanded to die at kind
+    --- level. Checking only the peeled name would not do: it is the names to
+    --- its LEFT whose scopes its copy falls into.
+    ---
+    --- Maude reduces innermost, so the group form is gone before nf, el, sub or
+    --- free-vars can see one; none of them needs a clause for it.
+    ceq ((NS NM) :: SA) --> SB = (NS :: SA) --> ((NM :: SA) --> SB)
+        if mentions?(NS NM, SA) = false .
+    ceq fn ((NS NM) :: SA) . SB = fn (NS :: SA) . (fn (NM :: SA) . SB)
+        if mentions?(NS NM, SA) = false .
 
     op lft : Name Name Core ~> Core .
     --- lft(Amount, Cutoff, Term): shift the free indices of a raw core term.
-    --- Not SELF-LANG's shift-* family, which increments the shift AMOUNT on
-    --- crossing a binder where a cutoff should rise, and so moves bound indices.
+    --- Same rule as SELF-LANG's shift-* family and it shares their bump, but one
+    --- op over Core rather than seven split by sort, since el hands it a subterm
+    --- whose sort it does not know.
 
-    --- arr is treated as BINDING. self.maude contradicts itself -- hsub-kind's
-    --- arr clause recurses with s(N), shift-kind's does not -- so the frontend
-    --- has to pick, and binding is what makes arr : Type Kind mirror
-    --- pi : Type Type. el pushes a frame for arr for the same reason. The cost:
-    --- a dependent kind becomes writable and check-spec leaves its index 0
-    --- dangling, unobserved so far only because _at_ mis-shifts such a kind
-    --- first (the shift note in test.maude).
+    --- arr binds NOTHING: in arr(T, K), K cannot mention T. The cutoff therefore
+    --- passes through both components unchanged here, as it does in self.maude's
+    --- shift-kind-arr and hsub-kind-arr, and check-spec can return K unshifted.
+    --- What keeps a dependent kind unwritable is the surface split: _==>_ takes a
+    --- Term, so there is no binder to write one with, and el pushes no frame.
     eq lft(M, N, trm(P)) = trm(bump(M, N, P)) .
     eq lft(M, N, app(H:Head, E:Expr)) = app(lft(M, N, H:Head), lft(M, N, E:Expr)) .
     eq lft(M, N, lambda(T:Type, E:Expr)) = lambda(lft(M, N, T:Type), lft(M, s(N), E:Expr)) .
@@ -156,7 +189,7 @@ fmod SELF-SURFACE is
     eq lft(M, N, pi(T:Type, U:Type)) = pi(lft(M, N, T:Type), lft(M, s(N), U:Type)) .
     eq lft(M, N, forall(K:Kind, Q:Poly)) = forall(lft(M, N, K:Kind), lft(M, s(N), Q:Poly)) .
     eq lft(M, N, set) = set .
-    eq lft(M, N, arr(T:Type, K:Kind)) = arr(lft(M, N, T:Type), lft(M, s(N), K:Kind)) .
+    eq lft(M, N, arr(T:Type, K:Kind)) = arr(lft(M, N, T:Type), lft(M, N, K:Kind)) .
 endfm
 
 fmod SELF-NORM is
@@ -186,8 +219,10 @@ fmod SELF-NORM is
     ceq sub(NM, SX, NB) = NB if NM =/= NB .
     eq sub(NM, SX, SA SB) = sub(NM, SX, SA) sub(NM, SX, SB) .
 
-    --- Unannotated: binds no name, so neither shadowing nor capture arises.
+    --- Unannotated, and _==>_ which never binds at all: no name bound, so
+    --- neither shadowing nor capture arises.
     eq sub(NM, SX, SA --> SB) = sub(NM, SX, SA) --> sub(NM, SX, SB) .
+    eq sub(NM, SX, SA ==> SB) = sub(NM, SX, SA) ==> sub(NM, SX, SB) .
     eq sub(NM, SX, fn SA . SB) = fn sub(NM, SX, SA) . sub(NM, SX, SB) .
 
     --- Shadowed: the body is already finished, the annotation is not -- it sits
@@ -231,12 +266,14 @@ fmod SELF-NORM is
         /\ SX := elongate(NC, U) .
     eq elongate(T, U) = T [owise] .
 
-    --- Two things owise swallows with no signal, both unreachable today. An
-    --- annotation that arrives as raw core pi -- through a raw define -- is not
-    --- the surface _-->_ and gets no expansion. And a kind arrow, 'a --> set,
-    --- would expand a type family into fn X :: 'a . F X, which mk-lam has no
-    --- equation for, the core having no type-level lambda; that one needs a fn
-    --- binding a type family to bite, and only fn is hooked below.
+    --- _==>_ deliberately has no clause. Expanding at a kind arrow would want
+    --- fn X :: 'a . F X, which mk-lam has no equation for, the core having no
+    --- type-level lambda -- so owise leaving a type family alone is the only
+    --- representable answer here rather than a lucky one.
+    ---
+    --- What owise does swallow with no signal is an annotation that arrives as
+    --- raw core pi, through a raw define: it is not the surface _-->_ and gets no
+    --- expansion. Unreachable today.
 
     op nf : IdxSet Term -> Term .
     op beta : IdxSet Term Term -> Term .
@@ -263,6 +300,7 @@ fmod SELF-NORM is
     eq nf(SS, SA SB) = beta(SS, nf(SS, SA), nf(SS, SB)) .
     eq nf(SS, SA --> SB) = nf(SS, SA) --> nf(SS, SB) .
     eq nf(SS, (NM :: SA) --> SB) = (NM :: nf(SS, SA)) --> nf(one(NM) | SS, SB) .
+    eq nf(SS, SA ==> SB) = nf(SS, SA) ==> nf(SS, SB) .
     eq nf(SS, fn SA . SB) = fn nf(SS, SA) . nf(SS, SB) .
     --- Eta before beta: every occurrence of the bound name becomes the
     --- ELONGATION of that name, and only then is the body normalized. The
@@ -311,6 +349,8 @@ fmod SELF-ELAB is
     var BB : Binder .
     var TL : Sig .
     var G : Ctx .
+    var NS : Idxs .
+    var TR : TRes .
 
     eq envP(tres(E, G)) = E .
     eq ctxP(tres(E, G)) = G .
@@ -337,7 +377,13 @@ fmod SELF-ELAB is
     op mk-arr : Core Core ~> Core .
     eq mk-arr(T:Type, U:Type) = pi(T:Type, U:Type) .
     eq mk-arr(K:Kind, Q:Poly) = forall(K:Kind, Q:Poly) .
-    eq mk-arr(T:Type, K:Kind) = arr(T:Type, K:Kind) .
+
+    op mk-karr : Core Core ~> Core .
+    --- arr gets an op of its own rather than a third mk-arr clause, because its
+    --- el clause differs: no frame pushed and no lift, arr binding nothing. A
+    --- stale 'nat --> set now matches no mk-arr clause and sticks in the kind,
+    --- which is the signal to respell it with _==>_.
+    eq mk-karr(T:Type, K:Kind) = arr(T:Type, K:Kind) .
 
     op mk-lam : Core Core ~> Core .
     eq mk-lam(T:Type, Y:Expr) = lambda(T:Type, Y:Expr) .
@@ -368,6 +414,9 @@ fmod SELF-ELAB is
         if CC := el(E, LD, SA) .
     ceq el(E, LD, (NM :: SA) --> SB) = mk-arr(CC, el(push(NM, CC, E), s(LD), SB))
         if CC := el(E, LD, SA) .
+    --- No frame and no lift: arr crosses no binder, so both sides are read in
+    --- the one ambient context.
+    eq el(E, LD, SA ==> SB) = mk-karr(el(E, LD, SA), el(E, LD, SB)) .
     ceq el(E, LD, fn SA . SB) = mk-lam(CC, el(push(anon, CC, E), s(LD), SB))
         if CC := el(E, LD, SA) .
     ceq el(E, LD, fn (NM :: SA) . SB) = mk-lam(CC, el(push(NM, CC, E), s(LD), SB))
@@ -389,6 +438,14 @@ fmod SELF-ELAB is
         if CC := elab(E, SA) .
     ceq tstep(SA, tres(E, G)) = tres(push(anon, CC, E), ctxi(CC) dot G)
         if CC := elab(E, SA) .
+    --- A bare signature entry has no --> or fn around it, so SELF-SURFACE's
+    --- expansion never reaches it, and it cannot be expanded there either:
+    --- Binder < Sig, so a Binder-to-Sig equation is sort-increasing and would
+    --- rewrite -->'s own Binder argument into a Sig. Each copy of the
+    --- annotation elaborates under the environment the previous binders
+    --- extended, which is what makes the indices come out without shifting.
+    ceq tstep((NS NM) :: SA, TR) = tstep(NM :: SA, tstep(NS :: SA, TR))
+        if mentions?(NS NM, SA) = false .
 
     op ctxOf : Sig ~> Ctx .
     eq ctxOf(TL) = ctxP(telab(TL)) .
@@ -412,18 +469,32 @@ endfm
 fmod SELF-FRONT is
     pr SELF-CHECK .
     pr SELF-ELAB .
-    op _|-_?_ : Sig Term Term ~> Bool [prec 0 gather (& & &)].
-    eq S:Sig |- T:Term ? U:Term = is-of(ctxOf(S:Sig), elabIn(S:Sig, T:Term), elabIn(S:Sig, U:Term)) .
-    op _|-_?-raw_ : Sig Term Term ~> Bool [prec 0 gather (& & &)].
-    eq S:Sig |- T:Term ?-raw U:Term = is-of-raw(ctxOf(S:Sig), elabIn(S:Sig, T:Term), elabIn(S:Sig, U:Term)) .
+    op _has_?_ : Sig Term Term ~> Bool [prec 0 gather (& & &)].
+    eq S:Sig has T:Term ? U:Term = is-of(ctxOf(S:Sig), elabIn(S:Sig, T:Term), elabIn(S:Sig, U:Term)) .
+    op _has_?-raw_ : Sig Term Term ~> Bool [prec 0 gather (& & &)].
+    eq S:Sig has T:Term ?-raw U:Term = is-of-raw(ctxOf(S:Sig), elabIn(S:Sig, T:Term), elabIn(S:Sig, U:Term)) .
     --- The module to extend with your own define equations and signatures. Still
     --- below the core logic: nothing here can call infer or solve-*.
 endfm
 
-fmod SELF-FULL is
+mod SELF-FULL is
     pr SELF-FRONT .
     pr SELF-CORE .
-    --- The only place the frontend and the core judgements meet. Maude reduces
-    --- innermost, so infer(ctxOf(S), elabIn(S, T)) runs the whole pass to a
-    --- single result before infer sees anything.
-endfm
+    pr SELF-SEARCH .
+    pr SELF-SOLVE .
+    op _solve-raw_ : Sig Term ~> Term [prec 0 gather (& &)] . 
+    eq S:Sig solve-raw T:Term = get-solve-raw(ctxOf(S:Sig), elabIn(S:Sig, T:Term)) .
+    op _solve_ : Sig Term ~> Term [prec 0 gather (& &)] . 
+    eq S:Sig solve T:Term = get-solve(ctxOf(S:Sig), elabIn(S:Sig, T:Term)) .
+endm
+
+--- A mod cannot import an smod, so SELF-FULL cannot pick up SELF-SOLVE-STRAT
+--- itself -- which is why _solve_ reduces to a get-solve redex and needs an
+--- srew from up here to drive it. Anything wanting both the surface syntax and
+--- the search strategies has to sit above the two. SELF-SOLVE-STRAT and not
+--- SELF-SEARCH-STRAT: it reexports that one and adds the sv/deepen-solve
+--- entries, which are the ones _solve_ and _solve-raw_ can be driven with.
+smod SELF-FULL-STRAT is
+    pr SELF-FULL .
+    pr SELF-SOLVE-STRAT .
+endsm

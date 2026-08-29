@@ -1,22 +1,65 @@
-sload ./util.maude
-
 ***(
 
-Tests for the surface syntax in util.maude. One top-level command per check,
-each asserting against a core term written out by hand -- never against a
-re-derivation of the same thing through the same code.
+The suite. Four files under test/, loaded in order: the fixtures, then one file
+per layer.
+
+    test/defs.maude    SELF-TEST-NAT's naturals signature, the hand-written core
+                       terms, SELF-TEST-STLC. Definitions only, no commands.
+    test/elab.maude    util.maude's surface syntax down to core terms.
+    test/check.maude   the index machinery -- shift, hsub, context lookup -- and
+                       the typechecker rows resting on it.
+    test/search.maude  search.maude's backward search and its strategies.
+
+Each of the three command files sloads test/defs.maude itself and does its own
+select, so any one of them runs alone: maude -no-banner test/check.maude, from
+this directory. Each carries its own expected counts in its header. sload, never
+in, for that sibling load -- see test/defs.maude.
+
+One top-level command per check, each asserting against a core term written out
+by hand -- never against a re-derivation of the same thing through the same
+code.
 
 Read stderr before reading the results. A statement that fails to parse is not
 a statement that fails, it is one that is ABSENT, and an absent check cannot go
-red. Grepping the output for false is therefore not enough: a skipped command
-prints nothing at all. Count instead --
+red. A file reached by a mis-typed path is absent the same way, and takes every
+check in it along. Grepping the output for false is therefore not enough: a
+skipped command prints nothing at all. Count instead --
 
     maude -no-banner ./test.maude > o.txt 2> e.txt < /dev/null
-    grep -c '^result Bool: true' o.txt
+    grep -c '^result Bool: false' o.txt        --- must be 0
+    grep -c '^No solution' o.txt               --- must be exactly 1: the
+                                               --- bound-too-low srew row in
+                                               --- test/search.maude, which is
+                                               --- what shows a short bound and
+                                               --- an unprovable goal report
+                                               --- the same thing. Any other 0.
     grep -c '^reduce in SELF-TEST' o.txt
-    grep -c '^red in SELF-TEST' test.maude     --- these three must agree
+    cat test/*.maude | grep -cE '^(red|reduce) '     --- these two must agree
+    grep -cE '^search .*in SELF-TEST' o.txt    --- .* for a bounded search, which
+    cat test/*.maude | grep -cE '^search '     --- prints its bound before 'in'
+    grep -cE '^srewrite .*in SELF-TEST' o.txt  --- and these two: srew prints
+    cat test/*.maude | grep -cE '^srew '       --- Solution N / No solution,
+                                               --- which neither the Bool half
+                                               --- nor the search pair can see
     grep -c '^Term:' o.txt
-    grep -c '^parse in SELF-TEST' test.maude   --- and these two
+    cat test/*.maude | grep -c '^parse in SELF-TEST'  --- and these two
+
+The command-file side of each pair counts test/*.maude and NOT this file, which
+quotes the patterns it greps for; add this file to the glob and every pair
+inflates by its own documentation. The same trap is now spread over four files:
+a prose line anywhere under test/ that starts in column 1 with red, reduce,
+search or srew inflates its pair silently. Indent, as the headers there do.
+
+The false count is what catches a red row; the pairs below it are what catch a
+SKIPPED one. Counting 'result Bool: true' instead does neither on its own -- the
+rows that print a term rather than a Bool assert nothing, so that count has never
+equalled the number of commands and cannot be compared against anything.
+
+A search row is invisible to the Bool half: it prints 'search in SELF-TEST' and,
+where it fails, 'No solution' -- neither of which is a 'result Bool: false'. So
+the false count and every red/reduce count can all agree with a search row
+failing. That is what the No-solution grep and the search pair are for, and both
+were missing while the has-? row was the suite's only search.
 
 -- and check each Term line against the --- comment under the parse that
 produced it. Redirect stdin: with a file argument Maude still opens its
@@ -29,23 +72,23 @@ util.maude declares _;_, so both the fixture and the suite failed to parse and
 from a file that had never run a single check. Separate commands are what
 contain that: a command that does not parse is skipped on its own.
 
-The expected stderr is exactly twelve Advisories -- thirty-six lines, since
-each wraps to three -- about replace-name being ad-hoc overloaded, a pair per
-module importing SELF-LANG. They come from self.maude declaring replace-name
-seven times over unrelated sorts and predate all of this. Anything else,
-including "ambiguous term, two parses", means Maude picked a reading
-arbitrarily and the check below it is answering a question you did not ask.
+The expected stderr is in test/elab.maude's header, which is its one home.
+Anything else means a check below
+it is answering a question you did not ask -- an ambiguous-term advisory means
+Maude picked a reading arbitrarily, and redefining-module means a file under
+test/ was loaded twice, so the fixtures a later command sees are not the ones
+the earlier commands ran against.
+
+The opener above must be three stars. Written with two, as it was, this block
+is not a comment at all: Maude reads a stray token and then a top-level
+parenthesised term, which is loop-mode input, and the whole header is swallowed
+as that. It costs four stderr lines and no error. Two of them are the prose
+below reaching the lexer as unterminated string literals, which is why the
+count went stale rather than the load failing.
 
 )
 
-fmod SELF-TEST is
-    pr SELF-FULL .
-    op sig : -> Sig .
-    eq sig = (
-          'nat :: set ;
-          'add :: 'nat --> 'nat --> 'nat --> 'set ;
-          '0 :: 'nat ;
-          's :: 'nat --> 'nat ;
-          'add-0 :: ('x :: 'nat) --> 'add 'x '0 'x ;
-          'add-s :: ('x 'y 'z :: 'nat) --> 'add
-        )
+in ./test/defs.maude
+in ./test/elab.maude
+in ./test/check.maude
+in ./test/search.maude

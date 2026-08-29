@@ -1,0 +1,135 @@
+sload ../util.maude
+
+--- The fixtures the rest of test/ runs against, and NOTHING ELSE: no command
+--- in this file, so nothing in it can go red on its own. What pins these
+--- constants is test/elab.maude's rows.
+---
+--- Loaded twice -- by test.maude and by whichever sibling is run on its own --
+--- which is fine: sload skips a file already read. `in ./defs.maude` instead
+--- re-reads it, and only the 'redefining module' lines on stderr catch that.
+
+fmod MSG is
+    pr STRING .
+    sort Msg .
+    subsort Bool < Msg .
+    op msg : String -> Msg .
+    eq msg(S:String) = true [format S:String] .
+
+endfm
+mod SELF-TEST-NAT is
+    pr SELF-FULL .
+    op sig : -> Sig .
+    eq sig = (
+        'nat :: set ;
+        'add :: ('nat ==> 'nat ==> 'nat ==> set) ;
+        '0 :: 'nat ;
+        's :: ('nat --> 'nat) ;
+        'add0 :: (('X :: 'nat) --> 'add 'X '0 'X) ;
+        'adds :: (
+            'X 'Y 'Z :: 'nat -->
+            'add 'X 'Y 'Z -->
+            'add 'X ('s 'Y) ('s 'Z)
+        )
+    ) .
+
+    --- sig with adds spelled out as three single binders. Both it and sig only
+    --- ever print; the pair of rows in test/elab.maude is what pins them.
+    op nested : -> Sig .
+    eq nested = (
+        'nat :: set ;
+        'add :: ('nat ==> 'nat ==> 'nat ==> set) ;
+        '0 :: 'nat ;
+        's :: ('nat --> 'nat) ;
+        'add0 :: (('X :: 'nat) --> 'add 'X '0 'X) ;
+        'adds :: (('X :: 'nat) --> ('Y :: 'nat) --> ('Z :: 'nat) -->
+            'add 'X 'Y 'Z --> 'add 'X ('s 'Y) ('s 'Z))
+    ) .
+
+    op nat : Nat -> Term .
+    eq nat(0) = '0 .
+    eq nat(s(N:Nat)) = 's nat(N:Nat) .
+
+    op prop_+_is_ : Nat Nat Nat -> Term .
+    eq prop X:Nat + Y:Nat is Z:Nat = 'add nat(X:Nat) nat(Y:Nat) nat(Z:Nat) .
+
+    op that_+_is_ : Nat Nat Nat ~> Term .
+    ceq that X:Nat + 0 is Y:Nat = 'add0 nat(X:Nat) if X:Nat = Y:Nat .
+    eq that X:Nat + s(Y:Nat) is s(Z:Nat) = 'adds nat(X:Nat) nat(Y:Nat) nat(Z:Nat) (that X:Nat + Y:Nat is Z:Nat) .
+
+    --- One proof and its statement as CORE terms, by hand. test/elab.maude's
+    --- two elabIn rows pin them against the surface spellings; without those,
+    --- test/search.maude's rows would be re-derivations of what they check.
+    op prf-1-1-2 : -> Head .
+    eq prf-1-1-2 = app(app(app(app(trm(z), app(trm(s^2(z)), trm(s^3(z)))),
+                                   trm(s^3(z))),
+                               app(trm(s^2(z)), trm(s^3(z)))),
+                           app(trm(s(z)), app(trm(s^2(z)), trm(s^3(z))))) .
+    op goal-1-1-2 : -> Sort .
+    eq goal-1-1-2 = spec(spec(spec(typ(s^4(z)), app(trm(s^2(z)), trm(s^3(z)))),
+                                    app(trm(s^2(z)), trm(s^3(z)))),
+                              app(trm(s^2(z)), app(trm(s^2(z)), trm(s^3(z))))) .
+
+    --- Small enough that search-with-app's argument search closes in one step:
+    --- telab pushes the last entry innermost, so idx-of offers '0 before 's.
+    op tiny : -> Sig .
+    eq tiny = ('nat :: set ; 's :: ('nat --> 'nat) ; '0 :: 'nat) .
+
+endm
+
+--- A separate smod because a mod cannot import an smod, so test/search.maude's
+--- rows cannot live in SELF-TEST-NAT -- see util.maude's SELF-FULL-STRAT.
+smod SELF-TEST-SEARCH is
+    pr SELF-TEST-NAT .
+    pr SELF-FULL-STRAT .
+endsm
+
+mod SELF-TEST-STLC is
+    pr SELF-FULL .
+    op _->?_ : Term Term -> Term [prec 1 gather (E e)] .
+    eq T:Term ->? U:Term = 'arr T:Term U:Term .
+    op _<:>_ : Term Term -> Term [prec 0] .
+    eq T:Term <:> U:Term = 'of T:Term U:Term .
+    op sig : -> Sig .
+    eq sig = (
+        'term :: set ;
+        'type :: set ;
+        'step1 :: 'term ==> 'term ==> set ;
+        'steps :: 'term ==> 'term ==> set ;
+        'equiv :: 'term ==> 'term ==> set ;
+        'of :: 'term ==> 'type ==> set ;
+
+        'lam :: ('term --> 'term) --> 'term ;
+        'app :: 'term --> 'term --> 'term ;
+
+        'arr :: 'type --> 'type --> 'type ;
+        'of-mp ::
+            'f 'x :: 'term -->
+            'p 'q :: 'type -->
+            'f <:> ('p ->? 'q) -->
+            'x <:> 'p -->
+            ('app 'f 'x) <:> 'q ;
+        'of-abs ::
+            'f :: ('term --> 'term) -->
+            't 'u :: 'type -->
+            ('x :: 'term --> 'x <:> 't --> ('f 'x) <:> 'u) -->
+            'of ('lam 'f) ('t ->? 'u) ;
+
+        'of-eq ::
+            'x 'y :: 'term -->
+            'equiv 'x 'y -->
+            't :: 'type -->
+            'x <:> 't -->
+            'y <:> 't ;
+
+        'bool :: 'type ;
+        'false :: 'term ;
+        'true :: 'term ;
+        'ite :: 'term ;
+        'of-false :: 'false <:> 'bool ;
+        'of-true :: 'true <:> 'bool ;
+        'of-ite :: 'ite <:> ('bool ->? 'bool ->? 'bool ->? 'bool)
+    ) .
+
+    --- TODO Normalization rules
+endm
+

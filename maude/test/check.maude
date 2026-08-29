@@ -1,0 +1,70 @@
+sload ./defs.maude
+
+--- Typechecker and index machinery. Standalone: maude -no-banner
+--- test/check.maude -- 18 reduce, 1 search, 0 false / No solution; stderr per
+--- test/elab.maude's header.
+
+select SELF-TEST-NAT .
+
+--- shift-* raises the CUTOFF on crossing a binder, not the amount.
+red shift-type(s^2(z), z, pi(typ(z), spec(typ(s(z)), trm(z))))
+    == pi(typ(s^2(z)), spec(typ(s^3(z)), trm(z))) .
+--- shift-expr-lambda, reached only through a spec holding an eta-long expr;
+--- nothing in sig does. shift-form and shift-poly have no caller at all.
+red shift-expr(s^2(z), z, lambda(typ(z), trm(z))) == lambda(typ(s^2(z)), trm(z)) .
+--- hsub LOWERS a free index above the one substituted for, and stops AT the
+--- binder. typ and trm name into one shared index space.
+red hsub-head(z, null, trm(s^3(z)), trm(s^9(z))) == trm(s^8(z)) .
+red hsub-sort(z, null, trm(s^3(z)), typ(s^9(z))) == typ(s^8(z)) .
+red hsub-sort(s^2(z), null, trm(s^3(z)), typ(z)) == typ(z) .
+--- Crossing pi's binder shifts the REPLACEMENT, or the binder captures it.
+red hsub-type(z, null, trm(s^3(z)), pi(typ(s(z)), spec(typ(s^2(z)), trm(s(z)))))
+    == pi(typ(z), spec(typ(s(z)), trm(s^4(z)))) .
+--- lambda's annotation sits outside its own binder: substituted at N unshifted,
+--- body at s(N) shifted. Second row pins the raised N.
+red hsub-expr(z, null, trm(s^3(z)), lambda(typ(s(z)), trm(s(z))))
+    == lambda(typ(z), trm(s^4(z))) .
+red hsub-expr(z, null, trm(s^3(z)), lambda(typ(s(z)), lambda(typ(s^2(z)), trm(s^2(z)))))
+    == lambda(typ(z), lambda(typ(s(z)), trm(s^5(z)))) .
+--- annotation via hsub-type-pi, which shifts again on its own
+red hsub-expr(z, null, trm(s^3(z)), lambda(pi(typ(s(z)), typ(s^2(z))), trm(s(z))))
+    == lambda(pi(typ(z), typ(s(z))), trm(s^4(z))) .
+--- the composite: sig's add0 read back at its own position, binder's X at
+--- trm(z) and the three free indices all moved by s(1)
+red (ctxOf(sig) at s(z))
+    == term(pi(typ(s^5(z)), spec(spec(spec(typ(s^5(z)), trm(z)), trm(s^4(z))), trm(z)))) .
+
+--- GLOBAL: these stay on for whatever test.maude loads after this file. An
+--- unrecognised trace select name is accepted SILENTLY, so an op added to
+--- self.maude or search.maude stays invisible until listed below.
+set print color on .
+set trace off .
+set trace select on .
+set trace body off .
+set profile on .
+set show timing on .
+--- set trace condition off .
+--- set trace substitution off .
+trace select
+    --- plus-zero plus-succ
+    --- erase shift-expr shift-head shift-form shift-type shift-sort shift-poly
+    --- shift-kind replace-name
+    --- _at-raw_ shift-ctxi _at_ ctxi-to-term ctxi-to-type _term-at_ _type-at_
+    --- _embed_ _given_
+    --- hsub-head hsub-expr hsub-sort hsub-type hsub-kind
+    arity-infer infer check
+    --- solve-mono solve-poly
+    --- search-with search-mono search-poly idx-of
+    --- is-of-raw is-of
+    .
+red (sig has that 0 + 0 is 0 ? prop 0 + 0 is 0) .
+red (sig has that 1 + 1 is 2 ? prop 1 + 1 is 2) .
+red (sig has that 2 + 2 is 4 ? prop 2 + 2 is 4) .
+search (sig has that 16 + 16 is 32 ? prop 16 + 16 is 32) =>! true .
+--- red (elabIn(sig, that 128 + 128 is 256)) .
+--- red (elabIn(sig, prop 128 + 128 is 256)) .
+red (sig has nat(0) ? 'nat ) .
+red (sig has nat(1) ? 'nat ) .
+red (sig has nat(2) ? 'nat ) .
+red (sig has nat(3) ? 'nat ) .
+red (sig has nat(4) ? 'nat ) .

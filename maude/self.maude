@@ -4,11 +4,46 @@
 fmod SELF-NAME is
     sort Name .
     op z : -> Name [ctor] .
-    op s : Name -> Name [ctor iter] .
-    
-    op _+_ : Name Name -> Name [assoc comm] .
+    op s : Name -> Name [assoc ctor iter] .
+    op _+_ : Name Name -> Name [memo] .
     eq [plus-zero] : z + N:Name = N:Name .
     eq [plus-succ] : s(N:Name) + M:Name = s(N:Name + M:Name) .
+    op _-_ : Name Name ~> Name [memo] .
+    eq [minus-zero] : N:Name - z = N:Name .
+    eq [minus-succ] : s(N:Name) - s(M:Name) = N:Name - M:Name . 
+
+
+    --- bump(Amount, Cutoff, Index): raise a free index, leave a bound one.
+    --- The one home for that rule -- the shift-* family below and util.maude's
+    --- lft both call it. bump-under leans on _+_ being assoc comm, which is
+    --- what reduces M + s(P) to s(M + P) for a variable M.
+    op bump : Name Name Name -> Name .
+    eq [bump-free] : bump(M:Name, z, P:Name) = M:Name + P:Name .
+    eq [bump-bound] : bump(M:Name, s(N:Name), z) = z .
+    eq [bump-under] : bump(M:Name, s(N:Name), s(P:Name)) = s(bump(M:Name, N:Name, P:Name)) .
+
+    op _<=_ : Name Name -> Bool .
+    eq N:Name <= z = true .
+    eq s(N:Name) <= s(M:Name) = N:Name <= M:Name .
+    op snub : Name Name Name ~> Name .
+    ceq [snub-free] : snub(M:Name, N:Name, P:Name) = P:Name - M:Name if N:Name <= P:Name .
+    eq [snub-free] : snub(M:Name, N:Name, P:Name) = P:Name - M:Name [ owise ] .
+
+
+
+    --- lower(Index, Free): renumber Free once the binder at Index is consumed.
+    --- The counterpart to bump, and the one home for that rule: the hsub-*
+    --- family calls it. Every free index ABOVE the eliminated binder moves down
+    --- by one, or it points one past the end of the shortened context.
+    --- lower(N, N) is deliberately undefined. On the trm path that index never
+    --- reaches here -- hsub-head-trm-ieq returns the replacement first. On the
+    --- typ path there is no such clause, so typ at the substituted index goes
+    --- STUCK, which is the louder failure and the one wanted: it is a type index
+    --- naming an entry a term is being substituted for, so it is ill-formed.
+    op lower : Name Name ~> Name .
+    eq [lower-above] : lower(z, s(P:Name)) = P:Name .
+    eq [lower-below] : lower(s(N:Name), z) = z .
+    eq [lower-under] : lower(s(N:Name), s(P:Name)) = s(lower(N:Name, P:Name)) .
 
 endfm
 
@@ -91,7 +126,7 @@ fmod SELF-LANG is
     vars T U : Type .
     vars P Q : Poly .
     var K : Kind .
-    vars M N : Name .
+    vars M N C : Name .
     subsort Head < Expr .
     subsort Expr < Form .
     subsort Sort < Type < Poly .
@@ -120,29 +155,61 @@ fmod SELF-LANG is
 
 
 
-    op shift-expr : Name Expr -> Expr .
-    op shift-head : Name Head -> Head .
-    op shift-form : Name Form -> Form .
-    op shift-type : Name Type -> Type .
-    op shift-sort : Name Sort -> Sort .
-    op shift-poly : Name Poly -> Poly .
-    op shift-kind : Name Kind -> Kind .
-    eq [shift-head-zero] : shift-head(M, trm(N)) = trm(M + N) . 
-    eq [shift-head-app] : shift-head(M, app(H, E)) = app(shift-head(M, H), shift-expr(M, E)) .
-    eq [shift-expr-lambda] : shift-expr(M, lambda(T, E)) = lambda(shift-type(M, T), shift-expr(s(M), E)) .
-    ceq [shift-expr-head] : shift-expr(M, E) = shift-head(M, E) if E : Head .
-    eq [shift-form-functor] : shift-form(M, functor(K, F)) = functor(shift-kind(M, K), shift-form(s(M), F)) .
-    ceq [shift-form-expr] : shift-form(M, F) = shift-expr(M, F) if F : Expr .
-    eq [shift-sort-typ] : shift-sort(M, typ(N)) = typ(M + N) .
-    eq [shift-sort-spec] : shift-sort(M, spec(T, E)) = spec(shift-sort(M, T), shift-expr(M, E)) .
-    eq [shift-type-pi] : shift-type(M, pi(T, U)) = pi(shift-type(M, T), shift-type(s(M), U)) .
-    ceq [shift-type-sort] : shift-type(M, T) = shift-sort(M, T) if T : Sort .
+    --- shift-X(Amount, Cutoff, Term): raise the FREE indices of Term by Amount,
+    --- leaving anything bound below Cutoff alone. Crossing a binder raises the
+    --- CUTOFF; the amount never moves. Bumping the amount instead -- which is
+    --- what these did -- drags bound indices along with the free ones and adds
+    --- one extra to every free index per binder crossed.
+    op shift-expr : Name Name Expr -> Expr .
+    op shift-head : Name Name Head -> Head .
+    op shift-form : Name Name Form -> Form .
+    op shift-type : Name Name Type -> Type .
+    op shift-sort : Name Name Sort -> Sort .
+    op shift-poly : Name Name Poly -> Poly .
+    op shift-kind : Name Name Kind -> Kind .
+    eq [shift-head-zero] : shift-head(M, C, trm(N)) = trm(bump(M, C, N)) . 
+    eq [shift-head-app] : shift-head(M, C, app(H, E)) = app(shift-head(M, C, H), shift-expr(M, C, E)) .
+    eq [shift-expr-lambda] : shift-expr(M, C, lambda(T, E)) = lambda(shift-type(M, C, T), shift-expr(M, s(C), E)) .
+    ceq [shift-expr-head] : shift-expr(M, C, E) = shift-head(M, C, E) if E : Head .
+    eq [shift-form-functor] : shift-form(M, C, functor(K, F)) = functor(shift-kind(M, C, K), shift-form(M, s(C), F)) .
+    ceq [shift-form-expr] : shift-form(M, C, F) = shift-expr(M, C, F) if F : Expr .
+    eq [shift-sort-typ] : shift-sort(M, C, typ(N)) = typ(bump(M, C, N)) .
+    eq [shift-sort-spec] : shift-sort(M, C, spec(T, E)) = spec(shift-sort(M, C, T), shift-expr(M, C, E)) .
+    eq [shift-type-pi] : shift-type(M, C, pi(T, U)) = pi(shift-type(M, C, T), shift-type(M, s(C), U)) .
+    ceq [shift-type-sort] : shift-type(M, C, T) = shift-sort(M, C, T) if T : Sort .
 
-    eq [shift-poly-forall] : shift-poly(M, forall(K, P)) = forall(shift-kind(M, K), shift-poly(s(M), P)) .
-    ceq [shift-poly-type] : shift-poly(M, P) = shift-type(M, P) if P : Type . 
-    eq [shift-kind-set] : shift-kind(M, set) = set .
-    eq [shift-kind-arr] : shift-kind(M, arr(T, K)) = arr(shift-type(M, T), shift-kind(M, K)) .
+    eq [shift-poly-forall] : shift-poly(M, C, forall(K, P)) = forall(shift-kind(M, C, K), shift-poly(M, s(C), P)) .
+    ceq [shift-poly-type] : shift-poly(M, C, P) = shift-type(M, C, P) if P : Type . 
+    eq [shift-kind-set] : shift-kind(M, C, set) = set .
+    --- arr binds nothing, so the cutoff passes through both components. See
+    --- util.maude's lft note for what keeps a dependent kind unwritable.
+    eq [shift-kind-arr] : shift-kind(M, C, arr(T, K)) = arr(shift-type(M, C, T), shift-kind(M, C, K)) .
     
+    op lower-expr : Name Name Expr ~> Expr .
+    op lower-head : Name Name Head ~> Head .
+    op lower-form : Name Name Form ~> Form .
+    op lower-type : Name Name Type ~> Type .
+    op lower-sort : Name Name Sort ~> Sort .
+    op lower-poly : Name Name Poly ~> Poly .
+    op lower-kind : Name Name Kind ~> Kind .
+    eq [lower-head-zero] : lower-head(M, C, trm(N)) = trm(snub(M, C, N)) . 
+    eq [lower-head-app] : lower-head(M, C, app(H, E)) = app(lower-head(M, C, H), lower-expr(M, C, E)) .
+    eq [lower-expr-lambda] : lower-expr(M, C, lambda(T, E)) = lambda(lower-type(M, C, T), lower-expr(M, s(C), E)) .
+    ceq [lower-expr-head] : lower-expr(M, C, E) = lower-head(M, C, E) if E : Head .
+    eq [lower-form-functor] : lower-form(M, C, functor(K, F)) = functor(lower-kind(M, C, K), lower-form(M, s(C), F)) .
+    ceq [lower-form-expr] : lower-form(M, C, F) = lower-expr(M, C, F) if F : Expr .
+    eq [lower-sort-typ] : lower-sort(M, C, typ(N)) = typ(snub(M, C, N)) .
+    eq [lower-sort-spec] : lower-sort(M, C, spec(T, E)) = spec(lower-sort(M, C, T), lower-expr(M, C, E)) .
+    eq [lower-type-pi] : lower-type(M, C, pi(T, U)) = pi(lower-type(M, C, T), lower-type(M, s(C), U)) .
+    ceq [lower-type-sort] : lower-type(M, C, T) = lower-sort(M, C, T) if T : Sort .
+
+    eq [lower-poly-forall] : lower-poly(M, C, forall(K, P)) = forall(lower-kind(M, C, K), lower-poly(M, s(C), P)) .
+    ceq [lower-poly-type] : lower-poly(M, C, P) = lower-type(M, C, P) if P : Type . 
+    eq [lower-kind-set] : lower-kind(M, C, set) = set .
+    --- arr binds nothing, so the cutoff passes through both components. See
+    --- util.maude's lft note for what keeps a dependent kind unwritable.
+    eq [lower-kind-arr] : lower-kind(M, C, arr(T, K)) = arr(lower-type(M, C, T), lower-kind(M, C, K)) .
+
 
     op replace-name : Name Name Head -> Head .
     eq [replace-name-head-trm] : replace-name(M, N, trm(M)) = trm(N) .
@@ -196,14 +263,16 @@ fmod SELF-CTX is
     op type : Kind -> Ctxi [ctor] .
     op nil : -> Ctx [ctor].
     op _dot_ : Ctxi Ctx -> Ctx [ctor prec 2 gather (E e)].
-    op _at-raw_ : Ctx Name ~> Ctxi [prec 9] .
+    op _at-raw_ : Ctx Name ~> Ctxi [memo prec 9 strat (2 0)] .
 
     eq [at-raw-zero] : (I:Ctxi dot G:Ctx) at-raw z = I:Ctxi .
     eq [at-raw-succ] : (I:Ctxi dot G:Ctx) at-raw s(N:Name) = G:Ctx at-raw N:Name .
 
     op shift-ctxi : Name Ctxi -> Ctxi .
-    eq [shift-ctxi-type] : shift-ctxi(M:Name, type(K:Kind)) = type(shift-kind(M:Name, K:Kind)) .
-    eq [shift-ctxi-term] : shift-ctxi(M:Name, term(T:Type)) = term(shift-type(M:Name, T:Type)) .
+    --- Cutoff z: a stored entry's indices are all free relative to the ambient
+    --- context, so every one of them moves.
+    eq [shift-ctxi-type] : shift-ctxi(M:Name, type(K:Kind)) = type(shift-kind(M:Name, z, K:Kind)) .
+    eq [shift-ctxi-term] : shift-ctxi(M:Name, term(T:Type)) = term(shift-type(M:Name, z, T:Type)) .
 
     op _at_ : Ctx Name ~> Ctxi [prec 9] .
     eq [at-def] : G:Ctx at N:Name = shift-ctxi(s(N:Name), (G:Ctx at-raw N:Name)) .
@@ -246,21 +315,51 @@ fmod SELF-HSUB is
     
     --- Arity needs to be like this so that the remains functional 
     op hsub-head : Name Arity Expr Head ~> Expr .
-    ceq [hsub-head-trm] : hsub-head(N, A, E, trm(M)) = E if N = M .
     op hsub-expr : Name Arity Expr Expr ~> Expr .
-    ceq [hsub-expr-head] : hsub-expr(N, A, E, X) = hsub-head(N, A, E, X) if X : Head .
-    ceq [hsub-expr-app] : hsub-expr(N, A, E, app(H, W)) = hsub-expr(z, erase(T), hsub-expr(N, A, E, W), X) 
+    --- Only the index being substituted for is replaced; every other FREE one
+    --- comes down by one, since consuming the binder at N shortens the context.
+    --- Both clauses returned E, so the argument overwrote every term index in
+    --- the body; returning trm(M) untouched instead then left every index above
+    --- N pointing one entry too high, which is what stalled infer-app.
+    ceq [hsub-head-trm-ieq] : hsub-head(N, A, E, trm(M)) = E if N = M .
+    ceq [hsub-head-trm-neq] : hsub-head(N, A, E, trm(M)) = trm(lower(N, M)) if N =/= M .
+    ceq [hsub-head-app-lambda] : hsub-head(N, A, E, app(H, W)) = hsub-expr(z, erase(T), hsub-expr(N, A, E, W), X) 
         if lambda(T, X) := hsub-head(N, A, E, H) .
-    eq [hsub-expr-lambda] : hsub-expr(N, A, E, lambda(T, X)) = lambda(T, hsub-expr(s(N), A, E, X)) .    
+    ceq [hsub-head-app-trm] : hsub-head(N, A, E, app(H, W)) = app(trm(M), hsub-expr(N, A, E, W))
+        if trm(M) := hsub-head(N,A,E,H) .
+    ceq [hsub-head-app-app] : hsub-head(N, A, E, app(H, W)) = app(app(C, X), hsub-expr(N, A, E, W))
+        if app(C, X) := hsub-head(N,A,E,H) .
+
+
+    ceq [hsub-expr-head] : hsub-expr(N, A, E, X) = hsub-head(N, A, E, X) if X : Head .
+    
+    --- Crossing a binder raises the index substituted for AND shifts the
+    --- replacement by one, or the binder captures it. Shifting here rather than
+    --- by N at the leaf keeps this independent of the N an entry point starts
+    --- at; today both start at z, and a caller starting higher would silently
+    --- under-shift the other way round.
+    --- The annotation sits OUTSIDE the binder it annotates, so it takes N and
+    --- the unshifted E while the body takes s(N) and the shifted one -- exactly
+    --- hsub-type-pi's split. Passing T through untouched instead left every
+    --- index in it one too high, the same way hsub-sort-typ once did.
+    eq [hsub-expr-lambda] : hsub-expr(N, A, E, lambda(T, X))
+        = lambda(hsub-type(N, A, E, T), hsub-expr(s(N), A, shift-expr(s(z), z, E), X)) .    
     
     op hsub-sort : Name Arity Expr Sort ~> Sort .
+
     op hsub-type : Name Arity Expr Type ~> Type .
+    --- typ and trm name into ONE index space (a Ctx interleaves type and term
+    --- entries), so a type index above the consumed binder moves too. Returning
+    --- typ(M) verbatim is the half of the fix above that was missing.
+    eq [hsub-sort-typ] : hsub-sort(N, A, E, typ(M)) = typ(lower(N, M)) .
+    eq [hsub-sort-spec] : hsub-sort(N, A, E, spec(S:Sort, X)) = spec(hsub-sort(N, A, E, S:Sort), hsub-expr(N, A, E, X)) .
     ceq [hsub-type-sort] : hsub-type(N, A, E, T) = hsub-sort(N, A, E, T) if T : Sort .
-    eq [hsub-type-pi] : hsub-type(N, A, E, pi(T, U)) = pi(hsub-type(N, A, E, T), hsub-type(s(N), A, E, U)) .
+    eq [hsub-type-pi] : hsub-type(N, A, E, pi(T, U))
+        = pi(hsub-type(N, A, E, T), hsub-type(s(N), A, shift-expr(s(z), z, E), U)) .
     
     op hsub-kind : Name Arity Expr Kind ~> Kind .
     eq [hsub-kind-set] : hsub-kind(N, A, E, set) = set .
-    eq [hsub-kind-arr] : hsub-kind(N, A, E, arr(T, K)) = arr(hsub-type(N, A, E, T), hsub-kind(s(N), A, E, K)) .
+    eq [hsub-kind-arr] : hsub-kind(N, A, E, arr(T, K)) = arr(hsub-type(N, A, E, T), hsub-kind(N, A, E, K)) .
 endfm
 fmod SELF-CORE is 
     pr SELF-LANG .
@@ -322,7 +421,6 @@ fmod SELF-CHECK is
     eq is-of(C:Ctx, F:Form, P:Poly) = is-of-raw(nil, F:Form embed C:Ctx, P:Poly given C:Ctx) and is-of-raw(C:Ctx, F:Form, P:Poly) .
 
 endfm
-    
 
 
 --- The surface syntax that once started here (SELF-PExpr, and a SELF-FULL with
