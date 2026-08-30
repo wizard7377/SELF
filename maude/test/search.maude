@@ -1,3 +1,4 @@
+sload ../self.maude
 sload ./defs.maude
 
 --- Backward proof search and the strategies that make it terminate. Standalone:
@@ -95,9 +96,28 @@ search [1] tiny solve 'nat =>+ F:Form .
 --- climbs forever looking for an answer that cannot come, and the run hangs
 --- instead of reporting. Every fix above is already pinned by a bounded row,
 --- so nothing is lost when this one is the casualty. Keep any new row above it.
-set clear profile on .
 set profile on .
-set clear profile off .
 srew [1] sig solve prop 1 + 1 is 2
     using (deepen-solve(z)) .
+
+srew [1] sig solve prop 2 + 0 is 2
+    using (deepen-solve(z)) .
+srew [1] sig solve prop 0 + 1 is 1
+    using (deepen-solve(z)) .
+
+
+dsrew [1] sig solve prop 0 + 2 is 2
+    using (deepen-solve(z)) .
 show profile .
+set profile off .
+
+--- set trace on .
+dsrew [1] sig solve prop 1 + 2 is 3
+    using (deepen-solve(z)) .
+
+dsrew [1] sig solve prop 2 + 1 is 3
+    using (deepen-solve(z)) .
+
+dsrew [1] sig solve prop 2 + 2 is 4
+    using (deepen-solve(z)) .
+set trace off .

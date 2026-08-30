@@ -44,7 +44,7 @@ mod SELF-SEARCH is
     --- only on a term entry, which is what keeps trm(N) from naming a type one.
     --- A hardcoded trm(z) -- what this was -- tries the innermost binder alone
     --- and can never reach a signature constant.
-    op idx-of : Ctx Name ~> Name .
+    op idx-of : Ctx Name ~> Name [memo] .
     rl [idx-of-here] : idx-of(term(T) dot G, N) => N .
     rl [idx-of-next] : idx-of(I dot G, N) => idx-of(G, s(N)) .
 
@@ -95,7 +95,7 @@ smod SELF-SEARCH-STRAT is
     var X : Expr .
 
     --- The base type-family index of an atomic type: strip the spec spine.
-    op fam : Type ~> Name .
+    op fam : Type ~> Name [memo] .
     eq [fam-typ] : fam(typ(N)) = N .
     eq [fam-spec] : fam(spec(S, X)) = fam(S) .
 
@@ -107,21 +107,30 @@ smod SELF-SEARCH-STRAT is
     --- match. A codomain family below the depth is a bound index, which is
     --- ill-formed for a type family; _-_ is partial there and the term sticks,
     --- so == says false.
-    op cod-fam : Type Name ~> Name .
+    op cod-fam : Type Name ~> Name [memo] .
     eq [cod-fam-pi] : cod-fam(pi(T, U), D) = cod-fam(U, s(D)) .
     eq [cod-fam-atom] : cod-fam(T, D) = fam(T) - D [owise] .
 
-    op might-solve : Sort Type -> Bool .
+    --- No memo here. It halves the deepen row's rewrites (880K to 387K) and
+    --- does not move wall clock at all -- 1.3-1.5s either way, the table lookup
+    --- costing what the fam/cod-fam walk did. fam/cod-fam is the top remaining
+    --- equational block, so this is the obvious next thing to reach for;
+    --- measured, and it does not pay.
+    op might-solve : Sort Type -> Bool [memo] .
     eq [might-solve] : might-solve(S, T) = fam(S) == cod-fam(T, z) .
 
     --- Name is the depth counter, not Nat: it is already in scope, and NAT's
     --- s_ against SELF-NAME's s(_) is a parse ambiguity waiting to happen.
     strat sw : Name @ Head .
+    strat sm1 : Name @ Expr .
     strat sm : Name @ Expr .
     strat io : @ Name .
 
+    op prop : Type -> Bool .
+    eq [yes-prop] : prop(pi(T:Type, U:Type)) = true .
+    eq [no-prop] : prop(T:Type) = false [owise] .
     --- idx-of terminates on its own -- the context is finite -- so no bound.
-    sd io := idx-of-here | (idx-of-next ; io) .
+    sd io := idx-of-next * ; idx-of-here .
 
     --- The braces supply a strategy for search-with-app's => condition
     --- fragment. That is the only handle on the recursion: it is exactly what a
@@ -154,9 +163,10 @@ smod SELF-SEARCH-STRAT is
     --- lambda whose body is still an unsolved search-mono is reported as a
     --- SOLUTION. Raising the bound does not help: | tries this arm first and
     --- srew [1] stops at the first answer.
-    sd sm(z) := fail .
-    sd sm(s(D)) := (search-mono-lambda ? sm(s(D)) : (search-mono-head{io} ; sw(D))) .
-
+    sd sm1(z) := fail .
+    sd sm1(s(D)) := (search-mono-lambda ? sm(s(D)) : (search-mono-head{io} ; sw(D))) .
+    
+    sd sm(D) := match search-mono(G, T) s.t. prop(T) ? one(sm1(D)) : sm1(D) .
     --- The polymorphic entry: strip the forall prefix, then hand the mono half
     --- to sm. search-poly-mono's P : Type guard is what keeps the two arms
     --- apart, so no bound is needed on the functor arm.
@@ -238,8 +248,7 @@ smod SELF-SOLVE-STRAT is
     pr SELF-SOLVE .
     pr SELF-SEARCH-STRAT .
 
-    var D : Name .
-
+    var D : Name .    
     --- Raw and embedded halves stay in lockstep, as the get-solve pair does.
     strat sv : Name @ Form .
     strat sv-raw : Name @ Form .

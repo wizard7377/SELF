@@ -3,11 +3,15 @@ sload ./defs.maude
 --- Elaboration: util.maude's surface syntax down to self.maude's core terms.
 --- Standalone: maude -no-banner test/elab.maude -- 11 reduce, 0 false.
 ---
---- STDERR CONTRACT (one home; both siblings cite this): 18 Advisories, 4
---- Warnings, 0 'redefining module', whichever of the three is run -- all 22
---- come from the shared test/defs.maude load, not from any row. Advisories are
---- replace-name ad-hoc overloaded, 2 per module importing SELF-LANG; Warnings
---- are SELF-SOLVE's two unparsed equations. Count modules, not numbers.
+--- STDERR CONTRACT (one home; both siblings cite this): 18 Advisories, 3
+--- Warnings, 0 'redefining module', whichever of the three is run -- all 21
+--- come from the shared load CHAIN that test/defs.maude pulls in, not from any
+--- row. Advisories are replace-name ad-hoc overloaded, 2 per module importing
+--- SELF-LANG, so count modules rather than trusting the 18. The Warnings do not
+--- re-derive that way: one is SELF-NAME's s declared assoc at arity 1, up in
+--- self.maude, and two are the single MSG statement in test/defs.maude whose
+--- variable format attribute does not parse. The first of those three goes when
+--- Name moves off unary -- expect 2 then, and do not re-fix the count.
 --- 'redefining module' is the only signal for the in-instead-of-sload hazard.
 
 select SELF-TEST-NAT .

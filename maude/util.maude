@@ -446,7 +446,7 @@ fmod SELF-ELAB is
     --- extended, which is what makes the indices come out without shifting.
     ceq tstep((NS NM) :: SA, TR) = tstep(NM :: SA, tstep(NS :: SA, TR))
         if mentions?(NS NM, SA) = false .
-
+    
     op ctxOf : Sig ~> Ctx .
     eq ctxOf(TL) = ctxP(telab(TL)) .
 

@@ -19,4 +19,7 @@
   }
 }
 
+#let apf(N) = ap.with(N)
+
 #let lar(A, B) = label-arrow(A, B)
+

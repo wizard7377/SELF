@@ -56,14 +56,15 @@ There are two types of expressions, monomorphic expressions (which encompass the
 ***** Monomorphic expressions
 Monomorphic expressions are expressions that correspond to terms inside a signature
 The following are mono expressions
-- =\lambda(T, X)= is the lambda expression binding a new name of monosort =T= in =X=
-- =tm(NAME)= is the given term
+- =trm(NAME)= is the given term
 - =app(F, X)= (or just =F(X)=)is the application of a functino to an arguement
+
+****** Tail expressions 
+Tail expressions, of the form 
 
 
 ***** Polymorphic expressions 
-- =\Lambda(K, X)= is the lambda binding a kind =K= to a new name in =X=
-- =use(P, T)= is the polyterm =P= specialized to =U= (never actually occurs)
+- =fun(K, X)= is the lambda binding a kind =K= to a new name in =X=
 **** Types
 **** Kinds
 
@@ -98,25 +99,6 @@ Thus, the process of eta normalization is quite simple
 2. For a given term =f= of type =t=, define its expansion =long(f, t)= as follows
    A. =long(f, \Pi \alpha . \beta) \equiv \lambda \alpha . long(f (long($0, \alpha)), \beta)=, if =\forall x . long(x, \alpha) \equiv x=, then this just becomes =long(f, \Pi \alpha . \beta) \equiv \lambda \alpha . long(f $0, \beta)=
    
-*** \mu forms :unsafe: 
-*** \delta reduction
-*** =case= forms
-=case= forms, combined with =\mu= combinators, allow for a second language that has inductive proofs.
-Case forms are as follows:
-:CASEDEF:
-=case(TYPE, NAME, MATCH, ELSE, INPUT)= is a valid elaborator expression that is a (non-exhaustive) match statement
-It works as follows.
-
-Firstly, NAME must refer to a valid term in context. If that is the head-constant of 
-#+BEGIN_SRC
-\mu(me : \Pi (n : nat) . add n 0 n, \lambda n . case(
-add n 0 n,
-s, 
-\lambda n' . add_succ (me n'),
-add_zero))
-#+END_SRC
-:END:
-
 *** Syntactic nicities
 **** Names and contexts
 Names and contexts are the biggest readibility issue here. Not only are names not descriptive, they also long and inconsistent.
@@ -133,16 +115,45 @@ The second is adding a shared psuedo context to the types and terms
 ** Implementations 
 *** Prolog
 
-*** CODE Maude 
+*** Maude 
+**** Relationship between logic and rewriting 
+Most of the rules (actually, all of them, with the exception of =solve=) take an "output" arg (after ===)
+**** CODE Formal properties 
+
+
+
 
 * Proofs of importance
 Here are a couple complete sets of proofs of interest here
-** Arities and Canonicity
-That the arity system $\omega$ $\rightrightarrow$  
-*** Arity inference is decidable
-**** Erasure is decidable
-Trivially true
-*** If 
+** Decidability and uniqueness of subsitution
+** Decidability and uniqueness of type inference (of head terms)
+** Decidability and uniqueness of type checking
+** αβη canonincity of well typed terms
+*** αβ equivalence
+alpha and beta equivalence are both quite simple.
+The simplest is actually β, as the proof is as follows:
+1. Every well typed term is a valid term
+2. No valid term contains a lambda in its head
+3. Every subterm of a valid term is a valid term
+4. Ergo, every valid term does not contain a lambda-headed term
+
+Alpha equivalence is just defing to DB
+*** η equivalence
+This proof is slightly more involved
+1. Note that the system is *not* eta canonical if both =f= and =\x . f x= are well typed tail terms (for any =f=, =x=)
+2. Also note that head terms are already η canonical as they do not contain lambdas (thus restricting our discussion to tail terms)
+3. Let us suppose =\x : α . f x= is well typed. Ergo, =f : ∏x : α . β=
+4. Because =solve-mono-infer= only ever suceeds for non-Π types, the only possible case is that =f = \x : α . φ=
+5. However, given that we supposed that =\x : α . f x= is well typed, this means that =\x : α . (\x : α . φ) x= is well typed, which contradicts our beta result
+   
+** The lack of paradoxes
+This proof is arguebly the simplest
+*** Lack of derivavibility = safety
+This is the proof that if there exists any statements that using the (decidable) type inferecnce and type checking algorithms, 
+*** =gen[set, typ[0]]= has no proof
+
+
+
 * CITE Footnotes 
 
 [fn:1] The Canonical LF paper only has them in terms, but for elegance and symettry (and also to preserve uniqueness) we do not.

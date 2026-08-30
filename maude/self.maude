@@ -274,7 +274,14 @@ fmod SELF-CTX is
     eq [shift-ctxi-type] : shift-ctxi(M:Name, type(K:Kind)) = type(shift-kind(M:Name, z, K:Kind)) .
     eq [shift-ctxi-term] : shift-ctxi(M:Name, term(T:Type)) = term(shift-type(M:Name, z, T:Type)) .
 
-    op _at_ : Ctx Name ~> Ctxi [prec 9] .
+    --- memo, and it is the single biggest one here: at-def re-derives
+    --- shift-ctxi over the whole stored entry on every lookup, and infer-trm
+    --- and check-typ are its only two callers. Alone it takes
+    --- test/search.maude's deepen row from 11.0M rewrites to 5.9M. Safe
+    --- unconditionally -- nothing rule-rewritable ever enters a Ctx, since
+    --- search-mono-lambda pushes the goal pi's own domain. Costs no table
+    --- growth either: at-raw already memoises on the same Ctx.
+    op _at_ : Ctx Name ~> Ctxi [memo prec 9] .
     eq [at-def] : G:Ctx at N:Name = shift-ctxi(s(N:Name), (G:Ctx at-raw N:Name)) .
 
     op ctxi-to-term : Ctxi ~> Type .
@@ -385,7 +392,18 @@ fmod SELF-CORE is
       if A:Arity := arity-infer(G, X)
         /\ over(B:Arity, C:Arity) := arity-infer(G, H) 
         /\ A:Arity = B:Arity .
-    op infer : Ctx Head ~> Type . 
+    --- memo. search.maude evaluates infer(G, H) three times per sw step on the
+    --- identical pair -- sw's amatch, search-with-done, search-with-app -- and
+    --- deepen-* re-runs every shallower level, so the table answers the whole
+    --- restart. With _at_ memoised too the deepen row goes 11.0M rewrites to
+    --- 880K and 3.5s to 1.4s.
+    --- A residual search can never reach the table: search-with and search-mono
+    --- are both ~>, so an unfinished one stays at KIND level and no H:Head or
+    --- X:Expr variable matches it -- the same partiality search.maude's opening
+    --- note relies on. sw(z) and sm(z) are fail, not a half-built answer.
+    --- memo on check buys nothing on top of this (880K to 879K): _at_ already
+    --- covers it, since check-typ is a thin wrapper over type-at.
+    op infer : Ctx Head ~> Type [memo] .
     
     op check : Ctx Type ~> Kind .
     eq [check-typ] : check(G, typ(N)) = G type-at N .

@@ -1,6 +1,5 @@
 sload ./self.maude 
-sload ./util.maude 
-sload ./test.maude 
+
 load NuITP 
 
 erewrite in NuITP : init .
