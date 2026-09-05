@@ -1,6 +1,6 @@
 #+title: Simple Edinbrugh Logical Framework
 #+author: Asher Frost
-#+bibliography: ./paper/refs.bib
+#+bibliography: ./refs.bib
 #+STARTUP: latexpreview
 #+TODO: WRITE CODE CITE PROVE CHECK | DONE
 
@@ -8,7 +8,7 @@
 The simplified logical framework
 ** Introduction
 *** The original Twelf :NOCODE:
-** Metasyntax
+** Defines
 *** Basic properties
 **** Goals and contexts
 Goals are judgements, contexts form a regular class of terms
@@ -81,7 +81,37 @@ Firstly, the regular subsitution /and/ normalization do not require a context pa
 
 
 ** Results
-*** Propositional irrelevance
+Here are a couple complete sets of proofs of interest here
+*** No visible contexts
+*** Decidability and uniqueness of subsitution
+
+*** Decidability and uniqueness of type inference (of head terms)
+*** Decidability and uniqueness of type checking
+*** αβη canonincity of well typed terms
+**** αβ equivalence
+alpha and beta equivalence are both quite simple.
+The simplest is actually β, as the proof is as follows:
+1. Every well typed term is a valid term
+2. No valid term contains a lambda in its head
+3. Every subterm of a valid term is a valid term
+4. Ergo, every valid term does not contain a lambda-headed term
+
+Alpha equivalence is just defing to DB
+**** η equivalence
+This proof is slightly more involved
+1. Note that the system is *not* eta canonical if both =f= and =\x . f x= are well typed tail terms (for any =f=, =x=)
+2. Also note that head terms are already η canonical as they do not contain lambdas (thus restricting our discussion to tail terms)
+3. Let us suppose =\x : α . f x= is well typed. Ergo, =f : ∏x : α . β=
+4. Because =solve-mono-infer= only ever suceeds for non-Π types, the only possible case is that =f = \x : α . φ=
+5. However, given that we supposed that =\x : α . f x= is well typed, this means that =\x : α . (\x : α . φ) x= is well typed, which contradicts our beta result
+   
+*** The lack of paradoxes
+This proof is arguebly the simplest
+**** Lack of derivavibility = safety
+This is the proof that if there exists any statements that using the (decidable) type inferecnce and type checking algorithms, 
+**** =gen[set, typ[0]]= has no proof
+
+
 
 ** Elaboration
 *** \beta normalization 
@@ -121,36 +151,6 @@ Most of the rules (actually, all of them, with the exception of =solve=) take an
 **** CODE Formal properties 
 
 
-
-
-* Proofs of importance
-Here are a couple complete sets of proofs of interest here
-** Decidability and uniqueness of subsitution
-** Decidability and uniqueness of type inference (of head terms)
-** Decidability and uniqueness of type checking
-** αβη canonincity of well typed terms
-*** αβ equivalence
-alpha and beta equivalence are both quite simple.
-The simplest is actually β, as the proof is as follows:
-1. Every well typed term is a valid term
-2. No valid term contains a lambda in its head
-3. Every subterm of a valid term is a valid term
-4. Ergo, every valid term does not contain a lambda-headed term
-
-Alpha equivalence is just defing to DB
-*** η equivalence
-This proof is slightly more involved
-1. Note that the system is *not* eta canonical if both =f= and =\x . f x= are well typed tail terms (for any =f=, =x=)
-2. Also note that head terms are already η canonical as they do not contain lambdas (thus restricting our discussion to tail terms)
-3. Let us suppose =\x : α . f x= is well typed. Ergo, =f : ∏x : α . β=
-4. Because =solve-mono-infer= only ever suceeds for non-Π types, the only possible case is that =f = \x : α . φ=
-5. However, given that we supposed that =\x : α . f x= is well typed, this means that =\x : α . (\x : α . φ) x= is well typed, which contradicts our beta result
-   
-** The lack of paradoxes
-This proof is arguebly the simplest
-*** Lack of derivavibility = safety
-This is the proof that if there exists any statements that using the (decidable) type inferecnce and type checking algorithms, 
-*** =gen[set, typ[0]]= has no proof
 
 
 

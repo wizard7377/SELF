@@ -8,8 +8,6 @@
 #show: show-theorion
 #show: conf
 
-#let syst(..X) = align(center, rule-set(..X))
-#let srule(..X) = prooftree(rule(..X))
 #title[The Simplified Edinbrugh Logical Framework (SELF)]
 
 = Introduction

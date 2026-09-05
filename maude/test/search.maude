@@ -1,123 +1,171 @@
 sload ../self.maude
 sload ./defs.maude
 
---- Backward proof search and the strategies that make it terminate. Standalone:
---- maude -no-banner test/search.maude -- 11 reduce, 5 srewrite, 1 search,
---- exactly 1 No solution (the bound-too-low row), 0 false; stderr per
---- test/elab.maude's header.
---- Slow: ~4s for the deepening row against 65ms for the same goal at a fixed
---- bound -- see search.maude's deepen block. That row is deliberately the last
---- one, and its own comment says why.
+--- Backward search: SELF-SOLVE's rules and the SELF-SEARCH strategies that
+--- bound them. Standalone: maude -no-banner test/search.maude -- 30 reduce,
+--- 9 srewrite, 7 dsrewrite, 1 search, 2 No solution, 0 false; stderr per
+--- test/elab.maude. Count d?srew on both halves or the deepening rows go
+--- absent unnoticed. Bounds are Nat decimals, never s^n(z) -- the strategies
+--- count in Nat, the object language in Name.
+---
+--- Two blocks, one select each: SELF-TEST-SEARCH over the nat signature, then
+--- SELF-TEST-SEARCH2 over the lambda calculus one. A row in the wrong block
+--- does not fail, it fails to PARSE -- band under the nat select is a bad
+--- token -- so it is skipped and only the count pairs above see it.
+---
+--- BOTH No solution ARE GREEN, and this is their one home: the short-bound
+--- row, which shows that a short bound and an unprovable goal report the same
+--- thing, and the SELF-TEST-SEARCH2 row at the foot, whose goal does elaborate
+--- -- test/elab.maude's ok? row pins that -- so there it is the bound.
 
 select SELF-TEST-SEARCH .
 
---- The might-solve filter, equationally. Nothing here runs the search itself:
---- an unbounded rew on it takes the Maude PROCESS down rather than failing a
---- row. The bounded srew rows below are what exercise the search.
-red cod-fam(infer(ctxOf(sig), trm(z)), z) == s^4(z) .   --- 8 - 4 under four pi's
-red fam(goal-1-1-2) == s^4(z) .                         --- the index the goal names
+--- matches, the candidate filter: index-here's guard, and the only pruning the
+--- search has. Nothing in this block runs the search.
 
---- One row per quadrant. The third is the loop state: adds offered for a nat
---- subgoal whose domain IS that subgoal, so search-with-app reproduced its own
---- call and never reached search-with-done.
-red might-solve(goal-1-1-2, infer(ctxOf(sig), trm(z))) == true .        --- adds for the add goal
-red might-solve(goal-1-1-2, infer(ctxOf(sig), trm(s^2(z)))) == false .  --- succ for the add goal
-red might-solve(typ(s^5(z)), infer(ctxOf(sig), trm(z))) == false .      --- adds for a nat goal
-red might-solve(typ(s^5(z)), infer(ctxOf(sig), trm(s^3(z)))) == true .  --- zero for a nat goal
---- cod-fam's owise arm, below the depth: z - s(z) sticks at kind level, so ==
---- is false rather than throwing. No type family index in sig is ever bound.
-red might-solve(typ(z), pi(typ(z), typ(z))) == false .
+--- Atomic: the family index and nothing else.
+red matches(typ z, typ z) == true .
+red matches(typ z, typ s(z)) == false .
+--- A spec spine is walked, its ARGUMENTS never consulted; arities must agree.
+red matches(typ z spec trm z, typ z spec trm s(z)) == true .
+red matches(typ z spec trm z, typ z) == false .
+--- Crossing a pi shifts the GOAL. Drop the shift and these two swap, and no
+--- candidate that takes an argument is ever offered.
+red matches(typ z, pi typ z . typ s(z)) == true .
+red matches(typ z, pi typ z . typ z) == false .
 
---- get-solve's condition, in the exact shape it passes it. search-poly runs at
---- nil against P given G, so what comes back is already embedded: is-of-raw at
---- nil accepts it, and rejects a goal it does not prove.
-red is-of-raw(nil, trm(z) embed ctxOf(tiny), elabIn(tiny, 'nat) given ctxOf(tiny)) == true .
+--- The same quadrants on ctxOf(sig)'s entries: adds at 0 and add0 at 1 end in
+--- the add family, succ at 3 does not, and neither add rule fits a nat goal.
+red matches(goal-1-1-2, ctxOf(sig) term-at z) == true .
+red matches(goal-1-1-2, ctxOf(sig) term-at s(z)) == true .
+red matches(goal-1-1-2, ctxOf(sig) term-at s^3(z)) == false .
+red matches(typ s^5(z), ctxOf(sig) term-at z) == false .
+red matches(typ s^5(z), ctxOf(sig) term-at s^4(z)) == true .
+
+--- index-there's guard is head-index(S) > N, and _>_ is partial at equality, so
+--- N > N sticks rather than reducing to false -- that is what stops the walk.
+--- The bound is exact: goal-1-1-2's family is 2, and adds at 0 and add0 at 1
+--- are precisely the entries the rows above accept, out of ctxOf(sig)'s six.
+red head-index(goal-1-1-2) == s^2(z) .
+red head-index(typ s^5(z)) == s^5(z) .
+--- #[ ] no longer bounds anything -- these two are what pin the six the
+--- sentence above counts, and the only thing left that calls it.
+red #[ nil ] == z .
+red #[ ctxOf(sig) ] == s^6(z) .
+red s^6(z) > s^5(z) .
+red (s^5(z) > s^6(z)) == false .
+--- and the stick itself, doubly negated because the inner test is not a Bool.
+red ((s^2(z) > s^2(z)) == false) == false .
+
+--- The checker on both shapes the search hands back: solve-raw answers in the
+--- context, solve answers already embedded, hence is-of-raw at ctxOf(sig)
+--- against is-of-raw at nil. Third row is that proof against a goal it fails.
+red is-of-raw(nil, trm z embed ctxOf(tiny), elabIn(tiny, 'nat) given ctxOf(tiny)) == true .
 red is-of-raw(nil, prf-1-1-2 embed ctxOf(sig), goal-1-1-2 given ctxOf(sig)) == true .
 red is-of-raw(nil, prf-1-1-2 embed ctxOf(sig),
               elabIn(sig, prop 1 + 1 is 3) given ctxOf(sig)) == false .
---- is-of(G, -, P) -- the spelling get-solve had -- re-embeds an already
---- embedded form and sticks at kind level, so it is not false, it is not a Bool
---- at all. A condition that can never succeed leaves the rewrite search under it
---- with nothing to stop on: restore it and the tiny search row below stops
---- returning a Form and overflows the stack instead.
-red (is-of(ctxOf(tiny), trm(z) embed ctxOf(tiny), elabIn(tiny, 'nat)) == true) == false .
+--- is-of re-embeds an embedded term and sticks at kind level: not false, not a
+--- Bool. Use is-of-raw at nil on a _solve_ answer.
+red (is-of(ctxOf(tiny), trm z embed ctxOf(tiny), elabIn(tiny, 'nat)) == true) == false .
 
---- The srew rows below ASSERT rather than print: the trailing match binds the
---- whole answer and tests it against test/defs.maude's hand-written term, so a
---- wrong or half-finished proof reports No solution instead of a green-looking
---- Solution 1. A bare match cannot do that -- a strategy pattern is not
---- reduced, so prf-1-1-2 embed ctxOf(sig) never matches as a pattern; the
---- equality has to sit in the s.t. condition, where both sides reduce.
+--- The srew rows ASSERT: the s.t. equality reduces both sides against
+--- test/defs.maude's hand-written term, so a wrong proof reports No solution
+--- rather than a green-looking Solution 1. A strategy pattern is not reduced,
+--- so the equality cannot be moved into a bare match.
 
---- The atomic entry: goal already a Sort, so sm goes straight to its head arm.
---- Bound 12 is one past what the proof needs. Nothing wraps the redex here, so
---- this row stays green under both strategy bugs below -- it is the baseline
---- that says the head search itself is intact.
-srew [1] search-mono(ctxOf(sig), goal-1-1-2)
-    using (sm(s^12(z)) ; match H:Head s.t. H:Head == prf-1-1-2) .
+--- Atomic baseline: goal already a Sort, bound 1 is what with-final costs. Green
+--- under every strategy bug below, so it is what says the index walk is intact.
+srew [1] ctxOf(tiny) solve elabIn(tiny, 'nat)
+    using (search-type(1) ; match H:Head s.t. H:Head == trm z) .
 
---- The surface entry, end to end: _solve_ down through get-solve's rewrite
---- condition into sp. _given_ turns every context entry into a pi or forall, so
---- sp and sm strip six binders before the head arm can run -- which is what
---- makes this the row that pins BOTH strategy fixes, sw's amatch and sm's
---- lambda continuation. With either reverted it goes No solution while the
---- atomic row above stays green.
-srew [1] sig solve prop 1 + 1 is 2
-    using (sv(s^12(z)) ; match F:Form s.t. F:Form == (prf-1-1-2 embed ctxOf(sig))) .
-
---- The raw half, which searches IN the context rather than under it: the answer
---- is prf-1-1-2 itself, not its embedding, and nothing wraps the redex. So this
---- row is get-solve-raw's only coverage and NOT a second guard on the two
---- strategy fixes -- it stays green under both, the way the atomic row does.
---- It is here because a live half and a dead half of one pair drifting apart is
---- how the get-solve statements got as far as they did unparsed.
-srew [1] sig solve-raw prop 1 + 1 is 2
-    using (sv-raw(s^12(z)) ; match F:Form s.t. F:Form == prf-1-1-2) .
-
---- A bound one step short, and at the search layer rather than through _solve_.
---- No solution is character for character what an unprovable goal reports --
---- which is the whole case for the deepening entry below. It is also the second
---- guard on sm's lambda continuation: without it the lambda arm is terminal and
---- this row reports Solution 1, handing back a lambda whose body is an unsolved
---- search-mono. Read the rows together to place a failure: this one red says
---- sm; the _solve_ row red with this one green says sw or the entry, and the
---- tiny search row below dying rather than reporting says the entry.
-srew [1] search-poly(nil, goal-1-1-2 given ctxOf(sig)) using sp(s^10(z)) .
-
---- SELF-SOLVE without any strategy: rule-defined, so search and not red. This
---- is the one row that does not go through SELF-SOLVE-STRAT, which is why it
---- stays -- with SELF-SOLVE unparsed the sd's above lose the rule label they
---- name and go absent, and an absent row cannot go red. tiny is small enough to
---- finish unbounded; sig is not, per search.maude's note on that entry.
-search [1] tiny solve 'nat =>+ F:Form .
-
---- LAST, and last on purpose: the no-guess entry is the one row here that does
---- not go red when what it drives is broken -- deepen-* never fails, so it
---- climbs forever looking for an answer that cannot come, and the run hangs
---- instead of reporting. Every fix above is already pinned by a bounded row,
---- so nothing is lost when this one is the casualty. Keep any new row above it.
 set profile on .
+set clear profile off .
+set show breakdown on .
+set trace builtin off .
+--- Raw surface entry, end to end. Bound 7 is exact -- adds' four arguments, the
+--- fourth an add0 proof over a numeral, one per nesting -- as the 6 row pins.
+srew [1] sig solve-raw prop 1 + 1 is 2
+    using (search-type(7) ; match F:Expr s.t. F:Expr == prf-1-1-2) .
+
+--- What _solve_ adds is the round trip: _given_ turns each context entry into a
+--- pi or forall and intro ! peels all six back, so the answer is EMBEDDED.
 srew [1] sig solve prop 1 + 1 is 2
-    using (deepen-solve(z)) .
+    using (search-type(7) ; match F:Expr s.t. F:Expr == (prf-1-1-2 embed ctxOf(sig))) .
 
-srew [1] sig solve prop 2 + 0 is 2
-    using (deepen-solve(z)) .
-srew [1] sig solve prop 0 + 1 is 1
-    using (deepen-solve(z)) .
+--- One step short, and character for character what an unprovable goal reports.
+srew [1] sig solve-raw prop 1 + 1 is 2 using search-type(6) .
 
+--- A second goal with bound to spare, so the rows above cannot all be passing
+--- on one exactly-tuned number.
+srew [1] sig solve-raw prop 2 + 1 is 3
+    using (search-type(9) ; match F:Expr s.t. F:Expr == elabIn(sig, that 2 + 1 is 3)) .
 
-dsrew [1] sig solve prop 0 + 2 is 2
-    using (deepen-solve(z)) .
+--- SELF-SOLVE unstrategised: rule-defined, so search and not red, and the one
+--- row naming no SELF-SEARCH label -- with that module unparsed every sd row
+--- above goes absent, and an absent row cannot go red. tiny finishes unbounded.
+search [1] tiny solve-raw 'nat =>+ F:Expr .
+
+--- searchi(0) guesses no depth and never fails, so it does not terminate on an
+--- unprovable goal, and every level re-runs the shallower ones: 0 + 2 is 2
+--- costs 63M rewrites and 50s here against 68K bounded, since matches prunes on
+--- the family alone. Keep new deepening rows this cheap. dsrew, not srew: srew
+--- is fair over solutions and pays for it even at [1]; same first solution, as
+--- the bounded 1 + 1 row pins.
+
+dsrew [1] sig solve-raw prop 1 + 1 is 2 using searchi(0) .
+dsrew [1] sig solve prop 2 + 0 is 2 using searchi(0) .
+dsrew [1] sig solve prop 0 + 1 is 1 using searchi(0) .
+dsrew [1] sig solve prop 2 + 0 is 2 using search .
+dsrew [1] sig solve prop 2 + 1 is 3 using search .
+
+select SELF-TEST-SEARCH2 .
+
+--- The lambda calculus signature. Its goals are applied type FAMILIES: the
+--- annotation ('term 'expr) elaborates to typ s^27(z) spec trm s^29(z), so
+--- every goal below is a spec spine two arguments deep where the nat sig gives
+--- a flat typ N. 31 entries against nat's six, and the bound is what binds
+--- here -- the walk is wider and every candidate that matches costs a
+--- with-partial subtree.
+red #[ ctxOf(sig) ] == s^31(z) .
+red head-index(goal-of-true) == s^23(z) .
+--- 'of at 23 bounds the walk; 'of-true at 9 and 'of-mp at 17 sit inside it and
+--- both end in the 'of family, 'steps-refl at 3 does not.
+red matches(goal-of-true, ctxOf(sig) term-at s^9(z)) == true .
+red matches(goal-of-true, ctxOf(sig) term-at s^17(z)) == true .
+red matches(goal-of-true, ctxOf(sig) term-at s^3(z)) == false .
+--- The family's OWN entry at 23 is a type entry, so term-at sticks there and
+--- matches is not a Bool at all -- which is why head-index's bound costs
+--- nothing by being inclusive. Doubly negated: the inner test is not a Bool.
+red (matches(goal-of-true, ctxOf(sig) term-at s^23(z)) == false) == false .
+
+--- The two proofs the rows below search for, checked rather than searched.
+red is-of-raw(ctxOf(sig), prf-of-true, goal-of-true) .
+red is-of-raw(ctxOf(sig), prf-beta, goal-beta) .
+
+--- One row per bound the search actually needs: an atom at 1, one argument at
+--- 2, and at 3 a HIGHER-ORDER argument -- 'step1-beta's f is a pi, so intro
+--- fires inside with-partial and the answer comes back carrying a lambda.
+srew [1] sig solve-raw ('of 'true 'bool)
+    using (search-type(1) ; match H:Head s.t. H:Head == prf-of-true) .
+srew [1] sig solve-raw ('steps 'true 'true)
+    using (search-type(2) ; match H:Head s.t. H:Head == prf-refl-true) .
+srew [1] sig solve-raw ('step1 beta 'true)
+    using (search-type(3) ; match H:Head s.t. H:Head == prf-beta) .
+
+--- and the embedded shape, as the nat pair does: 31 binders for intro ! to peel.
+srew [1] sig solve ('of 'true 'bool)
+    using (search-type(1) ; match F:Expr s.t. F:Expr == (prf-of-true embed ctxOf(sig))) .
+
+dsrew [1] sig solve ('of 'true 'bool) using search .
 show profile .
-set profile off .
+dsrew [1] sig solve ('of ('ite 'true 'true 'false) 'bool) using search .
 
---- set trace on .
-dsrew [1] sig solve prop 1 + 2 is 3
-    using (deepen-solve(z)) .
-
-dsrew [1] sig solve prop 2 + 1 is 3
-    using (deepen-solve(z)) .
-
-dsrew [1] sig solve prop 2 + 2 is 4
-    using (deepen-solve(z)) .
-set trace off .
+--- LAST, and the second of the two No solution rows. The goal elaborates and
+--- is provable, but not at a bound this suite can afford: 'equiv-lift takes
+--- three arguments, the steps proof under it five, the step1 under that four,
+--- each searched one bound lower than its parent, so the proof sits in the low
+--- teens. Cost is roughly tenfold per bound -- 2 is 56ms, 3 is 0.6s, 4 is 21s
+--- -- which is also why this is the one deepening-shaped row that names a
+--- bound: searchi never fails, so here it would never return.
+show profile .
+--- dsrew [1] sig solve-raw ('equiv (band('true, 'false)) 'false) using search-type(2) .

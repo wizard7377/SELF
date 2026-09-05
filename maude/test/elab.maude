@@ -1,25 +1,24 @@
 sload ./defs.maude
 
 --- Elaboration: util.maude's surface syntax down to self.maude's core terms.
---- Standalone: maude -no-banner test/elab.maude -- 11 reduce, 0 false.
+--- Standalone: maude -no-banner test/elab.maude -- 19 reduce, 0 false.
 ---
---- STDERR CONTRACT (one home; both siblings cite this): 18 Advisories, 3
---- Warnings, 0 'redefining module', whichever of the three is run -- all 21
+--- STDERR CONTRACT (one home; both siblings cite this): 20 Advisories, 0
+--- Warnings, 0 'redefining module', whichever of the three is run -- all 20
 --- come from the shared load CHAIN that test/defs.maude pulls in, not from any
 --- row. Advisories are replace-name ad-hoc overloaded, 2 per module importing
---- SELF-LANG, so count modules rather than trusting the 18. The Warnings do not
---- re-derive that way: one is SELF-NAME's s declared assoc at arity 1, up in
---- self.maude, and two are the single MSG statement in test/defs.maude whose
---- variable format attribute does not parse. The first of those three goes when
---- Name moves off unary -- expect 2 then, and do not re-fix the count.
+--- SELF-LANG, so count modules rather than trusting the 20: it is 10 x 2, and a
+--- module added under test/ moves it by 2 with nothing wrong. The Warning count
+--- does not re-derive that way, and 0 is the point of it -- there is no
+--- tolerated baseline to read past, so any Warning at all is a real one.
 --- 'redefining module' is the only signal for the in-instead-of-sload hazard.
 
 select SELF-TEST-NAT .
 
 --- one row per arrow: _==>_ crosses no binder, so all three 'nat come back as
 --- index 0, while _-->_ binds and its two differ
-red elabIn(('nat :: set), 'nat ==> 'nat ==> set) == arr(typ(z), arr(typ(z), set)) .
-red elabIn(('nat :: set), 'nat --> 'nat) == pi(typ(z), typ(s(z))) .
+red elabIn(('nat :: set), 'nat ==> 'nat ==> set) == typ z arr typ z arr set .
+red elabIn(('nat :: set), 'nat --> 'nat) == pi typ z . typ s(z) .
 
 reduce prop 2 + 2 is 4 .
 reduce that 2 + 2 is 4 .
@@ -37,3 +36,31 @@ reduce elabIn(sig, prop 2 + 2 is 4) .
 --- re-derivations of the code that produces them.
 red elabIn(sig, that 1 + 1 is 2) == prf-1-1-2 .
 red elabIn(sig, prop 1 + 1 is 2) == goal-1-1-2 .
+
+select SELF-TEST-STLC .
+
+--- SELF-TEST-STLC's sig, which nothing else asserts on: test/search.maude only
+--- searches with it, and a sig that does not elaborate reports as a fast No
+--- solution rather than an error. _::_ is prec 23 against _-->_ and _==>_ at
+--- 35, so it binds TIGHTER: an entry written 'of :: 'term ==> 'type ==> set
+--- parses as ('of :: 'term) ==> ..., a Binder where ==> wants a Term, and the
+--- whole sig sticks in the kind. Parenthesise every entry's type, as
+--- SELF-TEST-NAT's sig already does. One un-parenthesised entry reddens both
+--- rows below.
+red ok?(elabIn(sig, 'of-true)) .
+--- and the goal spelling of test/search.maude's foot row: 'equiv is a type
+--- FAMILY, so it is applied by juxtaposition -- _@_ would build the
+--- object-language 'app instead. This row is what says that row reports No
+--- solution on the BOUND and not on its goal.
+red ok?(elabIn(sig, 'equiv (band('true, 'false)) 'false)) .
+
+--- test/defs.maude's hand-written core terms for the lambda calculus against
+--- the surface spellings they stand for, goal then proof -- the same pairing
+--- SELF-TEST-NAT's two rows above make, and for the same reason: they are what
+--- keeps test/search.maude's STLC rows from re-deriving what they assert.
+red elabIn(sig, ('of 'true 'bool)) == goal-of-true .
+red elabIn(sig, 'of-true) == prf-of-true .
+red elabIn(sig, ('steps 'true 'true)) == goal-refl-true .
+red elabIn(sig, 'steps-refl 'true) == prf-refl-true .
+red elabIn(sig, ('step1 beta 'true)) == goal-beta .
+red elabIn(sig, 'step1-beta (fn x :: ('term 'expr) . x) 'true) == prf-beta .

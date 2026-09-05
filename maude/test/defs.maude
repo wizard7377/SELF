@@ -7,23 +7,58 @@ sload ../util.maude
 --- Loaded twice -- by test.maude and by whichever sibling is run on its own --
 --- which is fine: sload skips a file already read. `in ./defs.maude` instead
 --- re-reads it, and only the 'redefining module' lines on stderr catch that.
-
+fmod VARS is
+    pr QID .
+    ops a b c d e f g h i j k l m n o p q r s t u v w x y z : -> Qid .
+    eq a = 'a .
+    eq b = 'b .
+    eq c = 'c .
+    eq d = 'd .
+    eq e = 'e .
+    eq f = 'f .
+    eq g = 'g .
+    eq h = 'h .
+    eq i = 'i .
+    eq j = 'j .
+    eq k = 'k .
+    eq l = 'l .
+    eq m = 'm .
+    eq n = 'n .
+    eq o = 'o .
+    eq p = 'p .
+    eq q = 'q .
+    eq r = 'r .
+    eq s = 's .
+    eq t = 't .
+    eq u = 'u .
+    eq v = 'v .
+    eq w = 'w .
+    eq x = 'x .
+    eq y = 'y .
+    eq z = 'z .
+endfm
 fmod MSG is
     pr STRING .
     sort Msg .
     subsort Bool < Msg .
     op msg : String -> Msg .
-    eq msg(S:String) = true [format S:String] .
+    --- print, not format: format is an OPERATOR attribute, and it takes format
+    --- tokens such as d, n and s, so a variable there does not parse and the
+    --- whole statement goes absent. print fires only under set print attribute
+    --- on, and nothing under test/ calls msg -- this module is scaffolding.
+    eq msg(S:String) = true [print S:String] .
 
 endfm
 mod SELF-TEST-NAT is
+    pr BOOL .
     pr SELF-FULL .
+    ops a b c d e f g h i j k l m n o p q r s t u v w x y z : -> Qid .
     op sig : -> Sig .
     eq sig = (
         'nat :: set ;
-        'add :: ('nat ==> 'nat ==> 'nat ==> set) ;
         '0 :: 'nat ;
         's :: ('nat --> 'nat) ;
+        'add :: ('nat ==> 'nat ==> 'nat ==> set) ;
         'add0 :: (('X :: 'nat) --> 'add 'X '0 'X) ;
         'adds :: (
             'X 'Y 'Z :: 'nat -->
@@ -56,80 +91,264 @@ mod SELF-TEST-NAT is
     ceq that X:Nat + 0 is Y:Nat = 'add0 nat(X:Nat) if X:Nat = Y:Nat .
     eq that X:Nat + s(Y:Nat) is s(Z:Nat) = 'adds nat(X:Nat) nat(Y:Nat) nat(Z:Nat) (that X:Nat + Y:Nat is Z:Nat) .
 
+    op test_+_is_ : Nat Nat Nat ~> Bool .
+    eq test X:Nat + Y:Nat is Z:Nat = sig has that X:Nat + Y:Nat is Z:Nat ? prop X:Nat + Y:Nat is Z:Nat .
     --- One proof and its statement as CORE terms, by hand. test/elab.maude's
     --- two elabIn rows pin them against the surface spellings; without those,
     --- test/search.maude's rows would be re-derivations of what they check.
+    --- Every index here reads sig's ORDER off the context, innermost entry
+    --- first: adds z, add0 s(z), add s^2(z), 's s^3(z), '0 s^4(z), nat s^5(z).
+    --- Reorder sig and both terms have to be renumbered, or they go on naming
+    --- the old positions and fail as if the checker were broken.
     op prf-1-1-2 : -> Head .
-    eq prf-1-1-2 = app(app(app(app(trm(z), app(trm(s^2(z)), trm(s^3(z)))),
-                                   trm(s^3(z))),
-                               app(trm(s^2(z)), trm(s^3(z)))),
-                           app(trm(s(z)), app(trm(s^2(z)), trm(s^3(z))))) .
+    eq prf-1-1-2 = trm z app (trm s^3(z) app trm s^4(z))
+                         app trm s^4(z)
+                         app (trm s^3(z) app trm s^4(z))
+                         app (trm s(z) app (trm s^3(z) app trm s^4(z))) .
     op goal-1-1-2 : -> Sort .
-    eq goal-1-1-2 = spec(spec(spec(typ(s^4(z)), app(trm(s^2(z)), trm(s^3(z)))),
-                                    app(trm(s^2(z)), trm(s^3(z)))),
-                              app(trm(s^2(z)), app(trm(s^2(z)), trm(s^3(z))))) .
+    eq goal-1-1-2 = typ s^2(z) spec (trm s^3(z) app trm s^4(z))
+                               spec (trm s^3(z) app trm s^4(z))
+                               spec (trm s^3(z) app (trm s^3(z) app trm s^4(z))) .
 
-    --- Small enough that search-with-app's argument search closes in one step:
-    --- telab pushes the last entry innermost, so idx-of offers '0 before 's.
+    --- Small enough that with-partial's argument search closes in one step:
+    --- telab pushes the last entry innermost, so solve-sort-indexed offers '0
+    --- before 's.
     op tiny : -> Sig .
     eq tiny = ('nat :: set ; 's :: ('nat --> 'nat) ; '0 :: 'nat) .
 
+    --- A type FAMILY, so a binder can range over one. Every other binder under
+    --- test/ ranges over a term or a type and elaborates to pi; only one whose
+    --- annotation is a KIND reaches util.maude's mk-arr(K, Q) = forall and
+    --- mk-lam(K, F) = functor. Nothing else here does: break either clause and
+    --- the only rows in test/check.maude that go red are this fixture's two.
+    op fam : -> Sig .
+    eq fam = (
+        'nat :: set ;
+        '0 :: 'nat ;
+        'p :: ('nat ==> set) ;
+        'p0 :: ('p '0)
+    ) .
+
 endm
 
---- A separate smod because a mod cannot import an smod, so test/search.maude's
---- rows cannot live in SELF-TEST-NAT -- see util.maude's SELF-FULL-STRAT.
-smod SELF-TEST-SEARCH is
-    pr SELF-TEST-NAT .
-    pr SELF-FULL-STRAT .
-endsm
 
 mod SELF-TEST-STLC is
     pr SELF-FULL .
+    pr VARS .
     op _->?_ : Term Term -> Term [prec 1 gather (E e)] .
     eq T:Term ->? U:Term = 'arr T:Term U:Term .
     op _<:>_ : Term Term -> Term [prec 0] .
     eq T:Term <:> U:Term = 'of T:Term U:Term .
     op sig : -> Sig .
+    --- prec 21, matching SELF-SURFACE's juxtaposition __: at prec 0 the gather
+    --- restriction is vacuous, so 'ite @ P @ Q parses both ways and Maude picks
+    --- one arbitrarily. _<:>_ and _->?_ above are the dual trap: at prec 0 and 1
+    --- they bind TIGHTER than juxtaposition, so f u <:> t u reads as
+    --- f ('of u t) u. Parenthesise both operands wherever either is applied --
+    --- 'of-gen did not, and telab stuck on that entry with no error.
+    op _@_ : Term Term -> Term [prec 21 gather (E e)] .
+    eq T:Term @ U:Term = 'app T:Term U:Term .
+    --- A bare : here, never the _::_ of the signature syntax below. Maude's op
+    --- parser scans for one : token and, given ::, runs to EOF looking for it:
+    --- this module and both smods below were discarded whole, and the load
+    --- aborted, so every command in the file that sloaded this one was skipped.
+    op band : Term Term -> Term .
+    op bor : Term Term -> Term .
+    --- Juxtaposition, never _@_: 'ite is an LF function of three ('term 'expr)
+    --- arguments and never a ('term 'expr) itself, so the object-level 'app that _@_
+    --- builds would not typecheck. _@_ is right in 'step1-beta's entry below,
+    --- where both operands really are ('term 'expr)s.
+    eq band(P:Term, Q:Term) = 'ite P:Term Q:Term 'false .
+    eq bor(P:Term, Q:Term) = 'ite P:Term 'true Q:Term .
+
     eq sig = (
-        'term :: set ;
-        'type :: set ;
-        'step1 :: 'term ==> 'term ==> set ;
-        'steps :: 'term ==> 'term ==> set ;
-        'equiv :: 'term ==> 'term ==> set ;
-        'of :: 'term ==> 'type ==> set ;
+        'class :: set ;
+        'expr :: 'class ;
+        'type :: 'class ;
+        --- The one type FAMILY here: 'term is indexed by a 'class, so every
+        --- object-level sort below is written ('term 'expr) or ('term 'type).
+        'term :: ('class ==> set) ;
+        'step1 :: (('term 'expr) ==> ('term 'expr) ==> set) ;
+        'steps :: (('term 'expr) ==> ('term 'expr) ==> set) ;
+        'equiv :: (('term 'expr) ==> ('term 'expr) ==> set) ;
+        'of :: (('term 'expr) ==> ('term 'type) ==> set) ;
 
-        'lam :: ('term --> 'term) --> 'term ;
-        'app :: 'term --> 'term --> 'term ;
+        'lam :: ((('term 'expr) --> ('term 'expr)) --> ('term 'expr)) ;
+        'fun :: ((('term 'type) --> ('term 'expr)) --> ('term 'expr)) ;
+        'app :: (('term 'expr) --> ('term 'expr) --> ('term 'expr)) ;
 
-        'arr :: 'type --> 'type --> 'type ;
-        'of-mp ::
-            'f 'x :: 'term -->
-            'p 'q :: 'type -->
-            'f <:> ('p ->? 'q) -->
-            'x <:> 'p -->
-            ('app 'f 'x) <:> 'q ;
-        'of-abs ::
-            'f :: ('term --> 'term) -->
-            't 'u :: 'type -->
-            ('x :: 'term --> 'x <:> 't --> ('f 'x) <:> 'u) -->
-            'of ('lam 'f) ('t ->? 'u) ;
-
-        'of-eq ::
-            'x 'y :: 'term -->
-            'equiv 'x 'y -->
-            't :: 'type -->
-            'x <:> 't -->
-            'y <:> 't ;
-
-        'bool :: 'type ;
-        'false :: 'term ;
-        'true :: 'term ;
-        'ite :: 'term ;
+        'arr :: (('term 'type) --> ('term 'type) --> ('term 'type)) ;
+        'for :: ((('term 'type) --> ('term 'type)) --> ('term 'type)) ;
+        'of-mp :: (
+            f x :: ('term 'expr) -->
+            p q :: ('term 'type) -->
+            f <:> (p ->? q) -->
+            x <:> p -->
+            ('app f x) <:> q);
+        'of-abs :: (
+            f :: (('term 'expr) --> ('term 'expr)) -->
+            t u :: ('term 'type) -->
+            (x :: ('term 'expr) --> x <:> t --> (f x) <:> u) -->
+            'of ('lam f) (t ->? u));
+        --- The hypothesis is parenthesised, as 'of-abs's is. Outside those
+        --- parens the u binder scopes over the conclusion too, and one instance
+        --- at 'bool proves the polymorphic result -- test/check.maude's
+        --- 'for (fn a . a) row is what holds the quantifier in place.
+        'of-gen :: (
+            f :: (('term 'type) --> ('term 'expr)) -->
+            t :: (('term 'type) --> ('term 'type)) -->
+            ((u :: ('term 'type) --> (f u) <:> (t u)) --> ('fun f) <:> ('for t))
+          ) ;
+        'of-eq :: (
+            x y :: ('term 'expr) -->
+            'equiv x y -->
+            t :: ('term 'type) -->
+            x <:> t -->
+            y <:> t);
+        'bool :: ('term 'type) ;
+        'false :: ('term 'expr) ;
         'of-false :: 'false <:> 'bool ;
+        'true :: ('term 'expr) ;
         'of-true :: 'true <:> 'bool ;
-        'of-ite :: 'ite <:> ('bool ->? 'bool ->? 'bool ->? 'bool)
+        'ite :: (('term 'expr) --> ('term 'expr) --> ('term 'expr) --> ('term 'expr)) ;
+        'step1-then :: (
+            c :: ('term 'expr) -->
+            t e :: ('term 'expr) -->
+            'steps c 'true -->
+            'step1 ('ite c t e) t
+          ) ;
+        'step1-else :: (
+            c :: ('term 'expr) -->
+            t e :: ('term 'expr) -->
+            'steps c 'false -->
+            'step1 ('ite c t e) e
+          ) ;
+        'of-ite :: (
+          c t e :: ('term 'expr) -->
+          a :: ('term 'type)  -->
+          c <:> 'bool -->
+          t <:> a -->
+          e <:> a -->
+          ('ite c t e) <:> a ) ;
+        'step1-beta :: (
+            f :: (('term 'expr) --> ('term 'expr)) -->
+            x :: ('term 'expr) -->
+            'step1 ('lam f @ x) (f x));
+          
+        'steps-refl :: (
+            x :: ('term 'expr) -->
+            'steps x x);
+        'steps-trans :: (
+            x y z :: ('term 'expr) -->
+            'step1 x y -->
+            'steps y z -->
+            'steps x z);
+        'equiv-lift :: (
+            x y :: ('term 'expr) -->
+            'steps x y -->
+            'equiv x y);
+        'equiv-sym :: (
+            x y :: ('term 'expr) -->
+            'equiv x y -->
+            'equiv y x)
+    --- No trailing ; on the last entry: _;_ id: tnil is an axiom, not a syntax
+    --- rule, so the parser still demands a right operand.
     ) .
+
+    --- One object term of each shape and the derivation that types it, so
+    --- test/check.maude's rows stay one assertion apiece. Surface spellings
+    --- only: nothing here re-derives what the checker under test computes.
+    --- Every fn binder is ANNOTATED -- SELF-NORM's elongate eta-expands at the
+    --- annotation and its clause replaces the plain fn one, so fn x . x does
+    --- not elaborate at all. Names are single letters: VARS declares a..z, and
+    --- a two-letter one is a bad token that takes the whole statement with it.
+    op idf : -> Term .
+    eq idf = 'lam (fn x :: ('term 'expr) . x) .
+    op of-idf : -> Term .
+    eq of-idf = 'of-abs (fn x :: ('term 'expr) . x) 'bool 'bool
+                  (fn x :: ('term 'expr) . fn h :: (x <:> 'bool) . h) .
+    op beta : -> Term .
+    eq beta = idf @ 'true .
+    op steps-beta : -> Term .
+    eq steps-beta = 'steps-trans beta 'true 'true
+                      ('step1-beta (fn x :: ('term 'expr) . x) 'true) ('steps-refl 'true) .
+    op equiv-beta : -> Term .
+    eq equiv-beta = 'equiv-lift beta 'true steps-beta .
+    op of-beta : -> Term .
+    eq of-beta = 'of-mp idf 'true 'bool 'bool of-idf 'of-true .
+
+    --- The same six shapes over a term whose reduction takes TWO steps, which
+    --- is what makes steps-nbeta a chain rather than one 'step1 under a
+    --- 'steps-refl. notf is the smallest such term: the beta step exposes an
+    --- 'ite, and reducing that is the second step.
+    op notf : -> Term .
+    eq notf = 'lam (fn x :: ('term 'expr) . 'ite x 'false 'true) .
+    op of-notf : -> Term .
+    eq of-notf = 'of-abs (fn x :: ('term 'expr) . 'ite x 'false 'true) 'bool 'bool
+                   (fn x :: ('term 'expr) . fn h :: (x <:> 'bool) .
+                      'of-ite x 'false 'true 'bool h 'of-false 'of-true) .
+    op nbeta : -> Term .
+    eq nbeta = notf @ 'true .
+    op steps-nbeta : -> Term .
+    eq steps-nbeta = 'steps-trans nbeta ('ite 'true 'false 'true) 'false
+                       ('step1-beta (fn x :: ('term 'expr) . 'ite x 'false 'true) 'true)
+                       ('steps-trans ('ite 'true 'false 'true) 'false 'false
+                          ('step1-then 'true 'false 'true ('steps-refl 'true))
+                          ('steps-refl 'false)) .
+    op equiv-nbeta : -> Term .
+    eq equiv-nbeta = 'equiv-lift nbeta 'false steps-nbeta .
+    op of-nbeta : -> Term .
+    eq of-nbeta = 'of-mp notf 'true 'bool 'bool of-notf 'of-true .
+
+    --- Named because two rows share the TERM and differ only in the derivation:
+    --- test/check.maude's pair swaps the two hypotheses of the inner 'of-mp.
+    op twice : -> Term .
+    eq twice = 'lam (fn f :: ('term 'expr) . 'lam (fn x :: ('term 'expr) . f @ (f @ x))) .
+
+    --- The goal-and-proof pairs test/search.maude searches for, as CORE terms by
+    --- hand, one per shape the search closes: an atom, a one-argument spine, and
+    --- a HIGHER-ORDER argument. test/elab.maude's six rows pin them against the
+    --- surface spellings; without those, test/search.maude's rows would be
+    --- re-derivations of what they check. Every index reads sig's ORDER off the
+    --- context, innermost entry first: 'equiv-sym z, 'equiv-lift s(z),
+    --- 'steps-trans s^2(z), 'steps-refl s^3(z), 'step1-beta s^4(z) up to
+    --- 'class s^30(z), 31 entries in all. Reorder sig and every index moves.
+    op goal-of-true : -> Sort .
+    eq goal-of-true = typ s^23(z) spec trm s^10(z) spec trm s^13(z) .
+    op prf-of-true : -> Head .
+    eq prf-of-true = trm s^9(z) .
+
+    op goal-refl-true : -> Sort .
+    eq goal-refl-true = typ s^25(z) spec trm s^10(z) spec trm s^10(z) .
+    op prf-refl-true : -> Head .
+    eq prf-refl-true = trm s^3(z) app trm s^10(z) .
+
+    --- beta's own statement: 'step1 ('app ('lam (fn x . x)) 'true) 'true, so the
+    --- goal carries the object-level 'app and 'lam and the proof carries the
+    --- lambda that with-partial has to build for 'step1-beta's f.
+    op goal-beta : -> Sort .
+    eq goal-beta = typ s^26(z) spec (trm s^20(z) app (trm s^22(z) app
+                     (lambda typ s^27(z) spec trm s^29(z) . trm z)) app trm s^10(z))
+                   spec trm s^10(z) .
+    op prf-beta : -> Head .
+    eq prf-beta = trm s^4(z) app (lambda typ s^27(z) spec trm s^29(z) . trm z) app trm s^10(z) .
 
     --- TODO Normalization rules
 endm
 
+
+--- A separate smod because a mod cannot import an smod, so test/search.maudes
+--- rows cannot live in SELF-TEST-NAT -- see util.maudes SELF-FULL-STRAT.
+smod SELF-TEST-SEARCH is
+    pr SELF-TEST-NAT .
+    pr SELF-FULL-STRAT .
+endsm
+
+
+
+--- A separate smod because a mod cannot import an smod, so test/search.maudes
+--- rows cannot live in SELF-TEST-NAT -- see util.maudes SELF-FULL-STRAT.
+smod SELF-TEST-SEARCH2 is
+    pr SELF-TEST-STLC .
+    pr SELF-FULL-STRAT .
+endsm

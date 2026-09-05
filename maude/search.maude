@@ -1,264 +1,137 @@
 sload ./self.maude
 
---- The backward proof search, and the strategies that make it terminate. Split
+--- The backward proof solve, and the strategies that make it terminate. Split
 --- out of self.maude, which keeps the core judgements: SELF-CHECK stays there
---- because it calls infer and solve-poly only, never search.
+--- because it calls infer and solve-poly only, never solve.
 
-mod SELF-SEARCH is 
+mod SELF-SOLVE is 
     pr SELF-CORE .
     pr SELF-LANG .
     pr SELF-CTX .
     pr SELF-HSUB .
 
-    var H C : Head .
+    var H C D : Head .
     var E X Y Z : Expr .
-    var F : Form .
+    var F : Expr .
     vars S : Sort .
     vars T U V : Type .
-    vars P Q : Poly .
+    vars P Q : Type .
     var K : Kind .
     vars M N : Name .
     vars G : Ctx .
     vars I : Ctxi .
 
-
-    --- Backward search: apply the head until its inferred type IS the goal.
-    ---
-    --- The argument search must be a REWRITE condition. Written as the matching
-    --- condition X := search-mono(G, U) it can never fire: Maude solves := by
-    --- equational reduction alone, and search-mono is rule-defined below except
-    --- at a pi, so at an atomic type the call stalls at kind level and no Expr
-    --- variable matches it. The whole search froze there with its indices
-    --- already correct -- search-with-done fires on a finished head, and
-    --- test.maude's srew rows are what pin that.
-    op search-with : Ctx Type Head ~> Head .
-    crl [search-with-app] : search-with(G, T, H) => search-with(G, T, app(H, X))
-        if pi(U, V) := infer(G, H) /\ search-mono(G, U) => X .
-    crl [search-with-done] : search-with(G, T, H) => H if T = infer(G, H) .
-
-    op search-mono : Ctx Type ~> Expr .
-    op search-poly : Ctx Poly ~> Form .
-    rl [search-mono-lambda] : search-mono(G, pi(T, U)) => lambda(T, search-mono((term(T) dot G), U)) .
-
-    --- Every term entry is a candidate head, innermost first. idx-of-here fires
-    --- only on a term entry, which is what keeps trm(N) from naming a type one.
-    --- A hardcoded trm(z) -- what this was -- tries the innermost binder alone
-    --- and can never reach a signature constant.
-    op idx-of : Ctx Name ~> Name [memo] .
-    rl [idx-of-here] : idx-of(term(T) dot G, N) => N .
-    rl [idx-of-next] : idx-of(I dot G, N) => idx-of(G, s(N)) .
-
-    --- Sort, not Type: an atomic goal only. Over Type this overlaps
-    --- search-mono-lambda and Maude picks between the two arbitrarily.
-    crl [search-mono-head] : search-mono(G, S) => search-with(G, S, trm(N))
-        if idx-of(G, z) => N .
-
-    eq [search-poly-functor] : search-poly(G, forall(K, P)) = functor(K, search-poly((type(K) dot G), P)) .
-    crl [search-poly-mono] : search-poly(G, P) => search-mono(G, P) if P : Type .
-
-    --- The rules above diverge on their own, and always did: search-with-app
-    --- searches the DOMAIN of each pi without consulting the goal, so on
-    --- test.maude's sig the state search-with(G, typ(s^5(z)), trm(z)) -- goal
-    --- nat, head adds -- reproduces itself exactly. Rewrite-condition solving is
-    --- depth-first with no repeated-state check, so it re-enters that state
-    --- instead of failing the branch, and search-with-done never gets the redex.
-    ---
-    --- search [1, d] does not contain it -- the recursion lives in the
-    --- sub-searches Maude spawns for search-with-app's condition, which a
-    --- top-level bound does not reach; even [1, 1] overflows the stack.
-    --- NO ROW CAN PIN THAT: an unbounded rew or search here aborts the Maude
-    --- PROCESS rather than failing a row, so a regression test for it would
-    --- take the whole suite down with it. Measured, not asserted; do not add
-    --- one. A deepen-* row is the milder case -- it hangs rather than aborting,
-    --- so test/search.maude carries exactly one, last, with its own note.
-    --- SELF-SEARCH-STRAT below is where that is repaired: the strategy language
-    --- DOES reach a condition fragment, so leave these rules alone and drive
-    --- them from there.
-    ---
-    --- STILL OPEN. might-solve is a family filter: it prunes a candidate head,
-    --- it does not determine the arguments. The search enumerates where it
-    --- should unify -- walk the pi spine to the atomic codomain, match THAT
-    --- against the goal, and let the match fix the arguments. hsub-type is the
-    --- substitution half; the matching half wants a unifier the core has not
-    --- got. Until then a head whose codomain FAMILY matches is still tried in
-    --- full, however wrong its arguments.
-endm
-
-smod SELF-SEARCH-STRAT is
-    pr SELF-SEARCH .
-
-    vars D N : Name .
-    var G : Ctx .
-    var H : Head .
-    vars T U : Type .
-    var S : Sort .
-    var X : Expr .
-
-    --- The base type-family index of an atomic type: strip the spec spine.
-    op fam : Type ~> Name [memo] .
-    eq [fam-typ] : fam(typ(N)) = N .
-    eq [fam-spec] : fam(spec(S, X)) = fam(S) .
-
-    --- The candidate's codomain family, renumbered back into the caller's
-    --- context. The depth subtraction is the whole point: the codomain sits
-    --- under one binder per pi crossed, so its index is that much higher than
-    --- the goal's. Without it the filter rejects every CORRECT candidate --
-    --- goal typ(s^4(z)) against adds' codomain typ(s^8(z)), where 8 - 4 is the
-    --- match. A codomain family below the depth is a bound index, which is
-    --- ill-formed for a type family; _-_ is partial there and the term sticks,
-    --- so == says false.
-    op cod-fam : Type Name ~> Name [memo] .
-    eq [cod-fam-pi] : cod-fam(pi(T, U), D) = cod-fam(U, s(D)) .
-    eq [cod-fam-atom] : cod-fam(T, D) = fam(T) - D [owise] .
-
-    --- No memo here. It halves the deepen row's rewrites (880K to 387K) and
-    --- does not move wall clock at all -- 1.3-1.5s either way, the table lookup
-    --- costing what the fam/cod-fam walk did. fam/cod-fam is the top remaining
-    --- equational block, so this is the obvious next thing to reach for;
-    --- measured, and it does not pay.
-    op might-solve : Sort Type -> Bool [memo] .
-    eq [might-solve] : might-solve(S, T) = fam(S) == cod-fam(T, z) .
-
-    --- Name is the depth counter, not Nat: it is already in scope, and NAT's
-    --- s_ against SELF-NAME's s(_) is a parse ambiguity waiting to happen.
-    strat sw : Name @ Head .
-    strat sm1 : Name @ Expr .
-    strat sm : Name @ Expr .
-    strat io : @ Name .
-
-    op prop : Type -> Bool .
-    eq [yes-prop] : prop(pi(T:Type, U:Type)) = true .
-    eq [no-prop] : prop(T:Type) = false [owise] .
-    --- idx-of terminates on its own -- the context is finite -- so no bound.
-    sd io := idx-of-next * ; idx-of-here .
-
-    --- The braces supply a strategy for search-with-app's => condition
-    --- fragment. That is the only handle on the recursion: it is exactly what a
-    --- top-level bound cannot see (see SELF-SEARCH's note above), and it is why
-    --- the fix needs no change to any rule.
-    ---
-    --- The leading amatch is a TEST -- it binds G/T/H and rewrites nothing. It
-    --- drops a head whose codomain family cannot be the goal, which is the
-    --- adds-for-a-nat-goal state that was reproducing itself. Both halves stay:
-    --- unfiltered, a bounded run still finds the answer but at 4x the rewrites;
-    --- unbounded, the filter alone reaches it on this fixture but nothing makes
-    --- that a guarantee. Both of those are measured only, for the reason above.
-    --- Under the deepening strategies below the filter is load-bearing rather
-    --- than merely cheaper -- test/search.maude's row block has that.
-    ---
-    --- amatch, NOT match: match is anchored at the TOP of the subject. The
-    --- redex only sits there while the goal is atomic; one search-mono-lambda
-    --- or search-poly-functor buries it under a lambda/functor and match stops
-    --- matching, so sw fails on the spot and every caller silently reports No
-    --- solution. That is the shape _given_ builds -- a pi/forall prefix, one
-    --- per context entry -- so the whole polymorphic entry was dead.
-    sd sw(z) := fail .
-    sd sw(s(D)) := (amatch search-with(G, T, H) s.t. might-solve(T, infer(G, H)))
-                 ; (search-with-done | (search-with-app{sm(D)} ; sw(D))) .
-
-    --- The lambda arm recurses at the SAME bound, mirroring sp's functor arm
-    --- below: stripping a pi is structural and terminates on its own, so it
-    --- must not spend the depth budget the head arm needs. Dropping the
-    --- continuation entirely -- what this was -- makes the arm terminal, and a
-    --- lambda whose body is still an unsolved search-mono is reported as a
-    --- SOLUTION. Raising the bound does not help: | tries this arm first and
-    --- srew [1] stops at the first answer.
-    sd sm1(z) := fail .
-    sd sm1(s(D)) := (search-mono-lambda ? sm(s(D)) : (search-mono-head{io} ; sw(D))) .
+    op matches : Sort Type -> Bool .
+    op _>=_ : Type Type -> Bool .
+    eq typ N >= T = true .
+    eq T >= U = T == U .
+    --- Crossing a pi shifts the GOAL, not the codomain: the codomain sits one
+    --- binder deeper per pi, so its family index is that much higher than a
+    --- goal read in the ambient context. Without the shift the filter rejects
+    --- every candidate that takes an argument -- on a nat goal it accepts the
+    --- constant and rejects succ -- and the search finds only atoms.
+    eq matches(S, pi T . U) = matches(shift-sort(s(z), z, S), U) .
+    eq matches(S spec X, T spec Y) = matches(S, T) .
+    ceq matches(S, T) = true if S = T .
+    eq matches(S, T) = false [owise] .
+    op solve-type : Ctx Type ~> Expr .
+    op solve-sort : Ctx Sort ~> Head .
+    ***(
+    Solveing of sorts, where the primary part of "proof solve" actually lies
+    Sorts, which _only_ encompass fully applied predicates / simple terms
+        This means that we only have to consider two forms of proofs, atomic proofs and applied versions of the same, recursivly.
+        However, both of these are non-determistic 
     
-    sd sm(D) := match search-mono(G, T) s.t. prop(T) ? one(sm1(D)) : sm1(D) .
-    --- The polymorphic entry: strip the forall prefix, then hand the mono half
-    --- to sm. search-poly-mono's P : Type guard is what keeps the two arms
-    --- apart, so no bound is needed on the functor arm.
-    strat sp : Name @ Form .
-    --- sd sp(D) := (search-poly-functor ? sp(D) : (search-poly-mono ; sm(D))) .
-    sd sp(D) := ((search-poly-mono ; sm(D))) .
+  )
+    op solve-with : Ctx Sort Head Type ~> Head .
+    op solve-sort-indexed : Ctx Sort Name ~> Head .
+    rl [intro-kind] : solve-type(G, forall K . P) =>
+          (functor K . solve-type(type(K) dot G, P)) . 
+    rl [intro-type] : solve-type(G, pi T . U) => (lambda T . solve-type(term(T) dot G, U)) . --- X ? ∏ T U ==> X = λ T . Y , Y ? U in T
+    ceq [simple-sort] : solve-type(G, T) = solve-sort(G, T) if T : Sort . 
 
-    --- Iterative deepening, one per bounded strategy above, and the entry to
-    --- reach for unless the proof depth is already known. D is a FLOOR, not a
-    --- bound: each tries D, then s(D), and so on without ever failing.
-    ---
-    --- That is the whole trade. A bound one step short of the proof reports No
-    --- solution -- which is character for character what an unprovable goal
-    --- reports -- so guessing low is silent; these cannot guess low. They pay
-    --- for it twice: every level re-runs all the shallower ones, and since none
-    --- of them fails, each needs srew [1] and none terminates on a goal with no
-    --- proof at all. Measured on test/search.maude's goal, deepen-poly(z) is
-    --- 13.5M rewrites against sp(s^12(z))'s 335K. Raise the floor when the
-    --- depth is roughly known; z is the no-guess entry.
-    ---
-    --- One name per subject sort, NOT an overload: Head < Expr < Form, so three
-    --- deepen : Name @ _ declarations are rejected outright ("strategy
-    --- declaration ... conflicts with"), and the sd's for them get multiple
-    --- distinct parses.
-    strat deepen-with : Name @ Head .
-    strat deepen-mono : Name @ Expr .
-    strat deepen-poly : Name @ Form .
-    sd deepen-with(D) := sw(D) | deepen-with(s(D)) .
-    sd deepen-mono(D) := sm(D) | deepen-mono(s(D)) .
-    sd deepen-poly(D) := sp(D) | deepen-poly(s(D)) .
-endsm
 
---- The entry util.maude's _solve_ and _solve-raw_ reduce to. Unbounded on its
---- own -- rew here overflows the stack on anything that makes search-with-app
---- loop -- but the search sits in a rewrite CONDITION, which is a fragment
---- SELF-SOLVE-STRAT below can hand a strategy to. That is the same handle
---- search-with-app{sm(D)} uses, and it is why these have to be rules: an
---- equation has no rewrite fragment to supply, so no equational spelling of
---- get-solve could ever reach sw/sm however it was written.
---- metaSrewrite would buy a functional bounded entry and is deliberately not
---- taken: it moves the search to the meta level, where the trace select
---- workflow that found the loop stops helping.
-mod SELF-SOLVE is
-    pr SELF-SEARCH .
-    pr SELF-CHECK .
+        --- Narrowing the solve to a specific choice h : t (repeatedly applying applications for `t = u -> v)` till we either reach the desired form or fail
+    --- Note that the head parameter and its type are both globally indexed
+    --- crl with a REWRITE condition, not an rl calling solve-type twice in its
+    --- right-hand side. The argument goes into the head AND into the
+    --- substitution, so two copies are two distinct subterms that a strategy
+    --- rewrites independently -- the head would get one proof and the
+    --- substitution another. X binds it once. The condition is also the only
+    --- handle SELF-SEARCH has on the argument search: with-partial{S} supplies
+    --- a strategy for that fragment, which no equational spelling could offer.
+    crl [with-partial] : solve-with(G, S, H, pi T . U)
+        => solve-with(G, S, H app X, hsub-type(z, erase(T), X, U))
+        if solve-type(G, T) => X .
+    crl [with-final] : solve-with(G, S, H, T) => H if S = T .
+    --- The goal's family index, and the walk's upper bound. _at_ shifts a stored
+    --- entry by s(i), so an entry at i names a family only at i + 1 or above --
+    --- the family is declared before anything inhabiting it -- and every
+    --- candidate for typ N therefore sits STRICTLY BELOW N. Bounding the walk at
+    --- the other end of that interval, STARTING it at head-index(S), reaches no
+    --- candidate at all, and nothing goes red: searchi just deepens forever on a
+    --- goal it can never close. Total on Sort -- typ_ and _spec_ are its only
+    --- two constructors.
+    op head-index : Sort -> Name .
+    eq head-index(typ N) = N .
+    eq head-index(S spec X) = head-index(S) .
+    crl [index-here] : solve-sort-indexed(G, S, N) => solve-with(G, S, trm N, G term-at N) if matches(S, G term-at N) . --- Just yields evert term
+    crl [index-there] : solve-sort-indexed(G, S, N) => solve-sort-indexed(G, S, s(N)) if head-index(S) > N .
+    eq [index-sort] : solve-sort(G, S) = solve-sort-indexed(G, S, z) .
+    
 
-    var F : Form .
-    var G : Ctx .
-    var P : Poly .
-
-    --- RULES, and the condition is => rather than :=. An equation cannot reach
-    --- these: := is solved by equational reduction alone, and search-poly is
-    --- rule-defined, so the condition never fires and get-solve just sticks --
-    --- which is what it did, on top of not parsing at all (X, C and P were
-    --- undeclared, and the get-solve statement was an eq carrying an if).
-    --- Rule-defined means rew/srew, never red.
-    op get-solve-raw : Ctx Poly ~> Form .
-    crl [get-solve-raw] : get-solve-raw(G, P) => F
-        if search-poly(G, P) => F /\ is-of-raw(G, F, P) .
-
-    --- search-poly runs in the EMPTY context against P given G, so what comes
-    --- back is already F embed G. Checking it with is-of(G, -, P) would re-embed
-    --- an embedded form; is-of-raw at nil is is-of's own first conjunct.
-    op get-solve : Ctx Poly ~> Form .
-    crl [get-solve] : get-solve(G, P) => F
-        if search-poly(nil, P given G) => F /\ is-of-raw(nil, F, P given G) .
+    op _solve_ : Ctx Type ~> Expr .
+    eq G solve P = solve-type(G, P) .
 endm
 
---- What makes _solve_ terminate. The braces supply the search half of
---- get-solve's condition -- the one => fragment -- so the surface spelling gets
---- the same bounded and deepening entries the bare search has, and
----     srew [1] sig solve prop 1 + 1 is 2 using deepen-solve(z) .
---- is the whole terminating form. Without them _solve_ reduces to a get-solve
---- redex that only rew can fire, and rew is the unbounded run above.
----
---- The trailing is-of-raw fragment is equational, not a rewrite, so it takes no
---- strategy and is not counted in the braces: one strategy, not two.
-smod SELF-SOLVE-STRAT is
-    pr SELF-SOLVE .
-    pr SELF-SEARCH-STRAT .
+smod SELF-SEARCH is
 
-    var D : Name .    
-    --- Raw and embedded halves stay in lockstep, as the get-solve pair does.
-    strat sv : Name @ Form .
-    strat sv-raw : Name @ Form .
-    sd sv(D) := get-solve{sp(D)} .
-    sd sv-raw(D) := get-solve-raw{sp(D)} .
+    inc SELF-SOLVE .
+    pr NAT .
 
-    --- D is a FLOOR here too, and inherits deepen-poly's whole trade: no guess
-    --- to get wrong, and no termination on a goal with no proof.
-    strat deepen-solve : Name @ Form .
-    strat deepen-solve-raw : Name @ Form .
-    sd deepen-solve(D) := one (get-solve{deepen-poly(D)}) .
-    sd deepen-solve-raw(D) := one (get-solve-raw{deepen-poly(D)}) .
-endsm 
+    var H C D : Head .
+    var E X Y Z : Expr .
+    var F : Expr .
+    vars S : Sort .
+    vars T U V : Type .
+    vars P Q : Type .
+    var K : Kind .
+    vars M N : Name .
+    vars G : Ctx .
+    vars I : Ctxi .
+    vars R Ra Rb : Nat .
+
+
+    strat search-type : Nat @ Expr .
+    strat search-sort : Nat @ Head .
+    strat search-index : Nat @ Head .
+    strat search-with : Nat @ Head .
+    strat searchi : Nat @ Expr .
+    sd searchi(R) := search-type(R) | searchi(s(R)) .
+    strat search : @ Expr .
+    sd search := searchi(0).
+    --- Bare rule applications: a rule matches only where its lhs fits, so the
+    --- match guard and the substitution both bought nothing -- and the
+    --- substitution is what broke this. `match P s.t. C` is a TEST and does not
+    --- export its bindings to the branches of `? _ : _`; only `matchrew _ by _`
+    --- binds. So `intro-kind[G <- G, ...]` had G free, Maude DROPPED the sd, and
+    --- the strategy was declared-but-undefined -- which fails, making `intro !`
+    --- the identity, so every pi/forall goal fell through to search-sort's index
+    --- walk, closed at no bound, and searchi deepened forever.
+    strat intro : @ Expr .
+    sd intro := intro-kind or-else intro-type .
+    sd search-type(R) := intro ! ; search-sort(R) .
+    sd search-sort(R) := search-index(R) .
+    sd search-index(R) := index-there * ; index-here ; search-with(R) .
+    --- The bound is spent HERE, one per argument applied, and this is the only
+    --- strategy that consumes it -- intro and the index walk both terminate on
+    --- their own. Non-recursive, as this was, no candidate needing more than
+    --- one argument can ever close, and R is never consumed at all.
+    --- The braces drive with-partial's argument search at the lower bound.
+    sd search-with(0) := fail .
+    sd search-with(s R) := with-final | (with-partial{search-type(R)} ; search-with(R)) .
+
+
+
+    
+endsm

@@ -5,8 +5,8 @@ in ./search.maude
 
 A surface syntax for SELF.
 
-self.maude is raw De Bruijn: three hierarchies (Head < Expr < Form for terms,
-Sort < Type < Poly for types, and Kind) with a separate constructor per
+self.maude is raw De Bruijn: two hierarchies (Head < Expr for terms,
+Sort < Type for types, and Kind) with a separate constructor per
 combination, so writing a term by hand means picking the constructor AND
 counting indices. This file adds two arrows -- _-->_ for the binding ones and
 _==>_ for the kind arrow -- one application __, one abstraction fn_._, named
@@ -49,12 +49,14 @@ fmod SELF-SURFACE is
     sorts Term Binder Sig Idx Idxs Core IdxSet Uid .
 
     --- Core is the pass's success predicate: X : Core holds exactly when
-    --- elaboration produced a core term. It merges [Form], [Poly] and [Kind]
+    --- elaboration produced a core term. It merges [Expr], [Type] and [Kind]
     --- into one kind, so a failed core reduction prints as [Sig], not [Type].
+    --- Expr and Type are the TOPS of self.maude's two hierarchies -- Head < Expr
+    --- and Sort < Type -- so naming them covers every core term.
     --- Uid must stay OUT of it: el's raw-core clause is written over Core, so a
     --- Uid inside would make it match every unresolved name and shadow the two
     --- find clauses, and ok? would call an unbound qid a success.
-    subsorts Form Poly Kind < Core < Term .
+    subsorts Expr Type Kind < Core < Term .
     subsort Qid < Uid < Idx < Idxs < Term .
     
     --- A bare annotation binds no name and a bare binder is a one-entry
@@ -162,7 +164,7 @@ fmod SELF-SURFACE is
     --- level. Checking only the peeled name would not do: it is the names to
     --- its LEFT whose scopes its copy falls into.
     ---
-    --- Maude reduces innermost, so the group form is gone before nf, el, sub or
+    --- Maude reduces innermost, so the group expr is gone before nf, el, sub or
     --- free-vars can see one; none of them needs a clause for it.
     ceq ((NS NM) :: SA) --> SB = (NS :: SA) --> ((NM :: SA) --> SB)
         if mentions?(NS NM, SA) = false .
@@ -175,21 +177,21 @@ fmod SELF-SURFACE is
     --- op over Core rather than seven split by sort, since el hands it a subterm
     --- whose sort it does not know.
 
-    --- arr binds NOTHING: in arr(T, K), K cannot mention T. The cutoff therefore
+    --- arr binds NOTHING: in T arr K, K cannot mention T. The cutoff therefore
     --- passes through both components unchanged here, as it does in self.maude's
     --- shift-kind-arr and hsub-kind-arr, and check-spec can return K unshifted.
     --- What keeps a dependent kind unwritable is the surface split: _==>_ takes a
     --- Term, so there is no binder to write one with, and el pushes no frame.
-    eq lft(M, N, trm(P)) = trm(bump(M, N, P)) .
-    eq lft(M, N, app(H:Head, E:Expr)) = app(lft(M, N, H:Head), lft(M, N, E:Expr)) .
-    eq lft(M, N, lambda(T:Type, E:Expr)) = lambda(lft(M, N, T:Type), lft(M, s(N), E:Expr)) .
-    eq lft(M, N, functor(K:Kind, F:Form)) = functor(lft(M, N, K:Kind), lft(M, s(N), F:Form)) .
-    eq lft(M, N, typ(P)) = typ(bump(M, N, P)) .
-    eq lft(M, N, spec(S:Sort, E:Expr)) = spec(lft(M, N, S:Sort), lft(M, N, E:Expr)) .
-    eq lft(M, N, pi(T:Type, U:Type)) = pi(lft(M, N, T:Type), lft(M, s(N), U:Type)) .
-    eq lft(M, N, forall(K:Kind, Q:Poly)) = forall(lft(M, N, K:Kind), lft(M, s(N), Q:Poly)) .
+    eq lft(M, N, trm P) = trm bump(M, N, P) .
+    eq lft(M, N, H:Head app E:Expr) = lft(M, N, H:Head) app lft(M, N, E:Expr) .
+    eq lft(M, N, lambda T:Type . E:Expr) = lambda lft(M, N, T:Type) . lft(M, s(N), E:Expr) .
+    eq lft(M, N, functor K:Kind . F:Expr) = functor lft(M, N, K:Kind) . lft(M, s(N), F:Expr) .
+    eq lft(M, N, typ P) = typ bump(M, N, P) .
+    eq lft(M, N, S:Sort spec E:Expr) = lft(M, N, S:Sort) spec lft(M, N, E:Expr) .
+    eq lft(M, N, pi T:Type . U:Type) = pi lft(M, N, T:Type) . lft(M, s(N), U:Type) .
+    eq lft(M, N, forall K:Kind . Q:Type) = forall lft(M, N, K:Kind) . lft(M, s(N), Q:Type) .
     eq lft(M, N, set) = set .
-    eq lft(M, N, arr(T:Type, K:Kind)) = arr(lft(M, N, T:Type), lft(M, N, K:Kind)) .
+    eq lft(M, N, T:Type arr K:Kind) = lft(M, N, T:Type) arr lft(M, N, K:Kind) .
 endfm
 
 fmod SELF-NORM is
@@ -287,11 +289,11 @@ fmod SELF-NORM is
     --- and would rewrite the name in _::_'s own BINDER position.
 
     --- A definition BODY is captured by whatever binder it lands under, so it
-    --- normalizes under none rather than SS. The raw form define('nat) = typ(z)
+    --- normalizes under none rather than SS. The raw expr define('nat) = typ z
     --- is immune, since el lifts it.
 
     --- owise covers every name the unfold does not reach: bound, undefined, and
-    --- the internal _#_ and anon forms. Undefined is the SD := condition's doing
+    --- the internal _#_ and anon exprs. Undefined is the SD := condition's doing
     --- -- define(QQ) with no equation stays an error term, which no Term variable
     --- matches -- so the unfold cannot be inlined as nf(none, define(QQ)).
     eq nf(SS, CC) = CC .
@@ -366,28 +368,28 @@ fmod SELF-ELAB is
     eq nms(mt) = none .
     eq nms(fr(CA, NM) ; E) = one(NM) | nms(E) .
 
-    --- Head/Sort, Type/Kind and Expr/Form/Poly sit in different components, so
-    --- at most one equation matches any pair: the dispatch is deterministic with
-    --- no owise anywhere. Where none matches -- mk-lam(set, pi(..)), a type-level
+    --- Head/Sort and Type/Kind sit in different components, so at most one
+    --- equation matches any pair: the dispatch is deterministic with no owise
+    --- anywhere. Where none matches -- mk-lam(set, pi T . U), a type-level
     --- lambda -- the term sticks in the kind, and that IS the failure signal.
     op mk-app : Core Core ~> Core .
-    eq mk-app(H:Head, Y:Expr) = app(H:Head, Y:Expr) .
-    eq mk-app(S:Sort, Y:Expr) = spec(S:Sort, Y:Expr) .
+    eq mk-app(H:Head, Y:Expr) = H:Head app Y:Expr .
+    eq mk-app(S:Sort, Y:Expr) = S:Sort spec Y:Expr .
 
     op mk-arr : Core Core ~> Core .
-    eq mk-arr(T:Type, U:Type) = pi(T:Type, U:Type) .
-    eq mk-arr(K:Kind, Q:Poly) = forall(K:Kind, Q:Poly) .
+    eq mk-arr(T:Type, U:Type) = pi T:Type . U:Type .
+    eq mk-arr(K:Kind, Q:Type) = forall K:Kind . Q:Type .
 
     op mk-karr : Core Core ~> Core .
     --- arr gets an op of its own rather than a third mk-arr clause, because its
     --- el clause differs: no frame pushed and no lift, arr binding nothing. A
     --- stale 'nat --> set now matches no mk-arr clause and sticks in the kind,
     --- which is the signal to respell it with _==>_.
-    eq mk-karr(T:Type, K:Kind) = arr(T:Type, K:Kind) .
+    eq mk-karr(T:Type, K:Kind) = T:Type arr K:Kind .
 
     op mk-lam : Core Core ~> Core .
-    eq mk-lam(T:Type, Y:Expr) = lambda(T:Type, Y:Expr) .
-    eq mk-lam(K:Kind, F:Form) = functor(K:Kind, F:Form) .
+    eq mk-lam(T:Type, Y:Expr) = lambda T:Type . Y:Expr .
+    eq mk-lam(K:Kind, F:Expr) = functor K:Kind . F:Expr .
 
     op push : Idx Core Env ~> Env .
     --- The class of a binder is read off the sort of its elaborated annotation,
@@ -404,11 +406,11 @@ fmod SELF-ELAB is
     --- its body under an EXTENDED environment. LiftDepth is only for raw core
     --- subterms, which have indices already -- one is read in the ambient context
     --- and lifted by the number of binders it sits under. Signature entries
-    --- elaborate at depth z, so define('nat) = typ(z) names the signature entry
+    --- elaborate at depth z, so define('nat) = typ z names the signature entry
     --- rather than index 0 of wherever it lands.
     eq el(E, LD, CC) = lft(LD, z, CC) .
-    ceq el(E, LD, NM) = trm(IX) if slot(tmC, IX) := find(NM, E) .
-    ceq el(E, LD, NM) = typ(IX) if slot(tyC, IX) := find(NM, E) .
+    ceq el(E, LD, NM) = trm IX if slot(tmC, IX) := find(NM, E) .
+    ceq el(E, LD, NM) = typ IX if slot(tyC, IX) := find(NM, E) .
     eq el(E, LD, SA SB) = mk-app(el(E, LD, SA), el(E, LD, SB)) .
     ceq el(E, LD, SA --> SB) = mk-arr(CC, el(push(anon, CC, E), s(LD), SB))
         if CC := el(E, LD, SA) .
@@ -480,21 +482,36 @@ endfm
 mod SELF-FULL is
     pr SELF-FRONT .
     pr SELF-CORE .
-    pr SELF-SEARCH .
     pr SELF-SOLVE .
-    op _solve-raw_ : Sig Term ~> Term [prec 0 gather (& &)] . 
-    eq S:Sig solve-raw T:Term = get-solve-raw(ctxOf(S:Sig), elabIn(S:Sig, T:Term)) .
-    op _solve_ : Sig Term ~> Term [prec 0 gather (& &)] . 
-    eq S:Sig solve T:Term = get-solve(ctxOf(S:Sig), elabIn(S:Sig, T:Term)) .
+    --- NOT SELF-SEARCH: that is an smod now, and a mod cannot import one. The
+    --- strategies come in at SELF-FULL-STRAT below.
+
+    --- Both reduce to a solve-type redex, which SELF-SOLVE defines by RULES, so
+    --- neither is a red -- srew or dsrew, driven from SELF-FULL-STRAT.
+    ---
+    --- solve-raw searches IN the signature's context, so its answer is the bare
+    --- proof. solve searches at nil against P given G, where _given_ has turned
+    --- every context entry into a pi or forall, so intro peels them back and the
+    --- answer comes back already embedded -- F embed G, not F. test/search.maude
+    --- asserts each against its own shape.
+    ---
+    --- Neither checks its answer against the goal; the is-of-raw rows in
+    --- test/search.maude are what cover that.
+    op _solve-raw_ : Sig Term ~> Term [prec 0 gather (& &)] .
+    eq S:Sig solve-raw T:Term = ctxOf(S:Sig) solve elabIn(S:Sig, T:Term) .
+    op _solve_ : Sig Term ~> Term [prec 0 gather (& &)] .
+    eq S:Sig solve T:Term = nil solve (elabIn(S:Sig, T:Term) given ctxOf(S:Sig)) .
+    --- _solve_ is declared twice: Sig Term ~> Term here and Ctx Type ~> Expr in
+    --- SELF-SOLVE. Ad-hoc overloading -- Ctx is in neither Sig's component nor
+    --- Term's -- so no term matches both, and the right-hand sides above are the
+    --- SELF-SOLVE spelling.
 endm
 
---- A mod cannot import an smod, so SELF-FULL cannot pick up SELF-SOLVE-STRAT
---- itself -- which is why _solve_ reduces to a get-solve redex and needs an
---- srew from up here to drive it. Anything wanting both the surface syntax and
---- the search strategies has to sit above the two. SELF-SOLVE-STRAT and not
---- SELF-SEARCH-STRAT: it reexports that one and adds the sv/deepen-solve
---- entries, which are the ones _solve_ and _solve-raw_ can be driven with.
+--- A mod cannot import an smod, so SELF-FULL cannot pick up SELF-SEARCH itself.
+--- That is the whole reason this module exists: _solve_ reduces to a solve-type
+--- redex that only rules can move, and the strategies that bound them live in an
+--- smod. Anything wanting both the surface syntax and the search has to sit here.
 smod SELF-FULL-STRAT is
     pr SELF-FULL .
-    pr SELF-SOLVE-STRAT .
+    pr SELF-SEARCH .
 endsm

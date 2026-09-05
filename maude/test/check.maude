@@ -1,70 +1,309 @@
 sload ./defs.maude
 
 --- Typechecker and index machinery. Standalone: maude -no-banner
---- test/check.maude -- 18 reduce, 1 search, 0 false / No solution; stderr per
---- test/elab.maude's header.
+--- test/check.maude -- 63 reduce, 0 false; stderr per test/elab.maude's header.
+---
+--- Every group of rows carries at least one that must come back FALSE. Those
+--- are not decoration: an is-of answering true unconditionally passes every
+--- positive row in the file, and that is the shape self.maude's mono? bug
+--- actually had. The idiom is a trailing == false, which is red both when the
+--- check says true AND when the row sticks in the kind -- so a count of
+--- result-open-bracket lines belongs to the contract beside the false count.
 
 select SELF-TEST-NAT .
 
---- shift-* raises the CUTOFF on crossing a binder, not the amount.
-red shift-type(s^2(z), z, pi(typ(z), spec(typ(s(z)), trm(z))))
-    == pi(typ(s^2(z)), spec(typ(s^3(z)), trm(z))) .
---- shift-expr-lambda, reached only through a spec holding an eta-long expr;
---- nothing in sig does. shift-form and shift-poly have no caller at all.
-red shift-expr(s^2(z), z, lambda(typ(z), trm(z))) == lambda(typ(s^2(z)), trm(z)) .
---- hsub LOWERS a free index above the one substituted for, and stops AT the
---- binder. typ and trm name into one shared index space.
-red hsub-head(z, null, trm(s^3(z)), trm(s^9(z))) == trm(s^8(z)) .
-red hsub-sort(z, null, trm(s^3(z)), typ(s^9(z))) == typ(s^8(z)) .
-red hsub-sort(s^2(z), null, trm(s^3(z)), typ(z)) == typ(z) .
---- Crossing pi's binder shifts the REPLACEMENT, or the binder captures it.
-red hsub-type(z, null, trm(s^3(z)), pi(typ(s(z)), spec(typ(s^2(z)), trm(s(z)))))
-    == pi(typ(z), spec(typ(s(z)), trm(s^4(z)))) .
---- lambda's annotation sits outside its own binder: substituted at N unshifted,
---- body at s(N) shifted. Second row pins the raised N.
-red hsub-expr(z, null, trm(s^3(z)), lambda(typ(s(z)), trm(s(z))))
-    == lambda(typ(z), trm(s^4(z))) .
-red hsub-expr(z, null, trm(s^3(z)), lambda(typ(s(z)), lambda(typ(s^2(z)), trm(s^2(z)))))
-    == lambda(typ(z), lambda(typ(s(z)), trm(s^5(z)))) .
---- annotation via hsub-type-pi, which shifts again on its own
-red hsub-expr(z, null, trm(s^3(z)), lambda(pi(typ(s(z)), typ(s^2(z))), trm(s(z))))
-    == lambda(pi(typ(z), typ(s(z))), trm(s^4(z))) .
---- the composite: sig's add0 read back at its own position, binder's X at
---- trm(z) and the three free indices all moved by s(1)
-red (ctxOf(sig) at s(z))
-    == term(pi(typ(s^5(z)), spec(spec(spec(typ(s^5(z)), trm(z)), trm(s^4(z))), trm(z)))) .
+red test 1 + 1 is 2 .
+red test 2 + 2 is 4 .
+red test 4 + 4 is 8 .
+red test 8 + 8 is 16 .
+red test 128 + 128 is 256 .
 
---- GLOBAL: these stay on for whatever test.maude loads after this file. An
---- unrecognised trace select name is accepted SILENTLY, so an op added to
---- self.maude or search.maude stays invisible until listed below.
-set print color on .
-set trace off .
-set trace select on .
-set trace body off .
-set profile on .
-set show timing on .
---- set trace condition off .
---- set trace substitution off .
-trace select
-    --- plus-zero plus-succ
-    --- erase shift-expr shift-head shift-form shift-type shift-sort shift-poly
-    --- shift-kind replace-name
-    --- _at-raw_ shift-ctxi _at_ ctxi-to-term ctxi-to-type _term-at_ _type-at_
-    --- _embed_ _given_
-    --- hsub-head hsub-expr hsub-sort hsub-type hsub-kind
-    arity-infer infer check
-    --- solve-mono solve-poly
-    --- search-with search-mono search-poly idx-of
-    --- is-of-raw is-of
-    .
-red (sig has that 0 + 0 is 0 ? prop 0 + 0 is 0) .
-red (sig has that 1 + 1 is 2 ? prop 1 + 1 is 2) .
-red (sig has that 2 + 2 is 4 ? prop 2 + 2 is 4) .
-search (sig has that 16 + 16 is 32 ? prop 16 + 16 is 32) =>! true .
---- red (elabIn(sig, that 128 + 128 is 256)) .
---- red (elabIn(sig, prop 128 + 128 is 256)) .
-red (sig has nat(0) ? 'nat ) .
-red (sig has nat(1) ? 'nat ) .
-red (sig has nat(2) ? 'nat ) .
-red (sig has nat(3) ? 'nat ) .
-red (sig has nat(4) ? 'nat ) .
+--- The block's first false rows. The five above are exactly what an is-of
+--- answering true unconditionally would also produce.
+red (sig has (that 2 + 2 is 4) ? (prop 2 + 2 is 5)) == false .
+red (sig has (that 1 + 1 is 2) ? (prop 2 + 2 is 4)) == false .
+
+--- nested is sig with adds spelled as three single binders. test/elab.maude
+--- pins that it ELABORATES; these say the checker takes the same derivation
+--- against it, so the two spellings are interchangeable and not merely both
+--- parseable. that/prop are nominal, so nothing here is renumbered by the
+--- different entry ORDER -- which is the point.
+red nested has (that 4 + 4 is 8) ? (prop 4 + 4 is 8) .
+red (nested has (that 4 + 4 is 8) ? (prop 4 + 4 is 9)) == false .
+
+--- An LF function VALUE rather than an application: 's ('s x) under a binder,
+--- against the arrow. The false row is the arity, one arrow too many.
+red sig has (fn x :: 'nat . 's ('s x)) ? ('nat --> 'nat) .
+red (sig has (fn x :: 'nat . 's ('s x)) ? ('nat --> 'nat --> 'nat)) == false .
+
+--- Canonical forms are eta-long, so the constant is NOT itself of arrow type --
+--- only the expansion above it is. Both halves elaborate here (ok?(elabIn(sig,
+--- 's)) is true), so this is the CHECKER rejecting it, not the elaborator.
+--- SELF-NORM's elongate is the pass that maintains the discipline.
+red (sig has 's ? ('nat --> 'nat)) == false .
+
+--- A DEPENDENT codomain: 'add 'X '0 'X names the binder, so checking has to
+--- substitute the bound index into the type rather than just match it.
+red sig has (fn x :: 'nat . 'add0 x) ? (('X :: 'nat) --> 'add 'X '0 'X) .
+
+--- Over defs.maude's fam: a binder ranging over a type FAMILY. Its annotation
+--- is a kind, so the term elaborates to a functor and the type to a forall,
+--- which no other row in this file produces. The first ignores the family it
+--- binds; the second uses it, so 'Q 'X in the codomain is the bound family
+--- applied to the term binder under it. The false rows pin both halves -- the
+--- second names '0 where the binder is wanted, the first proves a 'p fact and
+--- claims it for every 'Q.
+---
+--- What these do NOT reach is self.maude's shift-expr-functor and
+--- shift-poly-forall: a forall is only ever built by _given_ at the end of a
+--- context and consumed by solve-poly-functor, never shifted. Both equations'
+--- cutoffs are dead under every row here, and no row can wake them while Head
+--- has no elimination form for a forall -- there is no way to apply a term to
+--- a type argument, the same hole src/logic.pl has.
+red fam has (fn q :: ('nat ==> set) . 'p0) ? (('Q :: ('nat ==> set)) --> ('p '0)) .
+red (fam has (fn q :: ('nat ==> set) . 'p0) ? (('Q :: ('nat ==> set)) --> ('Q '0))) == false .
+red fam has (fn q :: ('nat ==> set) . fn x :: 'nat . fn h :: (q x) . h)
+        ? (('Q :: ('nat ==> set)) --> (('X :: 'nat) --> (('Q 'X) --> ('Q 'X)))) .
+red (fam has (fn q :: ('nat ==> set) . fn x :: 'nat . fn h :: (q x) . h)
+        ? (('Q :: ('nat ==> set)) --> (('X :: 'nat) --> (('Q 'X) --> ('Q '0))))) == false .
+
+select SELF-TEST-STLC .
+
+--- SELF-TEST-STLC's lambda calculus, one block per rule of the signature: the
+--- proof term is written out in surface syntax and checked against the goal it
+--- is meant to prove. Every block also carries a row that must come back FALSE.
+--- Without those, an is-of answering true unconditionally passes every row
+--- above -- and that is exactly the shape the mono? bug had.
+---
+--- test/elab.maude's two ok? rows say only that this sig ELABORATES. These are
+--- the rows that say it typechecks, so a fault that survives elaboration --
+--- a rule whose binder scopes over the wrong subterm, say -- surfaces here.
+
+--- the two axioms
+red sig has 'of-false ? ('false <:> 'bool) .
+red sig has 'of-true ? ('true <:> 'bool) .
+red (sig has 'of-true ? ('false <:> 'bool)) == false .
+
+--- 'of-abs. The hypothesis is a function of the bound term AND of its typing,
+--- so both binders are annotated; K nests one inside the other.
+red sig has of-idf ? (idf <:> ('bool ->? 'bool)) .
+red (sig has of-idf ? (idf <:> ('bool ->? ('bool ->? 'bool)))) == false .
+red sig has ('of-abs (fn x :: ('term 'expr) . 'lam (fn y :: ('term 'expr) . x)) 'bool ('bool ->? 'bool)
+              (fn x :: ('term 'expr) . fn h :: (x <:> 'bool) .
+                 'of-abs (fn y :: ('term 'expr) . x) 'bool 'bool
+                   (fn y :: ('term 'expr) . fn k :: (y <:> 'bool) . h)))
+          ? (('lam (fn x :: ('term 'expr) . 'lam (fn y :: ('term 'expr) . x)))
+               <:> ('bool ->? ('bool ->? 'bool))) .
+
+--- 'of-mp, on the redex idf @ 'true
+red sig has of-beta ? (beta <:> 'bool) .
+
+--- 'of-ite, spelled out and through defs.maude's band and bor
+red sig has ('of-ite 'true 'false 'false 'bool 'of-true 'of-false 'of-false)
+          ? (('ite 'true 'false 'false) <:> 'bool) .
+red sig has ('of-ite 'true 'false 'false 'bool 'of-true 'of-false 'of-false)
+          ? (band('true, 'false) <:> 'bool) .
+red sig has ('of-ite 'true 'true 'false 'bool 'of-true 'of-true 'of-false)
+          ? (bor('true, 'false) <:> 'bool) .
+
+--- 'of-gen, on the polymorphic identity. The second row is where the rule's
+--- quantifier sits: with the hypothesis outside the u binder, one instance at
+--- 'bool proves 'for (fn a . a) -- an inhabitant of the empty type. That row
+--- going true means 'of-gen's parenthesisation has been lost again.
+red sig has ('of-gen (fn a :: ('term 'type) . 'lam (fn x :: ('term 'expr) . x))
+                     (fn a :: ('term 'type) . a ->? a)
+                     (fn a :: ('term 'type) . 'of-abs (fn x :: ('term 'expr) . x) a a
+                        (fn x :: ('term 'expr) . fn h :: (x <:> a) . h)))
+          ? (('fun (fn a :: ('term 'type) . 'lam (fn x :: ('term 'expr) . x)))
+               <:> ('for (fn a :: ('term 'type) . a ->? a))) .
+red (sig has ('of-gen (fn a :: ('term 'type) . 'true) (fn a :: ('term 'type) . a) 'bool 'of-true)
+          ? (('fun (fn a :: ('term 'type) . 'true)) <:> ('for (fn a :: ('term 'type) . a)))) == false .
+
+--- single-step reduction
+red sig has ('step1-beta (fn x :: ('term 'expr) . x) 'true) ? ('step1 beta 'true) .
+red sig has ('step1-then 'true 'true 'false ('steps-refl 'true))
+          ? ('step1 ('ite 'true 'true 'false) 'true) .
+red sig has ('step1-else 'false 'true 'false ('steps-refl 'false))
+          ? ('step1 ('ite 'false 'true 'false) 'false) .
+red (sig has ('step1-then 'true 'true 'false ('steps-refl 'true))
+          ? ('step1 ('ite 'true 'true 'false) 'false)) == false .
+
+--- its reflexive-transitive closure, and the equivalence over that
+red sig has ('steps-refl 'true) ? ('steps 'true 'true) .
+red (sig has ('steps-refl 'true) ? ('steps 'true 'false)) == false .
+red sig has steps-beta ? ('steps beta 'true) .
+red sig has equiv-beta ? ('equiv beta 'true) .
+red sig has ('equiv-sym beta 'true equiv-beta) ? ('equiv 'true beta) .
+
+--- 'of-eq, end to end: beta reduces to 'true, so the typing of the redex
+--- transports along the equivalence to a typing of 'true.
+red sig has ('of-eq beta 'true equiv-beta 'bool of-beta) ? ('true <:> 'bool) .
+
+--- ---------------------------------------------------------------------------
+--- Depth. Every row above applies one rule to a term at most two binders deep,
+--- with a bare rule application in each hypothesis position. These push on what
+--- that cannot reach: derivations whose hypotheses are themselves derivations,
+--- an index four binders from its use, a type variable that has to be shifted
+--- across a SECOND type binder, and a reduction whose contractum the checker
+--- must compute by hereditary substitution rather than read off the goal.
+
+--- Higher order: the bound variable is used as a FUNCTION, so 'of-mp nests
+--- inside 'of-mp. The false row keeps the term and the goal and swaps the two
+--- hypotheses of the inner 'of-mp -- only the derivation is wrong.
+red sig has ('of-abs (fn f :: ('term 'expr) . 'lam (fn x :: ('term 'expr) . f @ (f @ x)))
+               ('bool ->? 'bool) ('bool ->? 'bool)
+               (fn f :: ('term 'expr) . fn h :: (f <:> ('bool ->? 'bool)) .
+                  'of-abs (fn x :: ('term 'expr) . f @ (f @ x)) 'bool 'bool
+                    (fn x :: ('term 'expr) . fn k :: (x <:> 'bool) .
+                       'of-mp f (f @ x) 'bool 'bool h ('of-mp f x 'bool 'bool h k))))
+        ? (twice <:> (('bool ->? 'bool) ->? ('bool ->? 'bool))) .
+red (sig has ('of-abs (fn f :: ('term 'expr) . 'lam (fn x :: ('term 'expr) . f @ (f @ x)))
+               ('bool ->? 'bool) ('bool ->? 'bool)
+               (fn f :: ('term 'expr) . fn h :: (f <:> ('bool ->? 'bool)) .
+                  'of-abs (fn x :: ('term 'expr) . f @ (f @ x)) 'bool 'bool
+                    (fn x :: ('term 'expr) . fn k :: (x <:> 'bool) .
+                       'of-mp f (f @ x) 'bool 'bool h ('of-mp f x 'bool 'bool k h))))
+        ? (twice <:> (('bool ->? 'bool) ->? ('bool ->? 'bool)))) == false .
+
+--- S, the deepest term in the file: three binders, three applications, and one
+--- 'of-mp whose function premise is itself an 'of-mp at an arrow type.
+red sig has ('of-abs (fn f :: ('term 'expr) . 'lam (fn g :: ('term 'expr) . 'lam (fn x :: ('term 'expr) . (f @ x) @ (g @ x))))
+               ('bool ->? ('bool ->? 'bool)) (('bool ->? 'bool) ->? ('bool ->? 'bool))
+               (fn f :: ('term 'expr) . fn h :: (f <:> ('bool ->? ('bool ->? 'bool))) .
+                 'of-abs (fn g :: ('term 'expr) . 'lam (fn x :: ('term 'expr) . (f @ x) @ (g @ x)))
+                   ('bool ->? 'bool) ('bool ->? 'bool)
+                   (fn g :: ('term 'expr) . fn k :: (g <:> ('bool ->? 'bool)) .
+                     'of-abs (fn x :: ('term 'expr) . (f @ x) @ (g @ x)) 'bool 'bool
+                       (fn x :: ('term 'expr) . fn m :: (x <:> 'bool) .
+                         'of-mp (f @ x) (g @ x) 'bool 'bool
+                           ('of-mp f x 'bool ('bool ->? 'bool) h m)
+                           ('of-mp g x 'bool 'bool k m)))))
+        ? (('lam (fn f :: ('term 'expr) . 'lam (fn g :: ('term 'expr) . 'lam (fn x :: ('term 'expr) . (f @ x) @ (g @ x)))))
+             <:> (('bool ->? ('bool ->? 'bool)) ->? (('bool ->? 'bool) ->? ('bool ->? 'bool)))) .
+
+--- Index depth. Shadowing first: the body names x, and the INNER binder must
+--- win. The false row hands back the outer hypothesis instead -- same term,
+--- same goal, one binder out.
+red sig has ('of-abs (fn x :: ('term 'expr) . 'lam (fn x :: ('term 'expr) . x)) 'bool ('bool ->? 'bool)
+               (fn x :: ('term 'expr) . fn h :: (x <:> 'bool) .
+                  'of-abs (fn x :: ('term 'expr) . x) 'bool 'bool
+                    (fn x :: ('term 'expr) . fn k :: (x <:> 'bool) . k)))
+        ? (('lam (fn x :: ('term 'expr) . 'lam (fn x :: ('term 'expr) . x))) <:> ('bool ->? ('bool ->? 'bool))) .
+red (sig has ('of-abs (fn x :: ('term 'expr) . 'lam (fn x :: ('term 'expr) . x)) 'bool ('bool ->? 'bool)
+               (fn x :: ('term 'expr) . fn h :: (x <:> 'bool) .
+                  'of-abs (fn x :: ('term 'expr) . x) 'bool 'bool
+                    (fn x :: ('term 'expr) . fn k :: (x <:> 'bool) . h)))
+        ? (('lam (fn x :: ('term 'expr) . 'lam (fn x :: ('term 'expr) . x))) <:> ('bool ->? ('bool ->? 'bool)))) == false .
+
+--- ... and four binders deep, the innermost body naming the OUTERMOST one, so
+--- the index has to survive four shifts. The false row is the same derivation
+--- against the term that names the second binder: off by exactly one.
+red sig has ('of-abs (fn x :: ('term 'expr) . 'lam (fn y :: ('term 'expr) . 'lam (fn z :: ('term 'expr) . 'lam (fn w :: ('term 'expr) . x))))
+               'bool ('bool ->? ('bool ->? ('bool ->? 'bool)))
+               (fn x :: ('term 'expr) . fn h :: (x <:> 'bool) .
+                 'of-abs (fn y :: ('term 'expr) . 'lam (fn z :: ('term 'expr) . 'lam (fn w :: ('term 'expr) . x)))
+                   'bool ('bool ->? ('bool ->? 'bool))
+                   (fn y :: ('term 'expr) . fn i :: (y <:> 'bool) .
+                     'of-abs (fn z :: ('term 'expr) . 'lam (fn w :: ('term 'expr) . x)) 'bool ('bool ->? 'bool)
+                       (fn z :: ('term 'expr) . fn j :: (z <:> 'bool) .
+                         'of-abs (fn w :: ('term 'expr) . x) 'bool 'bool
+                           (fn w :: ('term 'expr) . fn k :: (w <:> 'bool) . h)))))
+        ? (('lam (fn x :: ('term 'expr) . 'lam (fn y :: ('term 'expr) . 'lam (fn z :: ('term 'expr) . 'lam (fn w :: ('term 'expr) . x)))))
+             <:> ('bool ->? ('bool ->? ('bool ->? ('bool ->? 'bool))))) .
+red (sig has ('of-abs (fn x :: ('term 'expr) . 'lam (fn y :: ('term 'expr) . 'lam (fn z :: ('term 'expr) . 'lam (fn w :: ('term 'expr) . y))))
+               'bool ('bool ->? ('bool ->? ('bool ->? 'bool)))
+               (fn x :: ('term 'expr) . fn h :: (x <:> 'bool) .
+                 'of-abs (fn y :: ('term 'expr) . 'lam (fn z :: ('term 'expr) . 'lam (fn w :: ('term 'expr) . y)))
+                   'bool ('bool ->? ('bool ->? 'bool))
+                   (fn y :: ('term 'expr) . fn i :: (y <:> 'bool) .
+                     'of-abs (fn z :: ('term 'expr) . 'lam (fn w :: ('term 'expr) . y)) 'bool ('bool ->? 'bool)
+                       (fn z :: ('term 'expr) . fn j :: (z <:> 'bool) .
+                         'of-abs (fn w :: ('term 'expr) . y) 'bool 'bool
+                           (fn w :: ('term 'expr) . fn k :: (w <:> 'bool) . h)))))
+        ? (('lam (fn x :: ('term 'expr) . 'lam (fn y :: ('term 'expr) . 'lam (fn z :: ('term 'expr) . 'lam (fn w :: ('term 'expr) . y)))))
+             <:> ('bool ->? ('bool ->? ('bool ->? ('bool ->? 'bool)))))) == false .
+
+--- Two type binders: the inner 'for's body names the OUTER type variable, so it
+--- has to be shifted across the second binder. The false row swaps which of the
+--- two the result mentions -- b ->? b where the term returns the a-typed one.
+red sig has ('of-gen (fn a :: ('term 'type) . 'fun (fn b :: ('term 'type) . 'lam (fn x :: ('term 'expr) . 'lam (fn y :: ('term 'expr) . x))))
+                     (fn a :: ('term 'type) . 'for (fn b :: ('term 'type) . a ->? (b ->? a)))
+                     (fn a :: ('term 'type) .
+                        'of-gen (fn b :: ('term 'type) . 'lam (fn x :: ('term 'expr) . 'lam (fn y :: ('term 'expr) . x)))
+                                (fn b :: ('term 'type) . a ->? (b ->? a))
+                                (fn b :: ('term 'type) .
+                                   'of-abs (fn x :: ('term 'expr) . 'lam (fn y :: ('term 'expr) . x)) a (b ->? a)
+                                     (fn x :: ('term 'expr) . fn h :: (x <:> a) .
+                                        'of-abs (fn y :: ('term 'expr) . x) b a
+                                          (fn y :: ('term 'expr) . fn k :: (y <:> b) . h)))))
+        ? (('fun (fn a :: ('term 'type) . 'fun (fn b :: ('term 'type) . 'lam (fn x :: ('term 'expr) . 'lam (fn y :: ('term 'expr) . x)))))
+             <:> ('for (fn a :: ('term 'type) . 'for (fn b :: ('term 'type) . a ->? (b ->? a))))) .
+red (sig has ('of-gen (fn a :: ('term 'type) . 'fun (fn b :: ('term 'type) . 'lam (fn x :: ('term 'expr) . 'lam (fn y :: ('term 'expr) . x))))
+                     (fn a :: ('term 'type) . 'for (fn b :: ('term 'type) . a ->? (b ->? b)))
+                     (fn a :: ('term 'type) .
+                        'of-gen (fn b :: ('term 'type) . 'lam (fn x :: ('term 'expr) . 'lam (fn y :: ('term 'expr) . x)))
+                                (fn b :: ('term 'type) . a ->? (b ->? b))
+                                (fn b :: ('term 'type) .
+                                   'of-abs (fn x :: ('term 'expr) . 'lam (fn y :: ('term 'expr) . x)) a (b ->? b)
+                                     (fn x :: ('term 'expr) . fn h :: (x <:> a) .
+                                        'of-abs (fn y :: ('term 'expr) . x) b b
+                                          (fn y :: ('term 'expr) . fn k :: (y <:> b) . h)))))
+        ? (('fun (fn a :: ('term 'type) . 'fun (fn b :: ('term 'type) . 'lam (fn x :: ('term 'expr) . 'lam (fn y :: ('term 'expr) . x)))))
+             <:> ('for (fn a :: ('term 'type) . 'for (fn b :: ('term 'type) . a ->? (b ->? b)))))) == false .
+
+--- The opposite case: a body that ignores its type argument, so a closed term
+--- and a closed derivation have to be weakened under the binder.
+red sig has ('of-gen (fn a :: ('term 'type) . idf) (fn a :: ('term 'type) . 'bool ->? 'bool) (fn a :: ('term 'type) . of-idf))
+        ? (('fun (fn a :: ('term 'type) . idf)) <:> ('for (fn a :: ('term 'type) . 'bool ->? 'bool))) .
+
+--- Reduction, on defs.maude's notf. 'of-abs whose body is an 'of-ite over the
+--- bound hypothesis:
+red sig has of-notf ? (notf <:> ('bool ->? 'bool)) .
+
+--- 'step1-beta states its contractum as the LF application (f x), so the
+--- checker must hereditarily substitute 'true into the 'ite and match the goal
+--- written out in full. The false row is the same derivation against the
+--- substitution that did not happen.
+red sig has ('step1-beta (fn x :: ('term 'expr) . 'ite x 'false 'true) 'true)
+        ? ('step1 nbeta ('ite 'true 'false 'true)) .
+red (sig has ('step1-beta (fn x :: ('term 'expr) . 'ite x 'false 'true) 'true)
+        ? ('step1 nbeta ('ite 'false 'false 'true))) == false .
+
+--- A genuine two-step chain: the beta step exposes an 'ite and reducing that is
+--- the second. Both 'steps-trans hypotheses are compound derivations.
+red sig has steps-nbeta ? ('steps nbeta 'false) .
+red (sig has steps-nbeta ? ('steps nbeta 'true)) == false .
+
+--- ... and that chain in a rule's hypothesis position: 'step1-else fires only
+--- once its condition is shown to reduce all the way to 'false.
+red sig has ('step1-else nbeta 'true 'false steps-nbeta)
+        ? ('step1 ('ite nbeta 'true 'false) 'false) .
+red (sig has ('step1-else nbeta 'true 'false steps-nbeta)
+        ? ('step1 ('ite nbeta 'true 'false) 'true)) == false .
+
+--- Conversion across the two-step equivalence, both directions. The false row
+--- keeps the equivalence and supplies a typing of the WRONG endpoint.
+red sig has ('of-eq nbeta 'false equiv-nbeta 'bool of-nbeta) ? ('false <:> 'bool) .
+red sig has ('of-eq 'false nbeta ('equiv-sym nbeta 'false equiv-nbeta) 'bool 'of-false)
+        ? (nbeta <:> 'bool) .
+red (sig has ('of-eq nbeta 'false equiv-nbeta 'bool 'of-true) ? ('false <:> 'bool)) == false .
+
+--- Terms with no typing at all, however the derivation is written: x applied to
+--- itself needs x at both 'bool and 'bool ->? 'bool, and idf is not a 'bool.
+red (sig has ('of-abs (fn x :: ('term 'expr) . x @ x) 'bool 'bool
+               (fn x :: ('term 'expr) . fn h :: (x <:> 'bool) . 'of-mp x x 'bool 'bool h h))
+        ? (('lam (fn x :: ('term 'expr) . x @ x)) <:> ('bool ->? 'bool))) == false .
+red (sig has ('of-mp idf idf 'bool 'bool of-idf of-idf) ? ((idf @ idf) <:> 'bool)) == false .
+
+--- Composition: 'of-ite at an ARROW type -- the branches are functions -- and
+--- the result of that fed straight into 'of-mp as the function premise.
+red sig has ('of-mp ('ite 'true idf idf) 'true 'bool 'bool
+               ('of-ite 'true idf idf ('bool ->? 'bool) 'of-true of-idf of-idf) 'of-true)
+        ? ((('ite 'true idf idf) @ 'true) <:> 'bool) .
+
+--- ... and band/bor nested inside a third 'ite, three levels of the helper.
+red sig has ('of-ite (band('true, 'false)) 'true (bor('false, 'true)) 'bool
+               ('of-ite 'true 'false 'false 'bool 'of-true 'of-false 'of-false)
+               'of-true
+               ('of-ite 'false 'true 'true 'bool 'of-false 'of-true 'of-true))
+        ? (('ite (band('true, 'false)) 'true (bor('false, 'true))) <:> 'bool) .

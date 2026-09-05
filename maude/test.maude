@@ -27,20 +27,25 @@ skipped command prints nothing at all. Count instead --
 
     maude -no-banner ./test.maude > o.txt 2> e.txt < /dev/null
     grep -c '^result Bool: false' o.txt        --- must be 0
-    grep -c '^No solution' o.txt               --- must be exactly 1: the
-                                               --- bound-too-low srew row in
-                                               --- test/search.maude, which is
-                                               --- what shows a short bound and
-                                               --- an unprovable goal report
-                                               --- the same thing. Any other 0.
+    grep -c '^No solution' o.txt               --- 2, and BOTH ARE GREEN.
+                                               --- test/search.maude's header
+                                               --- is the one home for what each
+                                               --- of them asserts; a third is a
+                                               --- red row, not a new case.
     grep -c '^reduce in SELF-TEST' o.txt
     cat test/*.maude | grep -cE '^(red|reduce) '     --- these two must agree
     grep -cE '^search .*in SELF-TEST' o.txt    --- .* for a bounded search, which
     cat test/*.maude | grep -cE '^search '     --- prints its bound before 'in'
-    grep -cE '^srewrite .*in SELF-TEST' o.txt  --- and these two: srew prints
-    cat test/*.maude | grep -cE '^srew '       --- Solution N / No solution,
+    grep -cE '^d?srewrite .*in SELF-TEST' o.txt --- and these two: srew prints
+    cat test/*.maude | grep -cE '^d?srew '      --- Solution N / No solution,
                                                --- which neither the Bool half
-                                               --- nor the search pair can see
+                                               --- nor the search pair can see.
+                                               --- d? on BOTH halves or the seven
+                                               --- dsrew rows in test/search.maude
+                                               --- are invisible to the pair and
+                                               --- can go absent unnoticed --
+                                               --- 'dsrewrite' does not match
+                                               --- '^srewrite'.
     grep -c '^Term:' o.txt
     cat test/*.maude | grep -c '^parse in SELF-TEST'  --- and these two
 
@@ -55,11 +60,15 @@ SKIPPED one. Counting 'result Bool: true' instead does neither on its own -- the
 rows that print a term rather than a Bool assert nothing, so that count has never
 equalled the number of commands and cannot be compared against anything.
 
-A search row is invisible to the Bool half: it prints 'search in SELF-TEST' and,
-where it fails, 'No solution' -- neither of which is a 'result Bool: false'. So
-the false count and every red/reduce count can all agree with a search row
-failing. That is what the No-solution grep and the search pair are for, and both
-were missing while the has-? row was the suite's only search.
+A search or srew row is invisible to the Bool half: it prints 'search in
+SELF-TEST' or 'srewrite [1] in SELF-TEST' and, where it fails, 'No solution' --
+none of which is a 'result Bool: false'. So the false count and every red/reduce
+count can all agree with a search row failing. That is what the No-solution grep
+and the search and d?srew pairs are for.
+
+A srew row asserts through a trailing 'match X s.t. X == ...', so a wrong answer
+comes back as No solution rather than a green-looking Solution 1 -- which is why
+the No-solution count is an assertion here and not just a note.
 
 -- and check each Term line against the --- comment under the parse that
 produced it. Redirect stdin: with a file argument Maude still opens its

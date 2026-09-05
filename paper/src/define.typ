@@ -84,31 +84,21 @@ We note that $#raw("head") subset #raw("expr") subset #raw("poly") subset #raw("
       $x,y,z$,
       annot: [`expr`],
       {
-        Or[$lam(t, x)$][Lambda abstractions]
+        Or[$lam(t, x)$][Lambda abstractions ($lambda 0 : t . x$)]
+        Or[$gen(k, x)$][Polymorphic terms ($Lambda 0 : k . x$)]
       },
-    ),
-    Prod(
-      $p, q, r$,
-      annot: [`form`],
-      {
-        Or[$gen(k, p)$][Polymorphic terms]
-      },
-    ),
+    )
   )
-
-  Noting that all `head`s are `expr`s, and all `expr`s are `poly`s
 ]
 
-Note that the above definition could be entierly written out as C style structs.
-`head` becomes a name, together with a (possibly empty) list of expressions it is applied to (its spine), an `expr` a `head` with the terms it is abstracted over, and `poly` the same but for kinds.
-
-=== Types
+=== Types and Kinds
 
 #let typ = ap.with[ty]
 #let spc = ap.with[spec]
 #let tpi = ap.with[pi]
 #let fa = ap.with[for]
-
+#let kset = ap.with[set]
+#let karr = ap.with[arr]
 The class of types is divided in a similar manner to @terms, although the correspondence is not a formal one
 
 #definition[
@@ -127,14 +117,31 @@ The class of types is divided in a similar manner to @terms, although the corres
       $tau$,
       annot: [`type`],
       {
-        Or[$tpi(tau_0, tau_1)$][Function types]
+        Or[$tpi(tau_0, tau_1)$][Function types $Pi 0 : tau_0 . tau_1$]
       },
     ),
     Prod(
       $phi, psi$,
       annot: [`poly`],
       {
-        Or[$fa(k, phi)$][]
+        Or[$fa(k, phi)$][Universal quantification over kinds $forall 0 : k . phi$]
+      },
+    ),
+  )
+]
+
+While they play a much more minimal role in the system, we also have kinds (types of types), which are unlike the terms and types are not split into three classes.
+The singular class, `kind`, only describes `sort`s, and notably does _not_ allow kinds to depend on terms.
+
+#definition[
+  The syntax of kinds is as follows
+  #bnf(
+    Prod(
+      $k$,
+      annot: [`kind`],
+      {
+        Or[$kset()$][The kind of all simple types ($ast$)]
+        Or[$karr(sigma, k)$][Kinds of families on $sigma$]
       },
     ),
   )
@@ -185,10 +192,17 @@ Than, contexts are the (possibly empty) list of `ctxi`s.
 
 Note that, while this is not enforced in the syntax, contexts never are of the form $cdot(typi(k), cdot(trmi(tau), Gamma))$ (types always occur before terms) and that in general the outermost terms are the _most_ "recent" terms, and the innermost are the "oldest" terms.
 
-===
 === Indexing terms
 
 #let atrawc = apf[at-raw]
-#let atc = apf[at]
-While indexing names solves problems of $alpha$ equivalence, it requires special treatment of the contexts to ensure that
+#let atc = ap[at]
+#let shiftup(name, ..args) = [$#ap([shift], ..args)_arrow.t^name$]
+While indexing names solves problems of $alpha$ equivalence, it requires special treatment of the contexts to ensure that names remain well scoped and correctly scoped accross definitions and usages. 
+Firstly, we note that the name of a term in context at position $n$, when referencing a name $m$, is referencing that name relative to its position in the context. 
+That is, while $1$ _normally_ refers to the second name in context (zero refering to the first), $1$ in the second context item refers to the second context item from that (the fourth context item).
+
+We thus need to define the shift up judgement, which allows us to shift various classes up by one 
+
+$shiftup("type", x)$
+
 

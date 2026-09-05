@@ -1,0 +1,47 @@
+--- NuITP session for SELF-CHECK. From maude/ :
+---
+---   cat thm/saved.maude - | maude -no-banner -allow-files thm/itp.maude
+---
+--- -allow-files is what lets NuITP's save/tex/html reach the disk; without it
+--- every file command answers "File operations disabled." NuITP's own `load`
+--- resolves a relative path against NuITP.maude's directory, not the shell's,
+--- so thm/saved.maude is fed on stdin instead. That path skips blank lines but
+--- NOT `#` ones, which is why saved.maude carries no header comment.
+---
+--- A genset alternative whose constructor is mixfix with a `.` in it --
+--- lambda_._, functor_._, pi_._, forall_._ -- has to be PARENTHESISED:
+--- NuITP's own parser takes the first `.` as the command terminator, so the
+--- alternative and everything after it in that genset go missing and the whole
+--- command answers "Error parsing command".
+---
+--- `load NuITP` has to come LAST. NuITP.maude ends in `erew in NuITP : init .`,
+--- so the prover loop starts while that file is still being read and nothing
+--- after it here runs until the loop exits -- with it first, SELF-ITP is never
+--- declared. The loop's only input is stdin, and on an exhausted one it spins
+--- on EOF rather than exiting, so `quit .` is not a batch fix: this file still
+--- cannot go into a path that redirects from /dev/null.
+sload ../self.maude
+
+--- The theorem module, and the one place for lemmas that belong to the proof
+--- rather than to the checker. Empty is fine: `set module` goes through
+--- extModule, which is upModule(_, true), so the include is flattened in whole.
+fmod SELF-ITP is
+    inc SELF-CHECK .
+    op only-terms : Ctx -> Bool .
+    eq only-terms(nil) = true .
+    eq only-terms((term(T:Type) dot C:Ctx)) = only-terms(C:Ctx) .
+    eq only-terms((type(K:Kind) dot C:Ctx)) = false .
+    op types-before-terms : Ctx -> Bool .
+    eq types-before-terms(nil) = true .
+    eq types-before-terms((type(K:Kind) dot C:Ctx)) = types-before-terms(C:Ctx) .
+    eq types-before-terms((term(T:Type) dot C:Ctx)) = only-terms(C:Ctx) .
+    
+endfm
+
+load ./NuITP.maude
+
+erew in NuITP : init .
+--- Reached the moment NuITP's `q` collapses its object and the erew returns.
+--- Without it Maude keeps reading the same stdin at its own prompt, so quitting
+--- the prover leaves a second one to quit by hand.
+quit .
