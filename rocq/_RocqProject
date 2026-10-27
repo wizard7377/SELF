@@ -1,2 +1,7 @@
 -Q src LF
-src/Syntax.v
+src/Syn.v
+src/Cls.v
+src/Fn.v
+src/Cx.v
+src/Core.v
+src/Thm.v
