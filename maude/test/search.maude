@@ -2,21 +2,27 @@ sload ../self.maude
 sload ./defs.maude
 
 --- Backward search: SELF-SOLVE's rules and the SELF-SEARCH strategies that
---- bound them. Standalone: maude -no-banner test/search.maude -- 30 reduce,
---- 9 srewrite, 7 dsrewrite, 1 search, 2 No solution, 0 false; stderr per
---- test/elab.maude. Count d?srew on both halves or the deepening rows go
---- absent unnoticed. Bounds are Nat decimals, never s^n(z) -- the strategies
---- count in Nat, the object language in Name.
+--- bound them. Standalone: maude -no-banner test/search.maude -- 2 No
+--- solution, 0 false; stderr per test/elab.maude. Count d?srew on both halves
+--- or the deepening rows go absent unnoticed. Bounds are Nat decimals, never
+--- s^n(z) -- the strategies count in Nat, the object language in Name.
 ---
 --- Two blocks, one select each: SELF-TEST-SEARCH over the nat signature, then
 --- SELF-TEST-SEARCH2 over the lambda calculus one. A row in the wrong block
---- does not fail, it fails to PARSE -- band under the nat select is a bad
---- token -- so it is skipped and only the count pairs above see it.
+--- still reads -- << >> takes any name -- but names entries the other sig
+--- lacks, so it sticks: a result-open-bracket line, not a false one.
 ---
---- BOTH No solution ARE GREEN, and this is their one home: the short-bound
+--- BOTH No solution ARE GREEN, and this is their one home: the short-bound nat
 --- row, which shows that a short bound and an unprovable goal report the same
---- thing, and the SELF-TEST-SEARCH2 row at the foot, whose goal does elaborate
---- -- test/elab.maude's ok? row pins that -- so there it is the bound.
+--- thing, and the short-bound ite row at the foot, whose goal does elaborate --
+--- test/elab.maude's ok? row pins that -- and is provable, so there it is the
+--- bound as well. Both NAME a bound, and an assertion of No solution has to:
+--- search and searchi never report it. The foot row's own comment says more.
+---
+--- The lambda-calculus block then ends with a section of goals that BIND:
+--- each row there is a red companion naming a proof by hand, then a bare
+--- search row on the same goal. What may be added to it, and what may not,
+--- is that section's own header.
 
 select SELF-TEST-SEARCH .
 
@@ -26,26 +32,36 @@ select SELF-TEST-SEARCH .
 --- Atomic: the family index and nothing else.
 red matches(typ z, typ z) == true .
 red matches(typ z, typ s(z)) == false .
---- A spec spine is walked, its ARGUMENTS never consulted; arities must agree.
-red matches(typ z spec trm z, typ z spec trm s(z)) == true .
+--- A spec spine is walked argument by argument. Two RIGID heads must be the
+--- SAME head -- the first two rows differ in nothing else -- and the arities
+--- must agree, which is the third.
+red matches(typ z spec trm z, typ z spec trm z) == true .
+red matches(typ z spec trm z, typ z spec trm s(z)) == false .
 red matches(typ z spec trm z, typ z) == false .
---- Crossing a pi shifts the GOAL. Drop the shift and these two swap, and no
---- candidate that takes an argument is ever offered.
+--- Crossing a pi shifts the GOAL, carried as matches-at's depth. Drop the depth
+--- and these two swap, and no candidate that takes an argument is ever offered.
 red matches(typ z, pi typ z . typ s(z)) == true .
 red matches(typ z, pi typ z . typ z) == false .
+--- A candidate argument that is one of the candidate's OWN pi's is flexible --
+--- with-partial may still make it anything -- so the head check is skipped
+--- there and the family alone decides. trm z under one pi is that binder.
+red matches(typ z spec trm z, pi typ z . typ s(z) spec trm z) == true .
 
---- The same quadrants on ctxOf(sig)'s entries: adds at 0 and add0 at 1 end in
---- the add family, succ at 3 does not, and neither add rule fits a nat goal.
+--- The same quadrants on ctxOf(sig)'s entries. adds at 0 and add0 at 1 both end
+--- in the add family, but add0 concludes add X 0 X, whose second argument is
+--- rigidly 0 against this goal's s 0 -- so the spine cuts it, and rightly:
+--- add0 cannot prove 1 + 1 is 2. succ at 3 is another family, and neither add
+--- rule fits a nat goal.
 red matches(goal-1-1-2, ctxOf(sig) term-at z) == true .
-red matches(goal-1-1-2, ctxOf(sig) term-at s(z)) == true .
+red matches(goal-1-1-2, ctxOf(sig) term-at s(z)) == false .
 red matches(goal-1-1-2, ctxOf(sig) term-at s^3(z)) == false .
 red matches(typ s^5(z), ctxOf(sig) term-at z) == false .
 red matches(typ s^5(z), ctxOf(sig) term-at s^4(z)) == true .
 
 --- index-there's guard is head-index(S) > N, and _>_ is partial at equality, so
 --- N > N sticks rather than reducing to false -- that is what stops the walk.
---- The bound is exact: goal-1-1-2's family is 2, and adds at 0 and add0 at 1
---- are precisely the entries the rows above accept, out of ctxOf(sig)'s six.
+--- The bound is exact: goal-1-1-2's family is 2, so the walk offers 0 and 1 out
+--- of ctxOf(sig)'s six, and the spine check above then keeps only adds at 0.
 red head-index(goal-1-1-2) == s^2(z) .
 red head-index(typ s^5(z)) == s^5(z) .
 --- #[ ] no longer bounds anything -- these two are what pin the six the
@@ -57,16 +73,35 @@ red (s^5(z) > s^6(z)) == false .
 --- and the stick itself, doubly negated because the inner test is not a Bool.
 red ((s^2(z) > s^2(z)) == false) == false .
 
+--- spine-known, the other half of matches: that asks whether a candidate can
+--- close, this asks which argument the goal already fixes. J is the index the
+--- outermost pi has in the conclusion, which is pi-depth - 1 -- hence the row.
+--- with-known is what drops the bounds below from 7 and 9 to 6.
+red pi-depth(pi typ z . pi typ z . typ z) == s^2(z) .
+red spine-known(z, typ z spec trm z, typ z spec trm s^3(z)) == trm s^3(z) .
+red spine-known(z, typ z spec (trm s^9(z) app trm z),
+                   typ z spec (trm s^9(z) app trm s^3(z))) == trm s^3(z) .
+--- Only J is determined; any other index is ambient and fixes nothing, so this
+--- sticks rather than answering. Doubly negated: the inner term is not an Expr.
+red (spine-known(z, typ z spec trm s(z), typ z spec trm s^3(z)) == trm s^3(z)) == false .
+--- J in HEAD position is higher order and head-known deliberately has no trm
+--- clause: matching (trm z) app trm s(z) against trm s^3(z) app trm s^4(z)
+--- would hand back trm s^3(z) without ever checking the arguments. Give
+--- head-known that clause and this row goes red -- and with-known stops being
+--- exact, which is what SELF-SEARCH's ? commits on.
+red (spine-known(z, typ z spec (trm z app trm s(z)),
+                    typ z spec (trm s^3(z) app trm s^4(z))) == trm s^3(z)) == false .
+
 --- The checker on both shapes the search hands back: solve-raw answers in the
 --- context, solve answers already embedded, hence is-of-raw at ctxOf(sig)
 --- against is-of-raw at nil. Third row is that proof against a goal it fails.
-red is-of-raw(nil, trm z embed ctxOf(tiny), elabIn(tiny, 'nat) given ctxOf(tiny)) == true .
+red is-of-raw(nil, trm z embed ctxOf(tiny), elabIn(tiny, << nat >>) given ctxOf(tiny)) == true .
 red is-of-raw(nil, prf-1-1-2 embed ctxOf(sig), goal-1-1-2 given ctxOf(sig)) == true .
 red is-of-raw(nil, prf-1-1-2 embed ctxOf(sig),
               elabIn(sig, prop 1 + 1 is 3) given ctxOf(sig)) == false .
 --- is-of re-embeds an embedded term and sticks at kind level: not false, not a
 --- Bool. Use is-of-raw at nil on a _solve_ answer.
-red (is-of(ctxOf(tiny), trm z embed ctxOf(tiny), elabIn(tiny, 'nat)) == true) == false .
+red (is-of(ctxOf(tiny), trm z embed ctxOf(tiny), elabIn(tiny, << nat >>)) == true) == false .
 
 --- The srew rows ASSERT: the s.t. equality reduces both sides against
 --- test/defs.maude's hand-written term, so a wrong proof reports No solution
@@ -75,25 +110,24 @@ red (is-of(ctxOf(tiny), trm z embed ctxOf(tiny), elabIn(tiny, 'nat)) == true) ==
 
 --- Atomic baseline: goal already a Sort, bound 1 is what with-final costs. Green
 --- under every strategy bug below, so it is what says the index walk is intact.
-srew [1] ctxOf(tiny) solve elabIn(tiny, 'nat)
+srew [1] ctxOf(tiny) solve elabIn(tiny, << nat >>)
     using (search-type(1) ; match H:Head s.t. H:Head == trm z) .
 
-set profile on .
-set clear profile off .
-set show breakdown on .
-set trace builtin off .
---- Raw surface entry, end to end. Bound 7 is exact -- adds' four arguments, the
---- fourth an add0 proof over a numeral, one per nesting -- as the 6 row pins.
+--- Raw surface entry, end to end. Bound 6 is exact -- adds' four arguments and
+--- with-final are five, and the fourth argument is an add0 proof that needs two
+--- of the bound still standing when it is reached -- as the 5 row pins. It was
+--- 7 before with-known: the other three arguments are numerals the goal already
+--- names, and with-partial had to bound their own proofs out of the same R.
 srew [1] sig solve-raw prop 1 + 1 is 2
-    using (search-type(7) ; match F:Expr s.t. F:Expr == prf-1-1-2) .
+    using (search-type(6) ; match F:Expr s.t. F:Expr == prf-1-1-2) .
 
 --- What _solve_ adds is the round trip: _given_ turns each context entry into a
 --- pi or forall and intro ! peels all six back, so the answer is EMBEDDED.
 srew [1] sig solve prop 1 + 1 is 2
-    using (search-type(7) ; match F:Expr s.t. F:Expr == (prf-1-1-2 embed ctxOf(sig))) .
+    using (search-type(6) ; match F:Expr s.t. F:Expr == (prf-1-1-2 embed ctxOf(sig))) .
 
 --- One step short, and character for character what an unprovable goal reports.
-srew [1] sig solve-raw prop 1 + 1 is 2 using search-type(6) .
+srew [1] sig solve-raw prop 1 + 1 is 2 using search-type(5) .
 
 --- A second goal with bound to spare, so the rows above cannot all be passing
 --- on one exactly-tuned number.
@@ -103,35 +137,42 @@ srew [1] sig solve-raw prop 2 + 1 is 3
 --- SELF-SOLVE unstrategised: rule-defined, so search and not red, and the one
 --- row naming no SELF-SEARCH label -- with that module unparsed every sd row
 --- above goes absent, and an absent row cannot go red. tiny finishes unbounded.
-search [1] tiny solve-raw 'nat =>+ F:Expr .
+search [1] tiny solve-raw << nat >> =>+ F:Expr .
 
 --- searchi(0) guesses no depth and never fails, so it does not terminate on an
---- unprovable goal, and every level re-runs the shallower ones: 0 + 2 is 2
---- costs 63M rewrites and 50s here against 68K bounded, since matches prunes on
---- the family alone. Keep new deepening rows this cheap. dsrew, not srew: srew
---- is fair over solutions and pays for it even at [1]; same first solution, as
---- the bounded 1 + 1 row pins.
+--- unprovable goal, and every level re-runs the shallower ones. That used to be
+--- the whole cost of this block -- 0 + 2 is 2 alone was 63M rewrites and 50s
+--- when matches pruned on the family alone -- and with-known has taken it to
+--- 6.7K, so the levels below the answer are no longer what these rows measure.
+--- Keep new deepening rows this cheap. dsrew, not srew: srew is fair over
+--- solutions and pays for it even at [1]; same first solution, as the bounded
+--- 1 + 1 row pins.
 
 dsrew [1] sig solve-raw prop 1 + 1 is 2 using searchi(0) .
 dsrew [1] sig solve prop 2 + 0 is 2 using searchi(0) .
 dsrew [1] sig solve prop 0 + 1 is 1 using searchi(0) .
 dsrew [1] sig solve prop 2 + 0 is 2 using search .
 dsrew [1] sig solve prop 2 + 1 is 3 using search .
+dsrew [1] sig solve prop 2 + 2 is 4 using search .
+dsrew [1] sig solve prop 4 + 4 is 8 using search .
 
 select SELF-TEST-SEARCH2 .
 
 --- The lambda calculus signature. Its goals are applied type FAMILIES: the
---- annotation ('term 'expr) elaborates to typ s^27(z) spec trm s^29(z), so
+--- annotation term expr elaborates to typ s^27(z) spec trm s^29(z), so
 --- every goal below is a spec spine two arguments deep where the nat sig gives
 --- a flat typ N. 31 entries against nat's six, and the bound is what binds
 --- here -- the walk is wider and every candidate that matches costs a
 --- with-partial subtree.
 red #[ ctxOf(sig) ] == s^31(z) .
 red head-index(goal-of-true) == s^23(z) .
---- 'of at 23 bounds the walk; 'of-true at 9 and 'of-mp at 17 sit inside it and
---- both end in the 'of family, 'steps-refl at 3 does not.
+--- of at 23 bounds the walk. of-true at 9 and of-mp at 17 sit inside it and
+--- both end in the of family, but of-mp concludes app F X <:> Q, whose
+--- first argument is rigidly app-headed against this goal's true -- the
+--- biggest single cut the filter makes here, since it takes modus ponens off
+--- every atomic goal. steps-refl at 3 is another family.
 red matches(goal-of-true, ctxOf(sig) term-at s^9(z)) == true .
-red matches(goal-of-true, ctxOf(sig) term-at s^17(z)) == true .
+red matches(goal-of-true, ctxOf(sig) term-at s^17(z)) == false .
 red matches(goal-of-true, ctxOf(sig) term-at s^3(z)) == false .
 --- The family's OWN entry at 23 is a type entry, so term-at sticks there and
 --- matches is not a Bool at all -- which is why head-index's bound costs
@@ -145,27 +186,250 @@ red is-of-raw(ctxOf(sig), prf-beta, goal-beta) .
 --- One row per bound the search actually needs: an atom at 1, one argument at
 --- 2, and at 3 a HIGHER-ORDER argument -- 'step1-beta's f is a pi, so intro
 --- fires inside with-partial and the answer comes back carrying a lambda.
-srew [1] sig solve-raw ('of 'true 'bool)
+srew [1] sig solve-raw << of true bool >>
     using (search-type(1) ; match H:Head s.t. H:Head == prf-of-true) .
-srew [1] sig solve-raw ('steps 'true 'true)
+srew [1] sig solve-raw << steps true true >>
     using (search-type(2) ; match H:Head s.t. H:Head == prf-refl-true) .
-srew [1] sig solve-raw ('step1 beta 'true)
+srew [1] sig solve-raw << step1 beta true >>
     using (search-type(3) ; match H:Head s.t. H:Head == prf-beta) .
 
 --- and the embedded shape, as the nat pair does: 31 binders for intro ! to peel.
-srew [1] sig solve ('of 'true 'bool)
+srew [1] sig solve << of true bool >>
     using (search-type(1) ; match F:Expr s.t. F:Expr == (prf-of-true embed ctxOf(sig))) .
 
-dsrew [1] sig solve ('of 'true 'bool) using search .
-show profile .
-dsrew [1] sig solve ('of ('ite 'true 'true 'false) 'bool) using search .
+dsrew [1] sig solve << of true bool >> using search .
 
---- LAST, and the second of the two No solution rows. The goal elaborates and
---- is provable, but not at a bound this suite can afford: 'equiv-lift takes
---- three arguments, the steps proof under it five, the step1 under that four,
---- each searched one bound lower than its parent, so the proof sits in the low
---- teens. Cost is roughly tenfold per bound -- 2 is 56ms, 3 is 0.6s, 4 is 21s
---- -- which is also why this is the one deepening-shaped row that names a
---- bound: searchi never fails, so here it would never return.
-show profile .
---- dsrew [1] sig solve-raw ('equiv (band('true, 'false)) 'false) using search-type(2) .
+--- ---------------------------------------------------------------------------
+--- Goals that BIND, closed by search rather than at a named bound. Every row is
+--- a pair: a red row naming the proof by hand, then the search row on the same
+--- goal. The red row is the half that can go red -- a search row prints
+--- Solution 1 or does not return, and dsrew's first-solution cutoff does not
+--- save it -- so it is what says the goal is still provable, and by what.
+---
+--- Two constraints on anything added here, and this is their one home.
+---
+--- A goal must close at a bound search REACHES -- 1, 2, 4, 8 -- through a
+--- candidate the index walk meets before of-eq at 14. of-eq's conclusion
+--- leaves its first argument undetermined, so with-partial generates
+--- inhabitants there and level 8 is unaffordable. Everything past it in the
+--- walk -- of-gen at 15, of-abs at 16, of-mp at 17 -- is therefore reachable
+--- only for a goal closing by bound 4: typing idf at bool ->? bool wants 5,
+--- and under search it does not return at all. The generic of-mp rule and the
+--- polymorphic identity through of-gen are out for that reason, not for want
+--- of a proof.
+---
+--- A goal must not pass a pi-bound FUNCTION variable as an argument. nf
+--- eta-expands names bound by [ ] only, through elongate; a name bound by { }
+--- is not. So a goal stating step1 of lam F applied to X, under a binder
+--- { F :: (term expr --> term expr) }, elaborates to a non-canonical
+--- type: the search still closes it and hands back a proof is-of-raw REJECTS,
+--- which is a green-looking Solution 1 over an answer the checker refuses.
+--- Written eta-long, as lam ([ C :: term expr ] F C), it is a different
+--- core type and it typechecks -- that is what the two higher-order rows below
+--- use.
+
+--- The goal's own binders, and nothing else: intro peels them and the proof is
+--- one of the hypotheses it just pushed. The second is the only goal under
+--- test/ whose OWN binder is a kind, so it is the one row where intro-kind
+--- fires on something other than a _given_ context entry.
+red sig has << [ A :: term type ] [ X :: term expr ] [ H :: X <:> A ] H >>
+          ? << { A :: term type } { X :: term expr } (X <:> A) --> (X <:> A) >> .
+dsrew [1] sig solve << { A :: term type } { X :: term expr } (X <:> A) --> (X <:> A) >>
+    using search .
+red sig has << [ Q :: (term expr ==> set) ] [ X :: term expr ] [ H :: Q X ] H >>
+          ? << { Q :: (term expr ==> set) } { X :: term expr } (Q X) --> (Q X) >> .
+dsrew [1] sig solve << { Q :: (term expr ==> set) } { X :: term expr } (Q X) --> (Q X) >>
+    using search .
+
+--- Instantiating a bound hypothesis: with-known reads the argument off the
+--- goal, an object-level lambda in the first, a proof beside a term in the
+--- second, three arguments at once in the third.
+red sig has << [ P :: (term expr ==> set) ] [ H :: ({ X :: term expr } (P X)) ]
+               H (lam ([ Y :: term expr ] Y)) >>
+          ? << { P :: (term expr ==> set) } ({ X :: term expr } (P X))
+               --> (P (lam ([ Y :: term expr ] Y))) >> .
+dsrew [1] sig solve << { P :: (term expr ==> set) } ({ X :: term expr } (P X))
+                       --> (P (lam ([ Y :: term expr ] Y))) >>
+    using search .
+red sig has << [ P :: (term expr ==> set) ]
+             [ H :: ({ X :: term expr } (P X) --> (P (ite X true false))) ]
+             [ K :: P true ] H true K >>
+          ? << { P :: (term expr ==> set) }
+               ({ X :: term expr } (P X) --> (P (ite X true false)))
+               --> (P true) --> (P (ite true true false)) >> .
+dsrew [1] sig solve << { P :: (term expr ==> set) }
+                       ({ X :: term expr } (P X) --> (P (ite X true false)))
+                       --> (P true) --> (P (ite true true false)) >>
+    using search .
+red sig has << [ P :: (term expr ==> set) ]
+             [ H :: ({ Y :: term expr } { Z :: term expr } { W :: term expr }
+                        (P (ite Y Z W))) ]
+             H true false true >>
+          ? << { P :: (term expr ==> set) }
+               ({ Y :: term expr } { Z :: term expr } { W :: term expr }
+                      (P (ite Y Z W)))
+               --> (P (ite true false true)) >> .
+dsrew [1] sig solve << { P :: (term expr ==> set) }
+                       ({ Y :: term expr } { Z :: term expr } { W :: term expr }
+                              (P (ite Y Z W)))
+                       --> (P (ite true false true)) >>
+    using search .
+
+--- step1-beta, where the contractum is hereditarily substituted rather than
+--- read off the goal: into an ite, into a lambda whose body is a nested
+--- application, and four applications deep.
+red sig has << step1-beta ([ X :: term expr ] ite X false true) true >>
+          ? << step1 (notf @ true) (ite true false true) >> .
+dsrew [1] sig solve << step1 (notf @ true) (ite true false true) >>
+    using search .
+red sig has << step1-beta ([ F :: term expr ] lam ([ X :: term expr ] F @ (F @ X))) idf >>
+          ? << step1 (twice @ idf) (lam ([ X :: term expr ] idf @ (idf @ X))) >> .
+dsrew [1] sig solve << step1 (twice @ idf) (lam ([ X :: term expr ] idf @ (idf @ X))) >>
+    using search .
+red sig has << step1-beta ([ F :: term expr ]
+                            lam ([ X :: term expr ] F @ (F @ (F @ (F @ X))))) idf >>
+          ? << step1 ((lam ([ F :: term expr ]
+                              lam ([ X :: term expr ] F @ (F @ (F @ (F @ X)))))) @ idf)
+                    (lam ([ X :: term expr ] idf @ (idf @ (idf @ (idf @ X))))) >> .
+dsrew [1] sig solve << step1 ((lam ([ F :: term expr ]
+                                      lam ([ X :: term expr ] F @ (F @ (F @ (F @ X)))))) @ idf)
+                            (lam ([ X :: term expr ] idf @ (idf @ (idf @ (idf @ X))))) >>
+    using search .
+
+--- The reduction relation itself, under the goal's own binders: an atom at a
+--- compound term, then two rules chained, then each of steps-trans and
+--- step1-then re-derived as a SELF-level implication.
+red sig has << [ X :: term expr ] steps-refl (idf @ X) >>
+          ? << { X :: term expr } (steps (idf @ X) (idf @ X)) >> .
+dsrew [1] sig solve << { X :: term expr } (steps (idf @ X) (idf @ X)) >>
+    using search .
+red sig has << [ X :: term expr ] [ Y :: term expr ] [ H :: steps X Y ]
+               equiv-sym X Y (equiv-lift X Y H) >>
+          ? << { X Y :: term expr } (steps X Y) --> (equiv Y X) >> .
+dsrew [1] sig solve << { X Y :: term expr } (steps X Y) --> (equiv Y X) >>
+    using search .
+red sig has << [ X :: term expr ] [ Y :: term expr ] [ Z :: term expr ]
+               [ H :: step1 X Y ] [ K :: steps Y Z ] steps-trans X Y Z H K >>
+          ? << { X Y Z :: term expr } (step1 X Y) --> (steps Y Z) --> (steps X Z) >> .
+dsrew [1] sig solve << { X Y Z :: term expr } (step1 X Y) --> (steps Y Z) --> (steps X Z) >>
+    using search .
+red sig has << [ C :: term expr ] [ T :: term expr ] [ E :: term expr ]
+               [ H :: steps C true ] step1-then C T E H >>
+          ? << { C T E :: term expr } (steps C true) --> (step1 (ite C T E) T) >> .
+dsrew [1] sig solve << { C T E :: term expr } (steps C true) --> (step1 (ite C T E) T) >>
+    using search .
+
+--- The only row here closing at bound 6: search reaches it by doubling past 4
+--- to 8, and search-type(5) reports No solution. Naming the middle as a binder
+--- is what keeps it affordable -- steps-trans leaves it undetermined in its
+--- conclusion, and generating one instead is what puts steps beta true out of
+--- reach entirely.
+red sig has << [ Y :: term expr ] [ H :: step1 beta Y ] [ K :: steps Y true ]
+               steps-trans beta Y true H K >>
+          ? << { Y :: term expr } (step1 beta Y) --> (steps Y true) --> (steps beta true) >> .
+dsrew [1] sig solve << { Y :: term expr } (step1 beta Y) --> (steps Y true)
+                       --> (steps beta true) >>
+    using search .
+
+--- Higher order, and the eta-long spelling the header's second constraint is
+--- about: a SELF binder over an object-level function, applied to the SELF
+--- binder beside it. The answer is a SELF lambda whose body applies the rule to
+--- both. The second chains steps-trans over that step and a steps-refl.
+red sig has << [ F :: (term expr --> term expr) ] [ X :: term expr ]
+               step1-beta ([ C :: term expr ] F C) X >>
+          ? << { F :: (term expr --> term expr) } { X :: term expr }
+               (step1 ((lam ([ C :: term expr ] F C)) @ X) (F X)) >> .
+dsrew [1] sig solve << { F :: (term expr --> term expr) } { X :: term expr }
+                       (step1 ((lam ([ C :: term expr ] F C)) @ X) (F X)) >>
+    using search .
+red sig has << [ F :: (term expr --> term expr) ] [ X :: term expr ]
+               steps-trans ((lam ([ C :: term expr ] F C)) @ X) (F X) (F X)
+                 (step1-beta ([ C :: term expr ] F C) X) (steps-refl (F X)) >>
+          ? << { F :: (term expr --> term expr) } { X :: term expr }
+               (steps ((lam ([ C :: term expr ] F C)) @ X) (F X)) >> .
+dsrew [1] sig solve << { F :: (term expr --> term expr) } { X :: term expr }
+                       (steps ((lam ([ C :: term expr ] F C)) @ X) (F X)) >>
+    using search .
+
+--- of-gen, the System F half: forall-introduction searched for, once closed
+--- and once discharging a hypothesis from under the type binder. Nothing else
+--- under test/ searches for a fun or a for.
+red sig has << of-gen ([ A :: term type ] true) ([ A :: term type ] bool)
+                     ([ A :: term type ] of-true) >>
+          ? << of (fun ([ A :: term type ] true)) (for ([ A :: term type ] bool)) >> .
+dsrew [1] sig solve << of (fun ([ A :: term type ] true))
+                         (for ([ A :: term type ] bool)) >>
+    using search .
+red sig has << [ X :: term expr ] [ H :: X <:> bool ]
+               of-gen ([ A :: term type ] X) ([ A :: term type ] bool)
+                       ([ A :: term type ] H) >>
+          ? << { X :: term expr } (X <:> bool)
+               --> (of (fun ([ A :: term type ] X)) (for ([ A :: term type ] bool))) >> .
+dsrew [1] sig solve << { X :: term expr } (X <:> bool)
+                       --> (of (fun ([ A :: term type ] X))
+                                (for ([ A :: term type ] bool))) >>
+    using search .
+
+--- Typing under binders: an ite at a bound TYPE variable, then of-eq and
+--- of-ite re-derived as SELF-level implications. The last closes at bound 8,
+--- seven arguments deep, and every one of its hypotheses is a binder the goal
+--- pushed rather than a signature entry. The of-eq goal parenthesises its T
+--- binder for the reason at test/defs.maude's of-eq entry.
+red sig has << [ A :: term type ] [ X :: term expr ] [ H :: X <:> A ]
+               of-ite true X X A of-true H H >>
+          ? << { A :: term type } { X :: term expr } (X <:> A)
+               --> ((ite true X X) <:> A) >> .
+dsrew [1] sig solve << { A :: term type } { X :: term expr } (X <:> A)
+                       --> ((ite true X X) <:> A) >>
+    using search .
+red sig has << [ X :: term expr ] [ Y :: term expr ] [ H :: equiv X Y ]
+               [ T :: term type ] [ K :: X <:> T ] of-eq X Y H T K >>
+          ? << { X Y :: term expr } (equiv X Y) --> ({ T :: term type } (X <:> T)
+               --> (Y <:> T)) >> .
+dsrew [1] sig solve << { X Y :: term expr } (equiv X Y) --> ({ T :: term type } (X <:> T)
+                       --> (Y <:> T)) >>
+    using search .
+red sig has << [ C :: term expr ] [ T :: term expr ] [ E :: term expr ]
+               [ A :: term type ] [ H :: C <:> bool ] [ I :: T <:> A ]
+               [ J :: E <:> A ] of-ite C T E A H I J >>
+          ? << { C T E :: term expr } { A :: term type } (C <:> bool) --> (T <:> A)
+               --> (E <:> A) --> ((ite C T E) <:> A) >> .
+dsrew [1] sig solve << { C T E :: term expr } { A :: term type } (C <:> bool)
+                       --> (T <:> A) --> (E <:> A) --> ((ite C T E) <:> A) >>
+    using search .
+
+--- The slowest row, and it is the CONTEXT that makes it so, not the bound: the
+--- same of-ite at 8, with nine term binders and nine typings to pick three out
+--- of. Cost is the index walk widening, so a row added here grows with the
+--- goal's binders and not only with its depth.
+red sig has << [ A :: term expr ] [ B :: term expr ] [ C :: term expr ]
+             [ D :: term expr ] [ E :: term expr ] [ F :: term expr ]
+             [ G :: term expr ] [ H :: term expr ] [ I :: term expr ]
+             [ P :: A <:> bool ] [ Q :: B <:> bool ] [ R :: C <:> bool ]
+             [ S :: D <:> bool ] [ T :: E <:> bool ] [ U :: F <:> bool ]
+             [ V :: G <:> bool ] [ W :: H <:> bool ] [ Y :: I <:> bool ]
+             of-ite A E I bool P T Y >>
+          ? << { A B C D E F G H I :: term expr } (A <:> bool) --> (B <:> bool)
+               --> (C <:> bool) --> (D <:> bool) --> (E <:> bool) --> (F <:> bool)
+               --> (G <:> bool) --> (H <:> bool) --> (I <:> bool)
+               --> ((ite A E I) <:> bool) >> .
+dsrew [1] sig solve << { A B C D E F G H I :: term expr } (A <:> bool) --> (B <:> bool)
+                       --> (C <:> bool) --> (D <:> bool) --> (E <:> bool) --> (F <:> bool)
+                       --> (G <:> bool) --> (H <:> bool) --> (I <:> bool)
+                       --> ((ite A E I) <:> bool) >>
+    using search .
+
+--- LAST, and a pair. The goal elaborates -- test/elab.maude's ok? row pins
+--- that -- and is provable, but not at 3: of-ite takes SEVEN arguments and
+--- search-with(0) is fail, so applying k of them wants bound k + 1 and the
+--- proof first appears at 8. with-known supplies four of the seven but still
+--- charges one each, so it moves the cost and not the bound. That is the second
+--- No solution, reporting the bound exactly as the short-bound nat row does.
+---
+--- The row under it closes the same goal only because search DOUBLES: it
+--- reaches 8 without ever paying for 6 or 7, which close nothing and cost more
+--- than the rest of the suite together. search.maude's searchd is the note.
+--- A goal genuinely out of reach still must not be handed search or searchi --
+--- neither ever fails, so instead of going red the row hangs the whole file.
+dsrew [1] sig solve << of (ite true true false) bool >> using search-type(3) .
+dsrew [1] sig solve << of (ite true true false) bool >> using search .

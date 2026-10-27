@@ -1,0 +1,46 @@
+%scope name %{
+
+    %sort name %.
+
+    The sort of names represented as natural numbers
+    %sort + name name name %.
+    Addition of names
+    %sort > name name
+    %sort = name name
+    %sort shift {cutoff name} name name name %.
+    Shifting of names (> cutoff)
+
+
+    %term zero name %.
+    %term succ %pi name %-> name %.
+
+    %mode name
+    %worlds () name
+
+    %term +/zero {N name} + zero N N %.
+    %term +/succ {(M N N') name} %if + M N N' %-> + (succ M) N (succ N') %.
+    %worlds () (+ _ _ _) %.
+    %mode + %in %in %out %.
+    %total N' (+ N' _ _) %.
+
+    %term >/zero {M name} > (succ M) zero %.
+    %term >/succ {(M N) name} %if > M N %-> > (succ M) (succ N) %.
+    %term =/zero = zero zero
+    %term =/succ {N name} = N N
+
+    %mode > %in %in
+    %worlds () (> _ _)
+    %terminates [M N] (> M N)
+    %mode = %in %in
+    %worlds () (= _ _)
+    %terminates [M N] (= M N)
+
+
+
+    %term shift/gt {(C M N N') name} %if > N C %-> + M N N' %-> shift C M N N' %.
+    %term shift/eq {(M N N') name} %if + M N N' %-> shift N M N N' %.
+    %term shift/lt {(C M N) name} %if > C N %-> shift C M N N %.
+    %mode shift %in %in %in %out
+    %worlds () (shift _ _ _ _)
+    %terminates [C M N] (shift C M N _)
+%}

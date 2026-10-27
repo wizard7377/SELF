@@ -1,0 +1,53 @@
+
+omod ELAB-SYNTAX is
+    sort
+        --- Free variables (lowercase)
+        FreeId
+        --- Bound variables (uppercase)
+        BoundId
+        --- Operator variables (non-alphanumeric)
+        OpId
+        --- Any variable 
+        Idx .
+    subsort FreeId BoundId OpId < Idx .
+    sort BoundId1 .
+    subsort BoundId < BoundId1 .
+    op __ : BoundId BoundId1 -> BoundId1 .
+    sort Term .
+    --- A term
+
+    sort Defn Decl Data Vars Stmt .
+    subsorts Defn Decl Data Vars < Stmt .
+    sort Stmts .
+    subsort Stmt < Stmts .
+    op __ : Stmt Stmts -> Stmts .
+
+    op _:=_ : FreeId Term -> Defn .
+    op _::_ : FreeId Term -> Decl .
+    op _of_ : FreeId Term -> Data .
+    op _is_ : BoundId Term -> Vars .
+    
+    sort TermCls TypeCls KindCls Cls .
+    subsorts TermCls TypeCls KindCls < Cls .
+
+    op ref_ : Idx -> Term .
+    op _ _ _ : Term OpId Term -> Term .
+    op {_:_}_ : BoundId1 Term Term -> Term .
+    op {_}_ : BoundId1 Term -> Term .
+    op _-->_ : Term Term -> Term .
+    op [_:_]_ : BoundId1 Term Term -> Term .
+    op __ : Term Term -> Term .
+    op ast : -> Term .
+
+    class Elab | state : Stmts .
+
+--- Yield a list of stmts such that the following is true
+--- Every free variable occurence of the term in the state is included
+--- In each subdecls, this is done recursivly.
+--- That is, if there is a decl `transp :: {X Y T : term} X in T --> X == Y --> Y in T`, then whenever `in` is mentioned we also should bring `==` into scope
+   
+    msg apropros : Oid Term -> Stmts . 
+
+
+    
+endom

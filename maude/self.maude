@@ -13,10 +13,8 @@ fmod SELF-NAME is
     eq [minus-succ] : s(N:Name) - s(M:Name) = N:Name - M:Name . 
 
 
-    --- bump(Amount, Cutoff, Index): raise a free index, leave a bound one.
-    --- The one home for that rule -- the shift-* family below and util.maude's
-    --- lft both call it. bump-under leans on _+_ being assoc comm, which is
-    --- what reduces M + s(P) to s(M + P) for a variable M.
+    --- bump(Amount, Cutoff, Index)
+    --- If `Index > Cutoff`, then return `Amount + Index`, otherwise, return index unchaged 
     op bump : Name Name Name -> Name .
     eq [bump-free] : bump(M:Name, z, P:Name) = M:Name + P:Name .
     eq [bump-bound] : bump(M:Name, s(N:Name), z) = z .
@@ -184,12 +182,12 @@ fmod SELF-LANG is
     op _over_ : Arity Arity -> Arity [ctor gather (e E) format (d n++i n-- d)] .
 
     --- Is P inside the monomorphic fragment -- no forall anywhere down its
-    --- binder spine? solve-poly-pi's guard, and the only thing that keeps the
-    --- interleaved telescope _given_ builds off solve-mono, which has no functor
+    --- binder spine? solve-pi's guard, and the only thing that keeps the
+    --- interleaved telescope _given_ builds off solve, which has no functor
     --- clause. STRUCTURAL, and it has to be: this was
     ---     ceq mono?(P) = true if P : Type
     --- over a Poly, and once Poly merged into Type that test is vacuous -- every
-    --- Type is a Type, so mono? was constant true, solve-poly-pi never fired and
+    --- Type is a Type, so mono? was constant true, solve-pi never fired and
     --- every _has_?_ row went false through is-of's embedded conjunct.
     op mono? : Type -> Bool .
     eq [mono?-forall] : mono?(forall K . P) = false .
@@ -443,69 +441,39 @@ fmod SELF-CORE is
     vars G : Ctx .
     vars I : Ctxi .
 
-    op arity-infer : Ctx Expr ~> Arity .
-
-    eq [arity-infer-lambda] : arity-infer(G, lambda T . X) = erase(T) over arity-infer((term(T) dot G), X) .
-    eq [arity-infer-functor] : arity-infer(G, functor K . F) = arity-infer((type(K) dot G), F) .
-    eq [arity-infer-trm] : arity-infer(G, trm N) = erase(G term-at N) .
-    ceq [arity-infer-app] : arity-infer(G, H app X) = C:Arity
-      if A:Arity := arity-infer(G, X)
-        /\ B:Arity over C:Arity := arity-infer(G, H) 
-        /\ A:Arity = B:Arity .
-    --- memo, and load-bearing for performance rather than a tidy-up: searchi
-    --- re-runs every shallower bound, so the table answers the whole restart.
-    --- A residual search can never reach the table: solve-type, solve-sort and
-    --- solve-with are all ~>, so an unfinished one stays at KIND level and no
-    --- H:Head or X:Expr variable matches it -- the same partiality search.maude
-    --- relies on. search-with(0) is fail, not a half-built answer.
-    --- memo on check buys nothing on top of this: _at_ already covers it, since
-    --- check-typ is a thin wrapper over type-at.
     op infer : Ctx Head ~> Type [memo] .
     
     op check : Ctx Type ~> Kind .
     eq [check-typ] : check(G, typ N) = G type-at N .
     ceq [check-spec] : check(G, S spec E) = K 
         if T arr K := check(G, S)
-        /\ solve-mono(G, E, T) .
-    op solve-mono : Ctx Expr Type -> Bool . --- MONOMORPHIC
-    op solve-poly : Ctx Expr Type -> Bool . --- POLYMORPHIC 
+        /\ mono?(T)
+        /\ solve(G, E, T) .
+    op solve : Ctx Expr Type -> Bool . --- POLYMORPHIC 
     
     eq [infer-trm] : infer(G, trm N) = (G term-at N) .
     --- If a named term, then
     ceq [infer-app] : infer(G, H app X) = V
         if pi T . U := infer(G, H)
-        /\ true = solve-mono(G, X, T)
+        /\ mono?(T)
+        /\ true = solve(G, X, T)
         /\ V := hsub-type(z, erase(T), X, U)
         .
 
-    eq [solve-mono-lambda] : solve-mono(G, lambda T . X, pi T . U) = solve-mono((term(T) dot G), X, U) .
-    ceq [solve-mono-head] : solve-mono(G, X, T) = true if X : Head /\ T : Sort /\ set = check(G, T) /\ infer(G, X) = T .
-    eq [solve-poly-functor] : solve-poly(G, functor K . F, forall K . P) = solve-poly((type(K) dot G), F, P) . 
-    --- The pi half of solve-poly-functor, and there for the same reason: an
-    --- interleaved telescope puts a forall under a pi, which solve-mono cannot
-    --- take. Guarded, so an all-mono pi still goes to solve-mono-lambda through
-    --- the owise below -- unguarded this clause takes those too, and both give
-    --- the same answer, but solve-mono-lambda then has no caller left.
-    ceq [solve-poly-pi] : solve-poly(G, lambda T . X, pi T . P) = solve-poly((term(T) dot G), X, P)
-        if mono?(P) = false .
-    eq [solve-poly-expr] : solve-poly(G, F, P) = solve-mono(G, F, P) [owise] .
-    eq [solve-mono-owise] : solve-mono(G, X, T) = false [owise] .
-    eq [solve-poly-owise] : solve-poly(G, F, P) = false [owise] .
+    eq [solve-lambda] : solve(G, lambda T . X, pi T . U) = solve((term(T) dot G), X, U) .
+    ceq [solve-head] : solve(G, X, T) = true if X : Head /\ T : Sort /\ set = check(G, T) /\ infer(G, X) = T .
+    eq [solve-functor] : solve(G, functor K . F, forall K . P) = solve((type(K) dot G), F, P) . 
+    eq [solve-owise] : solve(G, X, T) = false [owise] .
 endfm
 
 fmod SELF-CHECK is
     pr SELF-CORE .
 
     op is-of-raw : Ctx Expr Type ~> Bool .
-    eq is-of-raw(C:Ctx, F:Expr, P:Type) = solve-poly(C:Ctx, F:Expr, P:Type) or (infer(C:Ctx, F:Expr) == P:Type) .
+    eq is-of-raw(C:Ctx, F:Expr, P:Type) = solve(C:Ctx, F:Expr, P:Type) or (infer(C:Ctx, F:Expr) == P:Type) .
 
     op is-of : Ctx Expr Type ~> Bool .
     eq is-of(C:Ctx, F:Expr, P:Type) = is-of-raw(nil, F:Expr embed C:Ctx, P:Type given C:Ctx) and is-of-raw(C:Ctx, F:Expr, P:Type) .
 
 endfm
 
-
---- The surface syntax that once started here (SELF-PExpr, and a SELF-FULL with
---- `ty_`/`tm_` on Qid) lives in util.maude now, which reuses the name SELF-FULL.
---- Both stubs were unterminated, so Maude discarded them with a syntax error at
---- load; that error was this file's only one.

@@ -1,28 +1,31 @@
-#import "@preview/syntree:0.3.1": tree
-#import "@preview/larrow:1.2.0": *
-#import "@preview/curryst:0.6.0"
-#let ap_syn(F, ..X) = {
-  tree(math.mono(F), ..X)
-}
-#let ap_txt(F, ..X) = {
-  if X.len() > 0 {
-    $mono(#F)lr(\[#arguments.pos(X).join([,])\])$
-  } else {
-    $mono(#F)$
-  }
-}
-#let ap(F, tree: false, ..X) = {
-  if tree {
-    ap_syn(F, ..X)
-  } else {
-    ap_txt(F, ..X)
-  }
-}
-
-#let apf(N) = ap.with(N)
-
-#let lar(A, B) = label-arrow(A, B)
-
-
-#let syst(..X) = align(center, curryst.rule-set(..X))
-#let srule(..X) = curryst.prooftree(curryst.rule(..X))
+#import "@preview/curryst:0.6.0" as curryst
+#import "@preview/quick-maths:0.2.1": shorthands
+#import "@preview/theoretic:0.4.0" as theoretic
+#import "@preview/drafting:0.2.2": inline-note, margin-note
+#import "@preview/gentle-clues:1.3.1" as clue
+#import "@preview/ascii-ipa:2.2.0": xsampa
+#import theoretic.presets.bar: *
+#let jcls = $cal(J)$
+#let rule(..r) = curryst.prooftree(curryst.rule(..r))
+#let group(..C) = math.display(curryst.rule-set(..C))
+#let nolimits = math.scripts
+#let isEq = $nolimits(=)$
+#let isNeq = $nolimits(!=)$
+#let sap(F, X) = $dot[#F , #X]$
+#let aup = $nolimits(arrow.t)$
+#let isGeq = $nolimits(>=)$
+#let isLt = $nolimits(<)$
+#let formcls = $aleph$
+#let atomcls = $beth$
+#let texpr = $e$
+#let ttype = $tau$
+#let tsort = $sigma$
+#let tkind = $kappa$
+#let mono(X) = $#raw(X)$
+#let tctx = $mono("ctx")$
+#let tat = $mono("at")$
+#let tname = $mono("name")$
+#let tref = $rho$
+#let tscope = $chi$
+#let tdeq = $nolimits(limits(=)^delta)$
+#let tnat = $bb(N)$

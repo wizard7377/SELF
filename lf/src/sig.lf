@@ -1,0 +1,146 @@
+%prose markdown 
+
+
+# Names
+%sort name %.
+The class of names, those being the natural numbers
+
+## Constructors 
+
+%term zero name %.
+%term succ %pi name %-> name %.
+
+## Operations on names
+%scope name %{
+  %sort + name name name %.
+  %sort >> name name %.
+  %sort == name name %.
+  %sort != name name %.
+%}
+
+# Arities 
+%sort arity %.
+%term ω arity %.
+%term ->> %pi arity %-> arity %-> arity %.
+
+# Terms
+
+%sort term %. 
+The sort of terms
+For consistency with the paper, we do not denotate the sub-class distinctions, however, for consistency with the actual implementation, we _do_ distinguish names, arities, contexts from terms
+
+## Constructors 
+
+### Head Expression 
+%term & %pi name %-> term %.
+%term . %pi term %-> term %-> term %.
+Head expressions and types (plus specilization of head types, depending on the second value of the term)
+`.` can be of the following forms:
+- `.(e, e)`
+- `.(τ, e)`
+Notatbly it cannot be the following
+- `.(e, τ)` (polymorphic expressions can not be initiated in normal forms (avoiding Girard))
+- `.(τ, τ)` (polymorphic types can not be initiated in normal forms (they won't have any elements))
+
+### Tail expression
+%term λ %pi term %-> term %-> term %.
+%term Λ %pi term %-> term %-> term %.
+Tail expressions (plus head in expressions in non-normal forms)
+`λ` and `Λ` only differ in if the first arguement is a type or a kind
+
+### Head Types
+Includes those in [Head Expression]s 
+
+### ${LF}_-$ Types
+%term Π %pi term %-> term %-> term %.
+Pi types, those of the form `Π(τ, τ)`, 
+
+This is the only "simple" non-head type
+
+### Polytypes 
+%term ∀ %pi term %-> term %-> term %.
+Polytypes, those of the form `∀(κ, τ)`
+Only occurs at the toplevel
+
+### Kinds 
+%term * %pi term %-> term %.
+The kind called alternatly `Type` (ie, Idris) `Set` (ie, Agda) among other names
+%term ⇒ %pi term %-> term %-> term %.   
+The kind of functions, those of the form `⇒(τ, κ)`.
+Note that no name is bound, unlike in `Π` and `∀`, as kinds may not be dependent for simplicities sake (this enables every kind to be proof irrelevant)
+
+## Judgements on the sub-classes of terms
+
+### Expressions
+
+%sort is-head term %.
+%sort is-tail term %.
+%sort is-expr term %.
+%sort is-non-normal term %.
+### Types
+
+%sort is-base term %.
+%sort is-mono term %.
+%sort is-poly term %.  
+
+### Kinds
+
+%sort is-kind term %.
+
+## Judgements On Terms in General
+%sort is-sort term %. 
+True if either `is-poly` or `is-kind`
+%sort is-good/term name term %.
+
+Whether a term only references names strictly less than the given name
+
+## Functions
+%sort shift name name term term %.
+%sort subst name term term term %.
+%sort β arity term term %.
+We don't actually have an arity parameter in the implementation, but for STELF to ensure that this is total we must include it
+%sort erase term arity %. 
+Erase an type to an arity
+%sort about arity term %.
+Whether term could possibly have the given arity (that is, not that it has that arity but given some assignment of names to arities it could have one)
+
+# Contexts 
+
+%sort ctx %.
+
+## Constructors 
+%term ∅ ctx %.
+%term ; %pi term %-> ctx %-> ctx %. 
+
+## Judgements
+%sort is-ctx ctx %.
+
+%sort is-good/ctx name ctx %.
+Whether a context is good under the prefix of length ...
+%sort at-raw ctx name term %.
+%sort at ctx name term %.
+Also shift  
+
+%sort arity-infer ctx term arity %.
+
+%sort is-valid ctx term %.
+Whether the term has an arity (see `about`)
+
+%sort hsub ctx name term term %.
+Compose validty check, subsitution, then normalization
+
+%sort H-expr ctx term term %.
+Heta long expresion with context
+%sort H-type ctx term term %.
+Heta long type with context
+
+# The Core Judgements
+
+%sort <: ctx term term %.
+Does this term have the given type, allowing introductions? (ie, on any valid type)
+%sort :> ctx term term %.
+Does this term have the given type, disallowing introductions (head expressions)
+%sort of ctx term term %.
+Does this type have the given kind?
+%sort :: term term %.
+Does this expression have the given type in the empty context? (the primary judgement)

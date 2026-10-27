@@ -1,0 +1,142 @@
+%require name
+%sort term
+%sort type
+%sort kind
+
+%sort mono-term term
+%sort poly-term term
+
+%sort mono-type type
+%sort poly-type type
+
+%sort ctx
+%sort ctxi
+%term nil ctx
+%term dot %pi ctxi %-> ctx %-> ctx %.
+
+%prop at' {%in _ ctx} {%in _ %(name name)} {%out _ ctxi}
+%scope at' %{
+%term zero {G ctx} {I ctxi} at' (dot I G) %(name zero) I
+%term succ {G ctx} {I ctxi} {N %(name name)} %if at' G N I %-> at'  (dot _I' G) (%(name succ) N) I %.
+%}
+%mode at' %in %in %out
+%worlds () (at' _ _ _)
+%terminates [G N] (at' G N _)
+
+%term trm %pi type %-> ctxi %.
+%term typ %pi kind %-> ctxi %.
+
+%term lm %pi type %-> term %-> term
+%term ap %pi term %-> term %-> term
+%term tm %pi %(name name) %-> term
+%term fn %pi kind %-> term %-> term
+
+%term pi %pi type %-> type %-> type
+%term ty %pi %(name name) %-> type
+%term sp %pi type %-> term %-> type
+%term fa %pi kind %-> type %-> type
+
+%term set kind %.
+%term arr %pi type %-> kind %-> kind
+
+%sort arity
+%term azero arity
+%term arrow %pi arity %-> arity %-> arity
+
+%prop erase {%in _ type} {%out _ arity}
+
+%term erase/pi {(A B) arity} {(T U) type} %if erase T A %-> erase U B %-> erase (pi T U) (arrow A B) %.
+%term erase/ty {N %(name name)} erase (ty N) azero %.
+%term erase/sp {X term} {T type} {A arity} %if erase T A %-> erase (sp T X) A %.
+
+%mode erase %in %out
+%worlds () (erase _ _)
+%terminates T (erase T _)
+
+%prop shift-term {%in C %(name name)} {%in N %(name name)} {%in T term} {%out U term}
+%prop shift-type {%in C %(name name)} {%in N %(name name)} {%in T type} {%out U type}
+%prop shift-kind {%in C %(name name)} {%in N %(name name)} {%in T kind} {%out U kind}
+
+%term shift-term/lm
+    {(C N) %(name name)} {(T T') type} {(X X') term}
+    %if shift-type C N T T'
+    %-> shift-term (%(name succ) C) N X X'
+    %-> shift-term C N (lm T X) (lm T' X')
+    %.
+%term shift-term/ap
+    {(C N) %(name name)} {(X X' Y Y') term}
+    %if shift-term C N X X'
+    %-> shift-term C N Y Y'
+    %-> shift-term C N (ap X Y) (ap X' Y')
+    %.
+%term shift-term/tm
+    {(C N I I') %(name name)}
+    %if %(name shift) C N I I'
+    %-> shift-term C N (tm I) (tm I')
+    %.
+%term shift-term/fn
+    {(C N) %(name name)} {(K K') kind} {(X X') term}
+    %if shift-kind C N K K'
+    %-> shift-term (%(name succ) C) N X X'
+    %-> shift-term C N (fn K X) (fn K' X')
+    %.
+
+%term shift-type/pi
+    {(C N) %(name name)} {(T T' U U') type}
+    %if shift-type C N T T'
+    %-> shift-type (%(name succ) C) N U U'
+    %-> shift-type C N (pi T U) (pi T' U')
+    %.
+%term shift-type/ty
+    {(C N I I') %(name name)}
+    %if %(name shift) C N I I'
+    %-> shift-type C N (ty I) (ty I')
+    %.
+%term shift-type/sp
+    {(C N) %(name name)} {(T T') type} {(X X') term}
+    %if shift-type C N T T'
+    %-> shift-term C N X X'
+    %-> shift-type C N (sp T X) (sp T' X')
+    %.
+%term shift-type/fa
+    {(C N) %(name name)} {(K K') kind} {(U U') type}
+    %if shift-kind C N K K'
+    %-> shift-type (%(name succ) C) N U U'
+    %-> shift-type C N (fa K U) (fa K' U')
+    %.
+
+%term shift-kind/set {(C N) %(name name)} shift-kind C N set set %.
+%term shift-kind/arr
+    {(C N) %(name name)} {(T T') type} {(K K') kind}
+    %if shift-type C N T T'
+    %-> shift-kind C N K K'
+    %-> shift-kind C N (arr T K) (arr T' K')
+    %.
+
+
+%mode shift-term %in %in %in %out
+%mode shift-type %in %in %in %out
+%mode shift-kind %in %in %in %out
+%worlds () (shift-term _ _ _ _) (shift-type _ _ _ _) (shift-kind _ _ _ _) %.
+%terminates (X T K) (shift-term _ _ X _) (shift-type _ _ T _) (shift-kind _ _ K _) %.
+%sort shift-ctxi %(name name) %(name name) ctxi ctxi
+%term shift-ctxi/trm
+    {(C N) %(name name)} {(T U) type}
+    %if shift-type C N T U
+    %-> shift-ctxi C N (trm T) (trm U)
+    %.
+%term shift-ctxi/typ
+    {(C N) %(name name)} {(T U) kind}
+    %if shift-kind C N T U
+    %-> shift-ctxi C N (typ T) (typ U)
+    %.
+
+%mode shift-ctxi %in %in %in %star
+%worlds () (shift-ctxi _ _ _ _) %.
+%terminates [C N] (shift-ctxi C N _ _)
+%sort at ctx %(name name) ctxi
+%term at/typ {G ctx} {N %(name name)} {(T U) ctxi} %if at' G N T %-> shift-ctxi %(name zero) N T U %-> at G N U
+
+%mode at %in %in %star
+%worlds () (at _ _ _) %.
+%terminates (G N) (at G N _)

@@ -12,7 +12,7 @@ per layer.
 
 Each of the three command files sloads test/defs.maude itself and does its own
 select, so any one of them runs alone: maude -no-banner test/check.maude, from
-this directory. Each carries its own expected counts in its header. sload, never
+this directory. Each carries its own expectations in its header. sload, never
 in, for that sibling load -- see test/defs.maude.
 
 One top-level command per check, each asserting against a core term written out
@@ -33,27 +33,36 @@ skipped command prints nothing at all. Count instead --
                                                --- of them asserts; a third is a
                                                --- red row, not a new case.
     grep -c '^reduce in SELF-TEST' o.txt
-    cat test/*.maude | grep -cE '^(red|reduce) '     --- these two must agree
+    cat test/{defs,elab,check,search}.maude | grep -cE '^(red|reduce) '
+                                               --- these two must agree
     grep -cE '^search .*in SELF-TEST' o.txt    --- .* for a bounded search, which
-    cat test/*.maude | grep -cE '^search '     --- prints its bound before 'in'
+    cat test/{defs,elab,check,search}.maude | grep -cE '^search '
+                                               --- prints its bound before 'in'
     grep -cE '^d?srewrite .*in SELF-TEST' o.txt --- and these two: srew prints
-    cat test/*.maude | grep -cE '^d?srew '      --- Solution N / No solution,
+    cat test/{defs,elab,check,search}.maude | grep -cE '^d?srew '
+                                               --- Solution N / No solution,
                                                --- which neither the Bool half
                                                --- nor the search pair can see.
-                                               --- d? on BOTH halves or the seven
+                                               --- d? on BOTH halves or the
                                                --- dsrew rows in test/search.maude
                                                --- are invisible to the pair and
                                                --- can go absent unnoticed --
                                                --- 'dsrewrite' does not match
                                                --- '^srewrite'.
     grep -c '^Term:' o.txt
-    cat test/*.maude | grep -c '^parse in SELF-TEST'  --- and these two
+    cat test/{defs,elab,check,search}.maude | grep -c '^parse in SELF-TEST'
+                                               --- and these two
 
-The command-file side of each pair counts test/*.maude and NOT this file, which
-quotes the patterns it greps for; add this file to the glob and every pair
-inflates by its own documentation. The same trap is now spread over four files:
-a prose line anywhere under test/ that starts in column 1 with red, reduce,
-search or srew inflates its pair silently. Indent, as the headers there do.
+The command-file side of each pair braces the four files by name, and so
+leaves out two things under test/ that are NOT part of the suite. This file
+quotes the patterns it greps for, so a glob over it inflates every pair by its
+own documentation. test/time.maude is a timing grid the suite never loads, and
+it holds more dsrew rows than the whole suite does; its own header says what it
+is. Add a fifth suite file and it goes in the list.
+
+The same trap is spread over the four: a prose line anywhere in them that
+starts in column 1 with red, reduce, search or srew inflates its pair silently.
+Indent, as the headers there do.
 
 The false count is what catches a red row; the pairs below it are what catch a
 SKIPPED one. Counting 'result Bool: true' instead does neither on its own -- the

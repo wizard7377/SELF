@@ -1,48 +1,22 @@
 --- TODO Better names
 in ./search.maude
 
+
 ***(
 
-A surface syntax for SELF.
+    op arity-infer : Ctx Expr ~> Arity .
 
-self.maude is raw De Bruijn: two hierarchies (Head < Expr for terms,
-Sort < Type for types, and Kind) with a separate constructor per
-combination, so writing a term by hand means picking the constructor AND
-counting indices. This file adds two arrows -- _-->_ for the binding ones and
-_==>_ for the kind arrow -- one application __, one abstraction fn_._, named
-binders _::_, and define, and elaborates them down in two phases:
-
-  nf   normalize -- unfold defines, eta-expand every fn-bound name at its
-       annotation, contract beta redexes. Nominal, on the Uids, before any
-       index exists.
-  el   elaborate -- resolve names to De Bruijn indices, and pick the core
-       constructor from the SORT of each already-elaborated subterm.
-
-SELF-SURFACE, SELF-NORM, SELF-ELAB and SELF-FRONT import SELF-LANG and SELF-CTX
-but never SELF-CORE, so the pass finishes -- with one result, or none -- before
-infer, check and solve-* come into scope in SELF-FULL.
-
-nf does not terminate on a surface term with no normal form, nor on a cyclic
-define. Both are ruled out by construction rather than checked for.
-
-A block comment runs to its matching close paren, and two things break that
-match: a backquote against a paren, the backquote being Maude's escape
-character, and a comment-opening sequence written out inside a comment. Either
-silently deletes whole modules with no diagnostic at all -- the only symptom is
-a later module reporting that this one does not exist. So: no backquotes
-anywhere in this file, and quote code in a comment plainly.
-
-A line comment is NOT immune, and this is the one that has actually bitten: a
-dashed comment whose text opens with a paren is a BLOCK comment, and it ends at
-the matching close paren rather than at the end of the line. Whatever follows on
-that line is live code. A balanced one-line aside survives by accident, since
-its paren closes where the line would have ended anyway; anything else feeds the
-parser garbage several statements later. Never start a comment's text with a
-paren -- reword instead.
-
+    eq [arity-infer-lambda] : arity-infer(G, lambda T . X) = erase(T) over arity-infer((term(T) dot G), X) .
+    eq [arity-infer-functor] : arity-infer(G, functor K . F) = arity-infer((type(K) dot G), F) .
+    eq [arity-infer-trm] : arity-infer(G, trm N) = erase(G term-at N) .
+    ceq [arity-infer-app] : arity-infer(G, H app X) = C:Arity
+      if A:Arity := arity-infer(G, X)
+        /\ B:Arity over C:Arity := arity-infer(G, H) 
+        /\ A:Arity = B:Arity .
+    
 )
-
 fmod SELF-SURFACE is
+    
     pr QID .
     pr SELF-LANG .
 
@@ -95,8 +69,15 @@ fmod SELF-SURFACE is
     --- absent. gather (& E) is what lets fn's body be another fn.
     op __ : Term Term -> Term [prec 21 gather (E e)] .
     op _-->_ : Binder Term -> Term [prec 35 gather (e E)] .
+    op `{_`}_ : Binder Term -> Term .
+    eq { B:Binder } T:Term = B:Binder --> T:Term .
     op _==>_ : Term Term -> Term [prec 35 gather (e E)] .
     op fn_._ : Binder Term -> Term [prec 62 gather (& E)] .
+    op `[_`]_ : Binder Term -> Term .
+    --- The . in fn B . T is fn_._'s own mixfix token, not the statement
+    --- terminator: drop the trailing one and the equation runs on into op tnil,
+    --- taking SELF-SURFACE and every module under it with it.
+    eq [ B:Binder ] T:Term = fn B:Binder . T:Term .
 
     --- _==>_ is the kind arrow and elaborates to arr; _-->_ covers the two that
     --- bind, pi and forall. Term on the left, not Binder: arr binds nothing, so
@@ -107,6 +88,7 @@ fmod SELF-SURFACE is
 
     op tnil : -> Sig .
     op _;_ : Sig Sig -> Sig [assoc id: tnil prec 75] .
+
     --- ; and not , : with , an inline signature in elabIn's first argument is
     --- genuinely ambiguous and Maude resolves it arbitrarily. SELF-ELAB declares
     --- _;_ again over Frame Env; that overload is unambiguous, since fr builds
@@ -192,6 +174,177 @@ fmod SELF-SURFACE is
     eq lft(M, N, forall K:Kind . Q:Type) = forall lft(M, N, K:Kind) . lft(M, s(N), Q:Type) .
     eq lft(M, N, set) = set .
     eq lft(M, N, T:Type arr K:Kind) = lft(M, N, T:Type) arr lft(M, N, K:Kind) .
+endfm
+
+fmod SELF-READ is
+    pr SELF-SURFACE .
+
+    --- read parses a surface term from its raw tokens, with BARE names:
+    ---   name      X  nat  of-mp  A12  0    a letter, then letters, digits and -;
+    ---                                      or digits alone. Any case, any position.
+    ---   operator  +  <:>  ->?              no letters or digits: written infix,
+    ---                                      left associative, so A + B + C is
+    ---                                      '+ ('+ A B) C
+    --- Anything else is written quoted, and a quoted name passes through as is.
+    --- SELF-BUBBLE below is what hands read its tokens.
+    ---
+    --- No metaParse: META-TERM puts its sorts under Qid, so META-LEVEL's _;_
+    --- and _::_ land in Term's kind beside SELF-SURFACE's and the module is
+    --- unusable. So expr duplicates SELF-SURFACE's precedences; change one,
+    --- change both. test/elab.maude's reader rows pin them.
+    sort Raw .
+    subsort Qid < Raw .
+    op _%%_ : Raw Raw -> Raw [assoc] .
+    --- Private. QID-LIST's __ would land in Term's kind, through Qid, beside
+    --- the application __.
+    op read : Raw ~> Sig [memo] .
+    --- memo as telab's is: sig is re-read by every command that names it.
+
+    op parses? : [Sig] -> Bool .
+    --- The reader's verdict, as ok? is el's: a term that did not read sticks.
+
+    sorts Tok Toks Res .
+    subsort Tok < Toks .
+    op nm : Idx -> Tok .
+    op kw : Qid -> Tok .
+    op ix : Qid -> Tok .
+    op eot : -> Toks .
+    op _&_ : Toks Toks -> Toks [assoc id: eot] .
+    op r : [Sig] Nat Toks -> Res .
+    --- r(T, P, Rest): T parsed at precedence P, and the tokens after it.
+
+    var Q : Qid .
+    var RW : Raw .
+    vars S : String .
+    vars P P1 P2 LP : Nat .
+    vars TS TS1 TS2 : Toks .
+    vars L R B T : [Sig] .
+    var RS : Res .
+    var N : Idx .
+    var TL : Sig .
+
+    --- Character classes, on one-character strings.
+    ops alpha? dig? alnum? : String -> Bool .
+    eq alpha?(S) = length(S) == 1 and (lowerCase(S) =/= S or upperCase(S) =/= S) .
+    eq dig?(S) = length(S) == 1 and "0" <= S and S <= "9" .
+    eq alnum?(S) = alpha?(S) or dig?(S) .
+
+    ops hd tl : String -> String .
+    eq hd(S) = substr(S, 0, 1) .
+    eq tl(S) = substr(S, 1, length(S)) .
+
+    --- Whole-string tests. Each is true on the empty string.
+    ops sym? word? dgs? : String -> Bool .
+    eq sym?("") = true .
+    ceq sym?(S) = not alnum?(hd(S)) and sym?(tl(S)) if S =/= "" .
+    eq word?("") = true .
+    ceq word?(S) = (alnum?(hd(S)) or hd(S) == "-") and word?(tl(S)) if S =/= "" .
+    eq dgs?("") = true .
+    ceq dgs?(S) = dig?(hd(S)) and dgs?(tl(S)) if S =/= "" .
+
+    op name? : String -> Bool .
+    eq name?(S) = (alpha?(hd(S)) and word?(tl(S))) or (S =/= "" and dgs?(S)) .
+
+    --- The bubble hands over every token as a Qid: X as 'X, a quoted 'x as
+    --- the Qid whose string is 'x, and a bracket as its escaped Qid. The
+    --- reserved ones first; the owise clauses are disjoint on the first char.
+    op tok : Qid ~> Tok .
+    eq tok('::) = kw('::) .
+    eq tok('-->) = kw('-->) .
+    eq tok('==>) = kw('==>) .
+    eq tok('.) = kw('.) .
+    eq tok(';) = kw(';) .
+    eq tok('set) = kw('set) .
+    eq tok('fn) = kw('fn) .
+    eq tok('`() = kw('`() .
+    eq tok('`)) = kw('`)) .
+    eq tok('`[) = kw('`[) .
+    eq tok('`]) = kw('`]) .
+    eq tok('`{) = kw('`{) .
+    eq tok('`}) = kw('`}) .
+    ceq tok(Q) = nm(qid(tl(S))) if S := string(Q) /\ hd(S) == "'" [owise] .
+    ceq tok(Q) = ix(Q) if S := string(Q) /\ hd(S) =/= "'" /\ sym?(S) [owise] .
+    ceq tok(Q) = nm(Q) if name?(string(Q)) [owise] .
+    --- and no clause for anything else, so 2a or +a sticks.
+
+    op lex : Raw ~> Toks .
+    eq lex(Q %% RW) = tok(Q) & lex(RW) .
+    eq lex(Q) = tok(Q) .
+
+    --- expr(P, TS): the longest term at precedence at most P that TS starts
+    --- with. pre reads an atom or a prefix form, loop extends it to the right
+    --- while the precedences allow -- one clause per SELF-SURFACE operator,
+    --- plus infix at 22: looser than application, tighter than :: and the
+    --- arrows. The constructors are SELF-SURFACE's own, so its equations
+    --- fire as usual. A failed sub-parse fails its clause's condition, loop
+    --- stops at owise, and the tokens it leaves make the caller fail.
+    ops expr pre : Nat Toks ~> Res .
+    op loop : Nat Res ~> Res .
+    eq expr(P, TS) = loop(P, pre(P, TS)) .
+
+    eq pre(P, nm(N) & TS) = r(N, 0, TS) .
+    eq pre(P, kw('set) & TS) = r(set, 0, TS) .
+    ceq pre(P, kw('`() & TS) = r(T, 0, TS1)
+        if r(T, P1, kw('`)) & TS1) := expr(100, TS) .
+    ceq pre(P, kw('`{) & TS) = r({ B } T, 41, TS2)
+        if 41 <= P /\ r(B, P1, kw('`}) & TS1) := expr(100, TS)
+        /\ r(T, P2, TS2) := expr(41, TS1) .
+    ceq pre(P, kw('`[) & TS) = r([ B ] T, 41, TS2)
+        if 41 <= P /\ r(B, P1, kw('`]) & TS1) := expr(100, TS)
+        /\ r(T, P2, TS2) := expr(41, TS1) .
+    ceq pre(P, kw('fn) & TS) = r(fn B . T, 62, TS2)
+        if 62 <= P /\ r(B, P1, kw('.) & TS1) := expr(100, TS)
+        /\ r(T, P2, TS2) := expr(62, TS1) .
+
+    --- Application's argument is an atom, so it is read by pre at 20: a
+    --- bracketed binder is 41 and needs parens there, as in SELF-SURFACE.
+    ceq loop(P, r(L, LP, TS)) = loop(P, r(L R, 21, TS1))
+        if 21 <= P /\ LP <= 21 /\ r(R, P1, TS1) := pre(20, TS) .
+    ceq loop(P, r(L, LP, ix(Q) & TS)) = loop(P, r(Q L R, 22, TS1))
+        if 22 <= P /\ LP <= 22 /\ r(R, P1, TS1) := expr(21, TS) .
+    ceq loop(P, r(L, LP, kw('::) & TS)) = loop(P, r(L :: R, 23, TS1))
+        if 23 <= P /\ LP < 23 /\ r(R, P1, TS1) := expr(23, TS) .
+    ceq loop(P, r(L, LP, kw('-->) & TS)) = loop(P, r(L --> R, 35, TS1))
+        if 35 <= P /\ LP < 35 /\ r(R, P1, TS1) := expr(35, TS) .
+    ceq loop(P, r(L, LP, kw('==>) & TS)) = loop(P, r(L ==> R, 35, TS1))
+        if 35 <= P /\ LP < 35 /\ r(R, P1, TS1) := expr(35, TS) .
+    ceq loop(P, r(L, LP, kw(';) & TS)) = loop(P, r(L ; R, 75, TS1))
+        if 75 <= P /\ LP <= 75 /\ r(R, P1, TS1) := expr(74, TS) .
+    eq loop(P, RS) = RS [owise] .
+
+    ceq read(RW) = T if r(T, P, eot) := expr(100, lex(RW)) .
+
+    eq parses?(TL) = true .
+    eq parses?(X:[Sig]) = false [owise] .
+endfm
+
+--- << ... >> is read above, on the tokens a Bubble captures: Maude's parser
+--- cannot tell the classes read sorts apart, a Bubble hook taking an
+--- exclusion list and never a character class.
+---
+--- IMPORT THIS ONLY FROM A MODULE WHOSE STATEMENTS ALL CONTAIN A << ... >>.
+--- A bubble reads as any tokens at all, so a statement whose two sides could
+--- both be one -- eq f(X) = g(X), or a search command's subject and pattern --
+--- has a second parse, and Maude takes the bubble one. It says so, as a
+--- multiple-distinct-parses Warning. A side containing >> cannot be a bubble,
+--- which is what makes << ... >> equations safe. red, ==, and srew with its
+--- match patterns are unaffected. Nothing in this file imports it.
+---
+--- Two more constraints, both found by experiment: Src is its own kind, reached
+--- only as <<_>>'s argument -- a bubble sort under Term stops the module
+--- parsing anything -- and a bubble holds tokens, never Maude variables, so an
+--- equation building a term from X:Nat keeps the quoted spelling.
+fmod SELF-BUBBLE is
+    pr SELF-READ .
+    sort Src .
+    --- $src is excluded too, so the equation below has one parse: without it
+    --- the bubble reads $src ( RW ) as three tokens.
+    op $src : Raw -> Src [special (id-hook Bubble (1 -1 `( `))
+                                   op-hook qidListSymbol (_%%_ : Raw Raw ~> Raw)
+                                   op-hook qidSymbol (<Qids> : ~> Qid)
+                                   id-hook Exclude (>> $src))] .
+    op <<_>> : Src ~> Sig .
+    eq << $src(RW:Raw) >> = read(RW:Raw) .
 endfm
 
 fmod SELF-NORM is
@@ -429,7 +582,12 @@ fmod SELF-ELAB is
     --- then elaborate at depth z. tstep and elabIn both run exactly this.
     eq elab(E, SA) = el(E, z, nf(nms(E), SA)) .
 
-    op telab : Sig ~> TRes .
+    --- memo, and load-bearing: ctxOf and elabIn both go through telab, so
+    --- every command re-elaborated the whole signature at least twice -- 11K
+    --- rewrites apiece on SELF-TEST-STLC's 31 entries, a third of that block.
+    --- Safe unconditionally: this is a pure equational pass over surface terms,
+    --- which no rule can reach, so nothing rule-rewritable enters the table.
+    op telab : Sig ~> TRes [memo] .
     op tstep : Binder TRes ~> TRes .
     --- A signature reads outermost-first and builds the Ctx inward, so entry k's
     --- annotation is elaborated in the environment of the entries AFTER it --
