@@ -3,33 +3,34 @@
 
 From LF Require Import Syn Cls Fn Cx .
 Import Name Term Ctx Cls Fn Cx .
-
+Declare Scope core_scope .
 Module Core .
+    Reserved Notation "G ⊢ X <: T" (at level 70, X at next level) .
+    Reserved Notation "G ⊢ X :> T" (at level 70, X at next level) .
+    Reserved Notation "G ⊢ T ∈ K" (at level 70, T at next level) .
+    (** [::] is list cons *)
+    Reserved Notation "X ∷ T" (at level 70) .
+
     (** [check] is sig's [<:] (introductions allowed), [synth] its [:>]
         (heads only) and [kinded] its [of] *)
     Inductive check : Ctx.t -> Term.t -> Term.t -> Prop :=
-        | check_lam : forall g t y u,
-            kinded g t Star -> check (Dot t g) y u -> check g (Lam t y) (Pi t u)
-        | check_tlam : forall g k y u,
-            is_kind k -> check (Dot k g) y u -> check g (TLam k y) (Forall k u)
+        | check_lam : forall g t y u, g ⊢ t ∈ ⋆ -> t ;; g ⊢ y <: u -> g ⊢ λ[ t ] y <: Π[ t ] u
+        | check_tlam : forall g k y u, is_kind k -> k ;; g ⊢ y <: u -> g ⊢ Λ[ k ] y <: ∀[ k ] u
         (** Embedding only at an atomic family, which forces η-long terms *)
-        | check_embed : forall g x t,
-            is_base t -> synth g x t -> check g x t
+        | check_embed : forall g x t, is_base t -> g ⊢ x :> t -> g ⊢ x <: t
     with synth : Ctx.t -> Term.t -> Term.t -> Prop :=
-        | synth_var : forall g n t,
-            lookup g n t -> is_poly t -> synth g (Var n) t
+        | synth_var : forall g n t, g ⟨ n ⟩ ↦ t -> is_poly t -> g ⊢ &n :> t
         | synth_app : forall g f x t u u',
-            synth g f (Pi t u) -> check g x t -> hsub g Base x u u' -> synth g (App f x) u'
-    (** As in the Prolog there is no [Forall] rule: polytypes are reached
-        through [check_tlam] *)
+            g ⊢ f :> Π[ t ] u -> g ⊢ x <: t -> g ⊢ ⟦ 0 := x ⟧ u ↦ u' -> g ⊢ f · x :> u'
+    (** As in the Prolog there is no [∀] rule: polytypes are reached through
+        [check_tlam] *)
     with kinded : Ctx.t -> Term.t -> Term.t -> Prop :=
-        | kinded_var : forall g n k,
-            lookup g n k -> is_kind k -> kinded g (Var n) k
-        | kinded_app : forall g p x u k,
-            kinded g p (Arrow u k) -> check g x u -> kinded g (App p x) k
-        | kinded_pi : forall g t u,
-            kinded g t Star -> kinded (Dot t g) u Star -> kinded g (Pi t u) Star
-    .
+        | kinded_var : forall g n k, g ⟨ n ⟩ ↦ k -> is_kind k -> g ⊢ &n ∈ k
+        | kinded_app : forall g p x u k, g ⊢ p ∈ u ⇒ k -> g ⊢ x <: u -> g ⊢ p · x ∈ k
+        | kinded_pi : forall g t u, g ⊢ t ∈ ⋆ -> t ;; g ⊢ u ∈ ⋆ -> g ⊢ Π[ t ] u ∈ ⋆
+    where "G ⊢ X <: T" := (check G X T) : core_scope
+    and "G ⊢ X :> T" := (synth G X T) : core_scope
+    and "G ⊢ T ∈ K" := (kinded G T K) : core_scope .
 
     Scheme check_mut := Induction for check Sort Prop
     with synth_mut := Induction for synth Sort Prop
@@ -38,16 +39,9 @@ Module Core .
 
     (** sig's [::], the paper's [proof]: [check] in the empty context *)
     Inductive has : Term.t -> Term.t -> Prop :=
-        | has_check : forall x t, check Nil x t -> has x t
-    .
+        | has_check : forall x t, ∅ ⊢ x <: t -> x ∷ t
+    where "X ∷ T" := (has X T) : core_scope .
 End Core .
 
+Delimit Scope core_scope with core .
 #[export] Hint Constructors Core.check Core.synth Core.kinded Core.has : self .
-
-Declare Scope judgement_scope .
-Delimit Scope judgement_scope with judgement .
-Notation "G ⊢ X <: T" := (Core.check G X T) (at level 70, X at next level) : judgement_scope .
-Notation "G ⊢ X :> T" := (Core.synth G X T) (at level 70, X at next level) : judgement_scope .
-Notation "G ⊢ T ∈ K" := (Core.kinded G T K) (at level 70, T at next level) : judgement_scope .
-(** [::] is list cons *)
-Notation "X ∷ T" := (Core.has X T) (at level 70) : judgement_scope .

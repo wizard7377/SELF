@@ -1,0 +1,51 @@
+DIGEST 85dd02b17e861aa139d41259e983a6e7
+FLF.Thm.Unique
+R23:25 LF.Syn <> <> lib
+R27:29 LF.Cls <> <> lib
+R31:32 LF.Fn <> <> lib
+R34:35 LF.Cx <> <> lib
+R37:40 LF.Core <> <> lib
+R71:73 LF.Thm.Dec <> <> lib
+R75:78 LF.Thm.Misc <> <> lib
+R80:83 LF.Thm.Util <> <> lib
+R85:86 LF.Thm.Nf <> <> lib
+R88:90 LF.Thm.Aok <> <> lib
+R92:95 LF.Thm.Norm <> <> lib
+R97:99 LF.Thm.Inv <> <> lib
+R101:106 LF.Thm.Typing <> <> lib
+R118:123 LF.Thm.Typing Typing <> mod
+R125:128 LF.Syn Name <> mod
+R130:134 LF.Syn Arity <> mod
+R136:139 LF.Syn Term <> mod
+R141:143 LF.Syn Ctx <> mod
+R145:147 LF.Cls Cls <> mod
+R149:150 LF.Fn Fn <> mod
+R152:153 LF.Cx Cx <> mod
+R155:158 LF.Core Core <> mod
+R160:161 LF.Thm.Nf Nf <> mod
+R163:165 LF.Thm.Aok Aok <> mod
+R167:169 LF.Thm.Inv Inv <> mod
+mod 181:186 <> Unique
+prf 197:206 Unique unique_ltr
+binder 217:217 <> G:1
+binder 219:219 <> x:2
+binder 221:221 <> t:3
+binder 223:223 <> u:4
+R259:262 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R227:227 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R240:245 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R258:258 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R229:233 LF.Core Core ::core_scope:x_'⊢'_x_'<:'_x not
+R235:238 LF.Core Core ::core_scope:x_'⊢'_x_'<:'_x not
+R228:228 LF.Thm.Unique <> G:1 var
+R234:234 LF.Thm.Unique <> x:2 var
+R239:239 LF.Thm.Unique <> t:3 var
+R247:251 LF.Core Core ::core_scope:x_'⊢'_x_'<:'_x not
+R253:256 LF.Core Core ::core_scope:x_'⊢'_x_'<:'_x not
+R246:246 LF.Thm.Unique <> G:1 var
+R252:252 LF.Thm.Unique <> x:2 var
+R257:257 LF.Thm.Unique <> u:4 var
+R264:266 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R263:263 LF.Thm.Unique <> t:3 var
+R267:267 LF.Thm.Unique <> u:4 var
+R292:297 LF.Thm.Unique Unique <> mod

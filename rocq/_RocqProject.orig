@@ -1,0 +1,11 @@
+-Q src LF
+<<<<<<< HEAD
+src/Syntax.v
+=======
+src/Syn.v
+src/Cls.v
+src/Fn.v
+src/Cx.v
+src/Core.v
+src/Thm.v
+>>>>>>> claude/lf-signature-design-3e4fc1

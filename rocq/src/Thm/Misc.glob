@@ -1,0 +1,1356 @@
+DIGEST 24d4c120a040dbe7833f66a1aec0a4e1
+FLF.Thm.Misc
+R23:25 LF.Syn <> <> lib
+R27:29 LF.Cls <> <> lib
+R31:32 LF.Fn <> <> lib
+R34:35 LF.Cx <> <> lib
+R37:40 LF.Core <> <> lib
+R51:54 LF.Syn Name <> mod
+R56:60 LF.Syn Arity <> mod
+R62:65 LF.Syn Term <> mod
+R67:69 LF.Syn Ctx <> mod
+R71:73 LF.Cls Cls <> mod
+R75:76 LF.Fn Fn <> mod
+R78:79 LF.Cx Cx <> mod
+R81:84 LF.Core Core <> mod
+mod 96:99 <> Misc
+prf 134:139 Misc peq_eq
+binder 150:150 <> n:1
+binder 152:152 <> m:2
+R162:166 Corelib.Init.Logic <> ::type_scope:x_'<->'_x not
+R156:160 LF.Syn Name :::x_'≡'_x not
+R155:155 LF.Thm.Misc <> n:1 var
+R161:161 LF.Thm.Misc <> m:2 var
+R168:170 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R167:167 LF.Thm.Misc <> n:1 var
+R171:171 LF.Thm.Misc <> m:2 var
+R471:478 LF.Syn Name peq_base constr
+R500:507 LF.Syn Name peq_next constr
+prf 542:549 Misc pneq_neq
+binder 560:560 <> n:3
+binder 562:562 <> m:4
+R573:577 Corelib.Init.Logic <> ::type_scope:x_'<->'_x not
+R565:568 LF.Syn Name pneq ind
+R570:570 LF.Thm.Misc <> n:3 var
+R572:572 LF.Thm.Misc <> m:4 var
+R579:582 Corelib.Init.Logic <> ::type_scope:x_'<>'_x not
+R578:578 LF.Thm.Misc <> n:3 var
+R583:583 LF.Thm.Misc <> m:4 var
+R1023:1036 LF.Syn Name pneq_base_next constr
+R1058:1071 LF.Syn Name pneq_next_base constr
+R1093:1106 LF.Syn Name pneq_next_next constr
+prf 1199:1207 Misc pgte_refl
+binder 1218:1218 <> n:5
+R1222:1226 LF.Syn Name :::x_'≥'_x not
+R1221:1221 LF.Thm.Misc <> n:5 var
+R1227:1227 LF.Thm.Misc <> n:5 var
+R1293:1301 LF.Syn Name pgte_base constr
+R1321:1329 LF.Syn Name pgte_next constr
+prf 1364:1374 Misc pgte_weaken
+binder 1385:1385 <> n:6
+binder 1387:1387 <> m:7
+R1400:1403 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R1391:1395 LF.Syn Name :::x_'≥'_x not
+R1390:1390 LF.Thm.Misc <> n:6 var
+R1397:1399 LF.Syn Name :::x_'⁺' not
+R1396:1396 LF.Thm.Misc <> m:7 var
+R1405:1409 LF.Syn Name :::x_'≥'_x not
+R1404:1404 LF.Thm.Misc <> n:6 var
+R1410:1410 LF.Thm.Misc <> m:7 var
+R1687:1695 LF.Syn Name pgte_base constr
+R1717:1725 LF.Syn Name pgte_next constr
+prf 1826:1839 Misc pgte_lt_absurd
+binder 1850:1850 <> m:8
+binder 1852:1852 <> c:9
+R1862:1865 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R1856:1860 LF.Syn Name :::x_'≥'_x not
+R1855:1855 LF.Thm.Misc <> m:8 var
+R1861:1861 LF.Thm.Misc <> c:9 var
+R1876:1879 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R1867:1871 LF.Syn Name :::x_'≥'_x not
+R1866:1866 LF.Thm.Misc <> c:9 var
+R1873:1875 LF.Syn Name :::x_'⁺' not
+R1872:1872 LF.Thm.Misc <> m:8 var
+R1880:1884 Corelib.Init.Logic <> False ind
+prf 2321:2336 Misc pgte_succ_absurd
+binder 2347:2347 <> m:10
+R2360:2363 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R2351:2355 LF.Syn Name :::x_'≥'_x not
+R2350:2350 LF.Thm.Misc <> m:10 var
+R2357:2359 LF.Syn Name :::x_'⁺' not
+R2356:2356 LF.Thm.Misc <> m:10 var
+R2364:2368 Corelib.Init.Logic <> False ind
+R2403:2416 LF.Thm.Misc Misc pgte_lt_absurd thm
+R2423:2431 LF.Thm.Misc Misc pgte_refl thm
+prf 2458:2467 Misc pgte_cases
+binder 2478:2478 <> n:11
+binder 2480:2480 <> m:12
+R2490:2493 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R2484:2488 LF.Syn Name :::x_'≥'_x not
+R2483:2483 LF.Thm.Misc <> n:11 var
+R2489:2489 LF.Thm.Misc <> m:12 var
+R2495:2499 LF.Syn Name :::x_'≥'_x not
+R2494:2494 LF.Thm.Misc <> m:12 var
+R2501:2503 LF.Syn Name :::x_'⁺' not
+R2500:2500 LF.Thm.Misc <> n:11 var
+R2606:2614 LF.Syn Name pgte_base constr
+R2641:2649 LF.Syn Name pgte_next constr
+R2658:2666 LF.Syn Name pgte_base constr
+R2692:2700 LF.Syn Name pgte_base constr
+R2771:2779 LF.Syn Name pgte_next constr
+R2819:2827 LF.Syn Name pgte_next constr
+prf 2863:2875 Misc pgte_eq_or_gt
+binder 2886:2886 <> m:13
+binder 2888:2888 <> n:14
+R2898:2901 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R2892:2896 LF.Syn Name :::x_'≥'_x not
+R2891:2891 LF.Thm.Misc <> m:13 var
+R2897:2897 LF.Thm.Misc <> n:14 var
+R2907:2910 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R2903:2905 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R2902:2902 LF.Thm.Misc <> m:13 var
+R2906:2906 LF.Thm.Misc <> n:14 var
+R2912:2916 LF.Syn Name :::x_'≥'_x not
+R2911:2911 LF.Thm.Misc <> m:13 var
+R2918:2920 LF.Syn Name :::x_'⁺' not
+R2917:2917 LF.Thm.Misc <> n:14 var
+R3133:3141 LF.Syn Name pgte_next constr
+R3150:3158 LF.Syn Name pgte_base constr
+R3304:3312 LF.Syn Name pgte_next constr
+prf 3348:3356 Misc add_total
+binder 3367:3367 <> n:15
+binder 3369:3369 <> m:16
+R3372:3378 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R3380:3381 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+binder 3379:3379 <> p:17
+R3383:3387 LF.Syn Name :::x_'⊕'_x_'↦'_x not
+R3389:3393 LF.Syn Name :::x_'⊕'_x_'↦'_x not
+R3382:3382 LF.Thm.Misc <> n:15 var
+R3388:3388 LF.Thm.Misc <> m:16 var
+R3394:3394 LF.Thm.Misc <> p:17 var
+R3480:3487 LF.Syn Name add_base constr
+R3547:3549 LF.Syn Name :::x_'⁺' not
+R3558:3565 LF.Syn Name add_next constr
+prf 3600:3606 Misc add_det
+binder 3617:3617 <> n:18
+binder 3619:3619 <> m:19
+binder 3621:3621 <> p:20
+R3637:3640 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R3625:3629 LF.Syn Name :::x_'⊕'_x_'↦'_x not
+R3631:3635 LF.Syn Name :::x_'⊕'_x_'↦'_x not
+R3624:3624 LF.Thm.Misc <> n:18 var
+R3630:3630 LF.Thm.Misc <> m:19 var
+R3636:3636 LF.Thm.Misc <> p:20 var
+binder 3648:3649 <> p':21
+R3666:3669 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R3653:3657 LF.Syn Name :::x_'⊕'_x_'↦'_x not
+R3659:3663 LF.Syn Name :::x_'⊕'_x_'↦'_x not
+R3652:3652 LF.Thm.Misc <> n:18 var
+R3658:3658 LF.Thm.Misc <> m:19 var
+R3664:3665 LF.Thm.Misc <> p':21 var
+R3671:3673 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R3670:3670 LF.Thm.Misc <> p:20 var
+R3674:3675 LF.Thm.Misc <> p':21 var
+prf 4012:4024 Misc shift_var_inv
+binder 4035:4035 <> c:22
+binder 4037:4037 <> d:23
+binder 4039:4039 <> m:24
+binder 4041:4041 <> z:25
+R4065:4076 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R4044:4048 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R4050:4052 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R4054:4056 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R4059:4063 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R4049:4049 LF.Thm.Misc <> c:22 var
+R4053:4053 LF.Thm.Misc <> d:23 var
+R4057:4057 LF.Syn Term ::term_scope:'&'_x not
+R4058:4058 LF.Thm.Misc <> m:24 var
+R4064:4064 LF.Thm.Misc <> z:25 var
+R4077:4077 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R4122:4127 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R4148:4148 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R4085:4088 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R4079:4083 LF.Syn Name :::x_'≥'_x not
+R4078:4078 LF.Thm.Misc <> m:24 var
+R4084:4084 LF.Thm.Misc <> c:22 var
+R4089:4095 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R4097:4098 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+binder 4096:4096 <> o:26
+R4112:4115 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R4100:4104 LF.Syn Name :::x_'⊕'_x_'↦'_x not
+R4106:4110 LF.Syn Name :::x_'⊕'_x_'↦'_x not
+R4099:4099 LF.Thm.Misc <> m:24 var
+R4105:4105 LF.Thm.Misc <> d:23 var
+R4111:4111 LF.Thm.Misc <> o:26 var
+R4117:4119 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R4116:4116 LF.Thm.Misc <> z:25 var
+R4120:4120 LF.Syn Term ::term_scope:'&'_x not
+R4121:4121 LF.Thm.Misc <> o:26 var
+R4138:4141 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R4129:4133 LF.Syn Name :::x_'≥'_x not
+R4128:4128 LF.Thm.Misc <> c:22 var
+R4135:4137 LF.Syn Name :::x_'⁺' not
+R4134:4134 LF.Thm.Misc <> m:24 var
+R4143:4145 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R4142:4142 LF.Thm.Misc <> z:25 var
+R4146:4146 LF.Syn Term ::term_scope:'&'_x not
+R4147:4147 LF.Thm.Misc <> m:24 var
+prf 4424:4436 Misc shift_app_inv
+binder 4447:4447 <> c:27
+binder 4449:4449 <> d:28
+binder 4451:4451 <> f:29
+binder 4453:4453 <> x:30
+binder 4455:4455 <> z:31
+R4483:4494 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R4458:4462 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R4464:4466 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R4468:4470 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R4477:4481 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R4463:4463 LF.Thm.Misc <> c:27 var
+R4467:4467 LF.Thm.Misc <> d:28 var
+R4472:4475 LF.Syn Term ::term_scope:x_'·'_x not
+R4471:4471 LF.Thm.Misc <> f:29 var
+R4476:4476 LF.Thm.Misc <> x:30 var
+R4482:4482 LF.Thm.Misc <> z:31 var
+R4495:4501 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R4507:4508 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+binder 4502:4503 <> f':32
+binder 4505:4506 <> x':33
+R4521:4524 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R4510:4512 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R4509:4509 LF.Thm.Misc <> z:31 var
+R4515:4518 LF.Syn Term ::term_scope:x_'·'_x not
+R4513:4514 LF.Thm.Misc <> f':32 var
+R4519:4520 LF.Thm.Misc <> x':33 var
+R4546:4549 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R4525:4529 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R4531:4533 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R4535:4537 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R4539:4543 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R4530:4530 LF.Thm.Misc <> c:27 var
+R4534:4534 LF.Thm.Misc <> d:28 var
+R4538:4538 LF.Thm.Misc <> f:29 var
+R4544:4545 LF.Thm.Misc <> f':32 var
+R4550:4554 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R4556:4558 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R4560:4562 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R4564:4568 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R4555:4555 LF.Thm.Misc <> c:27 var
+R4559:4559 LF.Thm.Misc <> d:28 var
+R4563:4563 LF.Thm.Misc <> x:30 var
+R4569:4570 LF.Thm.Misc <> x':33 var
+prf 4753:4765 Misc shift_lam_inv
+binder 4776:4776 <> c:34
+binder 4778:4778 <> d:35
+binder 4780:4780 <> t:36
+binder 4782:4782 <> y:37
+binder 4784:4784 <> z:38
+R4815:4826 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R4787:4791 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R4793:4795 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R4797:4799 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R4809:4813 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R4792:4792 LF.Thm.Misc <> c:34 var
+R4796:4796 LF.Thm.Misc <> d:35 var
+R4800:4803 LF.Syn Term ::term_scope:'λ['_x_']'_x not
+R4805:4807 LF.Syn Term ::term_scope:'λ['_x_']'_x not
+R4804:4804 LF.Thm.Misc <> t:36 var
+R4808:4808 LF.Thm.Misc <> y:37 var
+R4814:4814 LF.Thm.Misc <> z:38 var
+R4827:4833 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R4839:4840 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+binder 4834:4835 <> t':39
+binder 4837:4838 <> y':40
+R4856:4859 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R4842:4844 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R4841:4841 LF.Thm.Misc <> z:38 var
+R4845:4848 LF.Syn Term ::term_scope:'λ['_x_']'_x not
+R4851:4853 LF.Syn Term ::term_scope:'λ['_x_']'_x not
+R4849:4850 LF.Thm.Misc <> t':39 var
+R4854:4855 LF.Thm.Misc <> y':40 var
+R4881:4884 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R4860:4864 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R4866:4868 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R4870:4872 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R4874:4878 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R4865:4865 LF.Thm.Misc <> c:34 var
+R4869:4869 LF.Thm.Misc <> d:35 var
+R4873:4873 LF.Thm.Misc <> t:36 var
+R4879:4880 LF.Thm.Misc <> t':39 var
+R4885:4889 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R4894:4896 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R4898:4900 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R4902:4906 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R4891:4893 LF.Syn Name :::x_'⁺' not
+R4890:4890 LF.Thm.Misc <> c:34 var
+R4897:4897 LF.Thm.Misc <> d:35 var
+R4901:4901 LF.Thm.Misc <> y:37 var
+R4907:4908 LF.Thm.Misc <> y':40 var
+prf 5091:5104 Misc shift_tlam_inv
+binder 5115:5115 <> c:41
+binder 5117:5117 <> d:42
+binder 5119:5119 <> k:43
+binder 5121:5121 <> y:44
+binder 5123:5123 <> z:45
+R5154:5165 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R5126:5130 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R5132:5134 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R5136:5138 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R5148:5152 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R5131:5131 LF.Thm.Misc <> c:41 var
+R5135:5135 LF.Thm.Misc <> d:42 var
+R5139:5142 LF.Syn Term ::term_scope:'Λ['_x_']'_x not
+R5144:5146 LF.Syn Term ::term_scope:'Λ['_x_']'_x not
+R5143:5143 LF.Thm.Misc <> k:43 var
+R5147:5147 LF.Thm.Misc <> y:44 var
+R5153:5153 LF.Thm.Misc <> z:45 var
+R5166:5172 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R5178:5179 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+binder 5173:5174 <> k':46
+binder 5176:5177 <> y':47
+R5195:5198 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R5181:5183 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5180:5180 LF.Thm.Misc <> z:45 var
+R5184:5187 LF.Syn Term ::term_scope:'Λ['_x_']'_x not
+R5190:5192 LF.Syn Term ::term_scope:'Λ['_x_']'_x not
+R5188:5189 LF.Thm.Misc <> k':46 var
+R5193:5194 LF.Thm.Misc <> y':47 var
+R5220:5223 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R5199:5203 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R5205:5207 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R5209:5211 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R5213:5217 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R5204:5204 LF.Thm.Misc <> c:41 var
+R5208:5208 LF.Thm.Misc <> d:42 var
+R5212:5212 LF.Thm.Misc <> k:43 var
+R5218:5219 LF.Thm.Misc <> k':46 var
+R5224:5228 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R5233:5235 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R5237:5239 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R5241:5245 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R5230:5232 LF.Syn Name :::x_'⁺' not
+R5229:5229 LF.Thm.Misc <> c:41 var
+R5236:5236 LF.Thm.Misc <> d:42 var
+R5240:5240 LF.Thm.Misc <> y:44 var
+R5246:5247 LF.Thm.Misc <> y':47 var
+prf 5430:5441 Misc shift_pi_inv
+binder 5452:5452 <> c:48
+binder 5454:5454 <> d:49
+binder 5456:5456 <> t:50
+binder 5458:5458 <> u:51
+binder 5460:5460 <> z:52
+R5491:5502 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R5463:5467 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R5469:5471 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R5473:5475 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R5485:5489 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R5468:5468 LF.Thm.Misc <> c:48 var
+R5472:5472 LF.Thm.Misc <> d:49 var
+R5476:5479 LF.Syn Term ::term_scope:'Π['_x_']'_x not
+R5481:5483 LF.Syn Term ::term_scope:'Π['_x_']'_x not
+R5480:5480 LF.Thm.Misc <> t:50 var
+R5484:5484 LF.Thm.Misc <> u:51 var
+R5490:5490 LF.Thm.Misc <> z:52 var
+R5503:5509 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R5515:5516 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+binder 5510:5511 <> t':53
+binder 5513:5514 <> u':54
+R5532:5535 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R5518:5520 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5517:5517 LF.Thm.Misc <> z:52 var
+R5521:5524 LF.Syn Term ::term_scope:'Π['_x_']'_x not
+R5527:5529 LF.Syn Term ::term_scope:'Π['_x_']'_x not
+R5525:5526 LF.Thm.Misc <> t':53 var
+R5530:5531 LF.Thm.Misc <> u':54 var
+R5557:5560 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R5536:5540 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R5542:5544 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R5546:5548 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R5550:5554 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R5541:5541 LF.Thm.Misc <> c:48 var
+R5545:5545 LF.Thm.Misc <> d:49 var
+R5549:5549 LF.Thm.Misc <> t:50 var
+R5555:5556 LF.Thm.Misc <> t':53 var
+R5561:5565 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R5570:5572 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R5574:5576 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R5578:5582 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R5567:5569 LF.Syn Name :::x_'⁺' not
+R5566:5566 LF.Thm.Misc <> c:48 var
+R5573:5573 LF.Thm.Misc <> d:49 var
+R5577:5577 LF.Thm.Misc <> u:51 var
+R5583:5584 LF.Thm.Misc <> u':54 var
+prf 5767:5782 Misc shift_forall_inv
+binder 5793:5793 <> c:55
+binder 5795:5795 <> d:56
+binder 5797:5797 <> k:57
+binder 5799:5799 <> t:58
+binder 5801:5801 <> z:59
+R5833:5844 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R5804:5808 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R5810:5812 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R5814:5816 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R5827:5831 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R5809:5809 LF.Thm.Misc <> c:55 var
+R5813:5813 LF.Thm.Misc <> d:56 var
+R5817:5821 LF.Syn Term ::term_scope:'∀['_x_']'_x not
+R5823:5825 LF.Syn Term ::term_scope:'∀['_x_']'_x not
+R5822:5822 LF.Thm.Misc <> k:57 var
+R5826:5826 LF.Thm.Misc <> t:58 var
+R5832:5832 LF.Thm.Misc <> z:59 var
+R5845:5851 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R5857:5858 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+binder 5852:5853 <> k':60
+binder 5855:5856 <> t':61
+R5875:5878 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R5860:5862 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R5859:5859 LF.Thm.Misc <> z:59 var
+R5863:5867 LF.Syn Term ::term_scope:'∀['_x_']'_x not
+R5870:5872 LF.Syn Term ::term_scope:'∀['_x_']'_x not
+R5868:5869 LF.Thm.Misc <> k':60 var
+R5873:5874 LF.Thm.Misc <> t':61 var
+R5900:5903 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R5879:5883 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R5885:5887 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R5889:5891 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R5893:5897 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R5884:5884 LF.Thm.Misc <> c:55 var
+R5888:5888 LF.Thm.Misc <> d:56 var
+R5892:5892 LF.Thm.Misc <> k:57 var
+R5898:5899 LF.Thm.Misc <> k':60 var
+R5904:5908 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R5913:5915 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R5917:5919 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R5921:5925 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R5910:5912 LF.Syn Name :::x_'⁺' not
+R5909:5909 LF.Thm.Misc <> c:55 var
+R5916:5916 LF.Thm.Misc <> d:56 var
+R5920:5920 LF.Thm.Misc <> t:58 var
+R5926:5927 LF.Thm.Misc <> t':61 var
+prf 6110:6123 Misc shift_star_inv
+binder 6134:6134 <> c:62
+binder 6136:6136 <> d:63
+binder 6138:6138 <> z:64
+R6163:6166 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R6141:6145 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R6147:6149 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R6151:6153 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R6157:6161 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R6146:6146 LF.Thm.Misc <> c:62 var
+R6150:6150 LF.Thm.Misc <> d:63 var
+R6154:6156 LF.Syn Term ::term_scope:'⋆' not
+R6162:6162 LF.Thm.Misc <> z:64 var
+R6168:6170 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6167:6167 LF.Thm.Misc <> z:64 var
+R6171:6173 LF.Syn Term ::term_scope:'⋆' not
+prf 6249:6263 Misc shift_arrow_inv
+binder 6274:6274 <> c:65
+binder 6276:6276 <> d:66
+binder 6278:6278 <> t:67
+binder 6280:6280 <> k:68
+binder 6282:6282 <> z:69
+R6311:6322 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R6285:6289 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R6291:6293 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R6295:6297 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R6305:6309 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R6290:6290 LF.Thm.Misc <> c:65 var
+R6294:6294 LF.Thm.Misc <> d:66 var
+R6299:6303 LF.Syn Term ::term_scope:x_'⇒'_x not
+R6298:6298 LF.Thm.Misc <> t:67 var
+R6304:6304 LF.Thm.Misc <> k:68 var
+R6310:6310 LF.Thm.Misc <> z:69 var
+R6323:6329 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R6335:6336 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+binder 6330:6331 <> t':70
+binder 6333:6334 <> k':71
+R6350:6353 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R6338:6340 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6337:6337 LF.Thm.Misc <> z:69 var
+R6343:6347 LF.Syn Term ::term_scope:x_'⇒'_x not
+R6341:6342 LF.Thm.Misc <> t':70 var
+R6348:6349 LF.Thm.Misc <> k':71 var
+R6375:6378 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R6354:6358 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R6360:6362 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R6364:6366 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R6368:6372 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R6359:6359 LF.Thm.Misc <> c:65 var
+R6363:6363 LF.Thm.Misc <> d:66 var
+R6367:6367 LF.Thm.Misc <> t:67 var
+R6373:6374 LF.Thm.Misc <> t':70 var
+R6379:6383 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R6385:6387 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R6389:6391 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R6393:6397 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R6384:6384 LF.Thm.Misc <> c:65 var
+R6388:6388 LF.Thm.Misc <> d:66 var
+R6392:6392 LF.Thm.Misc <> k:68 var
+R6398:6399 LF.Thm.Misc <> k':71 var
+prf 6698:6710 Misc subst_var_inv
+binder 6721:6721 <> n:72
+binder 6723:6723 <> s:73
+binder 6725:6725 <> m:74
+binder 6727:6727 <> z:75
+R6753:6764 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R6730:6733 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R6735:6738 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R6740:6744 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R6747:6751 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R6734:6734 LF.Thm.Misc <> n:72 var
+R6739:6739 LF.Thm.Misc <> s:73 var
+R6745:6745 LF.Syn Term ::term_scope:'&'_x not
+R6746:6746 LF.Thm.Misc <> m:74 var
+R6752:6752 LF.Thm.Misc <> z:75 var
+R6765:6765 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R6795:6807 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R6771:6774 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R6767:6769 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6766:6766 LF.Thm.Misc <> n:72 var
+R6770:6770 LF.Thm.Misc <> m:74 var
+R6775:6779 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R6781:6783 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R6785:6787 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R6789:6793 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R6784:6784 LF.Thm.Misc <> n:72 var
+R6788:6788 LF.Thm.Misc <> s:73 var
+R6794:6794 LF.Thm.Misc <> z:75 var
+R6808:6808 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R6852:6865 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R6886:6886 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R6809:6815 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R6818:6819 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+binder 6816:6817 <> m':76
+R6829:6832 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R6821:6823 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6820:6820 LF.Thm.Misc <> m:74 var
+R6826:6828 LF.Syn Name :::x_'⁺' not
+R6824:6825 LF.Thm.Misc <> m':76 var
+R6841:6844 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R6835:6839 LF.Syn Name :::x_'≥'_x not
+R6833:6834 LF.Thm.Misc <> m':76 var
+R6840:6840 LF.Thm.Misc <> n:72 var
+R6846:6848 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6845:6845 LF.Thm.Misc <> z:75 var
+R6849:6849 LF.Syn Term ::term_scope:'&'_x not
+R6850:6851 LF.Thm.Misc <> m':76 var
+R6876:6879 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R6867:6871 LF.Syn Name :::x_'≥'_x not
+R6866:6866 LF.Thm.Misc <> n:72 var
+R6873:6875 LF.Syn Name :::x_'⁺' not
+R6872:6872 LF.Thm.Misc <> m:74 var
+R6881:6883 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R6880:6880 LF.Thm.Misc <> z:75 var
+R6884:6884 LF.Syn Term ::term_scope:'&'_x not
+R6885:6885 LF.Thm.Misc <> m:74 var
+R7058:7063 LF.Thm.Misc Misc peq_eq thm
+prf 7269:7281 Misc subst_app_inv
+binder 7292:7292 <> n:77
+binder 7294:7294 <> s:78
+binder 7296:7296 <> f:79
+binder 7298:7298 <> x:80
+binder 7300:7300 <> z:81
+R7330:7341 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R7303:7306 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R7308:7311 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R7313:7317 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R7324:7328 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R7307:7307 LF.Thm.Misc <> n:77 var
+R7312:7312 LF.Thm.Misc <> s:78 var
+R7319:7322 LF.Syn Term ::term_scope:x_'·'_x not
+R7318:7318 LF.Thm.Misc <> f:79 var
+R7323:7323 LF.Thm.Misc <> x:80 var
+R7329:7329 LF.Thm.Misc <> z:81 var
+R7342:7348 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R7354:7355 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+binder 7349:7350 <> f':82
+binder 7352:7353 <> x':83
+R7368:7371 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R7357:7359 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7356:7356 LF.Thm.Misc <> z:81 var
+R7362:7365 LF.Syn Term ::term_scope:x_'·'_x not
+R7360:7361 LF.Thm.Misc <> f':82 var
+R7366:7367 LF.Thm.Misc <> x':83 var
+R7395:7398 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R7372:7375 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R7377:7380 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R7382:7386 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R7388:7392 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R7376:7376 LF.Thm.Misc <> n:77 var
+R7381:7381 LF.Thm.Misc <> s:78 var
+R7387:7387 LF.Thm.Misc <> f:79 var
+R7393:7394 LF.Thm.Misc <> f':82 var
+R7399:7402 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R7404:7407 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R7409:7413 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R7415:7419 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R7403:7403 LF.Thm.Misc <> n:77 var
+R7408:7408 LF.Thm.Misc <> s:78 var
+R7414:7414 LF.Thm.Misc <> x:80 var
+R7420:7421 LF.Thm.Misc <> x':83 var
+prf 7606:7618 Misc subst_lam_inv
+binder 7629:7629 <> n:84
+binder 7631:7631 <> s:85
+binder 7633:7633 <> t:86
+binder 7635:7635 <> y:87
+binder 7637:7637 <> z:88
+R7670:7681 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R7640:7643 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R7645:7648 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R7650:7654 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R7664:7668 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R7644:7644 LF.Thm.Misc <> n:84 var
+R7649:7649 LF.Thm.Misc <> s:85 var
+R7655:7658 LF.Syn Term ::term_scope:'λ['_x_']'_x not
+R7660:7662 LF.Syn Term ::term_scope:'λ['_x_']'_x not
+R7659:7659 LF.Thm.Misc <> t:86 var
+R7663:7663 LF.Thm.Misc <> y:87 var
+R7669:7669 LF.Thm.Misc <> z:88 var
+R7682:7688 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R7694:7695 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+binder 7689:7690 <> t':89
+binder 7692:7693 <> y':90
+R7711:7714 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R7697:7699 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R7696:7696 LF.Thm.Misc <> z:88 var
+R7700:7703 LF.Syn Term ::term_scope:'λ['_x_']'_x not
+R7706:7708 LF.Syn Term ::term_scope:'λ['_x_']'_x not
+R7704:7705 LF.Thm.Misc <> t':89 var
+R7709:7710 LF.Thm.Misc <> y':90 var
+R7738:7741 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R7715:7718 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R7720:7723 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R7725:7729 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R7731:7735 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R7719:7719 LF.Thm.Misc <> n:84 var
+R7724:7724 LF.Thm.Misc <> s:85 var
+R7730:7730 LF.Thm.Misc <> t:86 var
+R7736:7737 LF.Thm.Misc <> t':89 var
+R7742:7745 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R7750:7753 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R7755:7759 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R7761:7765 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R7747:7749 LF.Syn Name :::x_'⁺' not
+R7746:7746 LF.Thm.Misc <> n:84 var
+R7754:7754 LF.Thm.Misc <> s:85 var
+R7760:7760 LF.Thm.Misc <> y:87 var
+R7766:7767 LF.Thm.Misc <> y':90 var
+prf 7952:7965 Misc subst_tlam_inv
+binder 7976:7976 <> n:91
+binder 7978:7978 <> s:92
+binder 7980:7980 <> k:93
+binder 7982:7982 <> y:94
+binder 7984:7984 <> z:95
+R8017:8028 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R7987:7990 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R7992:7995 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R7997:8001 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R8011:8015 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R7991:7991 LF.Thm.Misc <> n:91 var
+R7996:7996 LF.Thm.Misc <> s:92 var
+R8002:8005 LF.Syn Term ::term_scope:'Λ['_x_']'_x not
+R8007:8009 LF.Syn Term ::term_scope:'Λ['_x_']'_x not
+R8006:8006 LF.Thm.Misc <> k:93 var
+R8010:8010 LF.Thm.Misc <> y:94 var
+R8016:8016 LF.Thm.Misc <> z:95 var
+R8029:8035 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R8041:8042 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+binder 8036:8037 <> k':96
+binder 8039:8040 <> y':97
+R8058:8061 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R8044:8046 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R8043:8043 LF.Thm.Misc <> z:95 var
+R8047:8050 LF.Syn Term ::term_scope:'Λ['_x_']'_x not
+R8053:8055 LF.Syn Term ::term_scope:'Λ['_x_']'_x not
+R8051:8052 LF.Thm.Misc <> k':96 var
+R8056:8057 LF.Thm.Misc <> y':97 var
+R8085:8088 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R8062:8065 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R8067:8070 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R8072:8076 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R8078:8082 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R8066:8066 LF.Thm.Misc <> n:91 var
+R8071:8071 LF.Thm.Misc <> s:92 var
+R8077:8077 LF.Thm.Misc <> k:93 var
+R8083:8084 LF.Thm.Misc <> k':96 var
+R8089:8092 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R8097:8100 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R8102:8106 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R8108:8112 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R8094:8096 LF.Syn Name :::x_'⁺' not
+R8093:8093 LF.Thm.Misc <> n:91 var
+R8101:8101 LF.Thm.Misc <> s:92 var
+R8107:8107 LF.Thm.Misc <> y:94 var
+R8113:8114 LF.Thm.Misc <> y':97 var
+prf 8299:8310 Misc subst_pi_inv
+binder 8321:8321 <> n:98
+binder 8323:8323 <> s:99
+binder 8325:8325 <> t:100
+binder 8327:8327 <> u:101
+binder 8329:8329 <> z:102
+R8362:8373 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R8332:8335 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R8337:8340 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R8342:8346 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R8356:8360 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R8336:8336 LF.Thm.Misc <> n:98 var
+R8341:8341 LF.Thm.Misc <> s:99 var
+R8347:8350 LF.Syn Term ::term_scope:'Π['_x_']'_x not
+R8352:8354 LF.Syn Term ::term_scope:'Π['_x_']'_x not
+R8351:8351 LF.Thm.Misc <> t:100 var
+R8355:8355 LF.Thm.Misc <> u:101 var
+R8361:8361 LF.Thm.Misc <> z:102 var
+R8374:8380 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R8386:8387 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+binder 8381:8382 <> t':103
+binder 8384:8385 <> u':104
+R8403:8406 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R8389:8391 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R8388:8388 LF.Thm.Misc <> z:102 var
+R8392:8395 LF.Syn Term ::term_scope:'Π['_x_']'_x not
+R8398:8400 LF.Syn Term ::term_scope:'Π['_x_']'_x not
+R8396:8397 LF.Thm.Misc <> t':103 var
+R8401:8402 LF.Thm.Misc <> u':104 var
+R8430:8433 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R8407:8410 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R8412:8415 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R8417:8421 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R8423:8427 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R8411:8411 LF.Thm.Misc <> n:98 var
+R8416:8416 LF.Thm.Misc <> s:99 var
+R8422:8422 LF.Thm.Misc <> t:100 var
+R8428:8429 LF.Thm.Misc <> t':103 var
+R8434:8437 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R8442:8445 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R8447:8451 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R8453:8457 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R8439:8441 LF.Syn Name :::x_'⁺' not
+R8438:8438 LF.Thm.Misc <> n:98 var
+R8446:8446 LF.Thm.Misc <> s:99 var
+R8452:8452 LF.Thm.Misc <> u:101 var
+R8458:8459 LF.Thm.Misc <> u':104 var
+prf 8644:8659 Misc subst_forall_inv
+binder 8670:8670 <> n:105
+binder 8672:8672 <> s:106
+binder 8674:8674 <> k:107
+binder 8676:8676 <> t:108
+binder 8678:8678 <> z:109
+R8712:8723 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R8681:8684 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R8686:8689 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R8691:8695 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R8706:8710 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R8685:8685 LF.Thm.Misc <> n:105 var
+R8690:8690 LF.Thm.Misc <> s:106 var
+R8696:8700 LF.Syn Term ::term_scope:'∀['_x_']'_x not
+R8702:8704 LF.Syn Term ::term_scope:'∀['_x_']'_x not
+R8701:8701 LF.Thm.Misc <> k:107 var
+R8705:8705 LF.Thm.Misc <> t:108 var
+R8711:8711 LF.Thm.Misc <> z:109 var
+R8724:8730 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R8736:8737 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+binder 8731:8732 <> k':110
+binder 8734:8735 <> t':111
+R8754:8757 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R8739:8741 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R8738:8738 LF.Thm.Misc <> z:109 var
+R8742:8746 LF.Syn Term ::term_scope:'∀['_x_']'_x not
+R8749:8751 LF.Syn Term ::term_scope:'∀['_x_']'_x not
+R8747:8748 LF.Thm.Misc <> k':110 var
+R8752:8753 LF.Thm.Misc <> t':111 var
+R8781:8784 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R8758:8761 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R8763:8766 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R8768:8772 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R8774:8778 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R8762:8762 LF.Thm.Misc <> n:105 var
+R8767:8767 LF.Thm.Misc <> s:106 var
+R8773:8773 LF.Thm.Misc <> k:107 var
+R8779:8780 LF.Thm.Misc <> k':110 var
+R8785:8788 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R8793:8796 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R8798:8802 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R8804:8808 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R8790:8792 LF.Syn Name :::x_'⁺' not
+R8789:8789 LF.Thm.Misc <> n:105 var
+R8797:8797 LF.Thm.Misc <> s:106 var
+R8803:8803 LF.Thm.Misc <> t:108 var
+R8809:8810 LF.Thm.Misc <> t':111 var
+prf 8995:9008 Misc subst_star_inv
+binder 9019:9019 <> n:112
+binder 9021:9021 <> s:113
+binder 9023:9023 <> z:114
+R9050:9053 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R9026:9029 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R9031:9034 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R9036:9040 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R9044:9048 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R9030:9030 LF.Thm.Misc <> n:112 var
+R9035:9035 LF.Thm.Misc <> s:113 var
+R9041:9043 LF.Syn Term ::term_scope:'⋆' not
+R9049:9049 LF.Thm.Misc <> z:114 var
+R9055:9057 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R9054:9054 LF.Thm.Misc <> z:114 var
+R9058:9060 LF.Syn Term ::term_scope:'⋆' not
+prf 9136:9150 Misc subst_arrow_inv
+binder 9161:9161 <> n:115
+binder 9163:9163 <> s:116
+binder 9165:9165 <> t:117
+binder 9167:9167 <> k:118
+binder 9169:9169 <> z:119
+R9200:9211 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R9172:9175 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R9177:9180 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R9182:9186 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R9194:9198 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R9176:9176 LF.Thm.Misc <> n:115 var
+R9181:9181 LF.Thm.Misc <> s:116 var
+R9188:9192 LF.Syn Term ::term_scope:x_'⇒'_x not
+R9187:9187 LF.Thm.Misc <> t:117 var
+R9193:9193 LF.Thm.Misc <> k:118 var
+R9199:9199 LF.Thm.Misc <> z:119 var
+R9212:9218 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R9224:9225 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+binder 9219:9220 <> t':120
+binder 9222:9223 <> k':121
+R9239:9242 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R9227:9229 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R9226:9226 LF.Thm.Misc <> z:119 var
+R9232:9236 LF.Syn Term ::term_scope:x_'⇒'_x not
+R9230:9231 LF.Thm.Misc <> t':120 var
+R9237:9238 LF.Thm.Misc <> k':121 var
+R9266:9269 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R9243:9246 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R9248:9251 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R9253:9257 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R9259:9263 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R9247:9247 LF.Thm.Misc <> n:115 var
+R9252:9252 LF.Thm.Misc <> s:116 var
+R9258:9258 LF.Thm.Misc <> t:117 var
+R9264:9265 LF.Thm.Misc <> t':120 var
+R9270:9273 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R9275:9278 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R9280:9284 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R9286:9290 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R9274:9274 LF.Thm.Misc <> n:115 var
+R9279:9279 LF.Thm.Misc <> s:116 var
+R9285:9285 LF.Thm.Misc <> k:118 var
+R9291:9292 LF.Thm.Misc <> k':121 var
+prf 9526:9536 Misc shift_total
+binder 9547:9547 <> x:122
+binder 9549:9549 <> c:123
+binder 9551:9551 <> d:124
+R9554:9560 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R9562:9563 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+binder 9561:9561 <> y:125
+R9564:9568 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R9570:9572 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R9574:9576 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R9578:9582 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R9569:9569 LF.Thm.Misc <> c:123 var
+R9573:9573 LF.Thm.Misc <> d:124 var
+R9577:9577 LF.Thm.Misc <> x:122 var
+R9583:9583 LF.Thm.Misc <> y:125 var
+R9842:9851 LF.Thm.Misc Misc pgte_cases thm
+R9897:9905 LF.Thm.Misc Misc add_total thm
+R9943:9943 LF.Syn Term ::term_scope:'&'_x not
+R9953:9964 LF.Fn Fn shift_var_ge constr
+R9999:9999 LF.Syn Term ::term_scope:'&'_x not
+R10009:10020 LF.Fn Fn shift_var_lt constr
+R10119:10122 LF.Syn Term ::term_scope:x_'·'_x not
+R10134:10142 LF.Fn Fn shift_app constr
+R10280:10282 LF.Syn Name :::x_'⁺' not
+R10318:10321 LF.Syn Term ::term_scope:'λ['_x_']'_x not
+R10324:10326 LF.Syn Term ::term_scope:'λ['_x_']'_x not
+R10338:10346 LF.Fn Fn shift_lam constr
+R10409:10411 LF.Syn Name :::x_'⁺' not
+R10447:10450 LF.Syn Term ::term_scope:'Λ['_x_']'_x not
+R10453:10455 LF.Syn Term ::term_scope:'Λ['_x_']'_x not
+R10467:10476 LF.Fn Fn shift_tlam constr
+R10539:10541 LF.Syn Name :::x_'⁺' not
+R10577:10580 LF.Syn Term ::term_scope:'Π['_x_']'_x not
+R10583:10585 LF.Syn Term ::term_scope:'Π['_x_']'_x not
+R10597:10604 LF.Fn Fn shift_pi constr
+R10667:10669 LF.Syn Name :::x_'⁺' not
+R10705:10709 LF.Syn Term ::term_scope:'∀['_x_']'_x not
+R10712:10714 LF.Syn Term ::term_scope:'∀['_x_']'_x not
+R10726:10737 LF.Fn Fn shift_forall constr
+R10770:10772 LF.Syn Term ::term_scope:'⋆' not
+R10781:10790 LF.Fn Fn shift_star constr
+R10878:10882 LF.Syn Term ::term_scope:x_'⇒'_x not
+R10894:10904 LF.Fn Fn shift_arrow constr
+prf 10941:10949 Misc shift_det
+binder 10960:10960 <> c:126
+binder 10962:10962 <> d:127
+binder 10964:10964 <> x:128
+binder 10966:10966 <> y:129
+R10989:10992 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R10969:10973 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R10975:10977 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R10979:10981 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R10983:10987 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R10974:10974 LF.Thm.Misc <> c:126 var
+R10978:10978 LF.Thm.Misc <> d:127 var
+R10982:10982 LF.Thm.Misc <> x:128 var
+R10988:10988 LF.Thm.Misc <> y:129 var
+binder 11000:11001 <> y':130
+R11025:11028 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R11004:11008 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R11010:11012 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R11014:11016 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R11018:11022 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R11009:11009 LF.Thm.Misc <> c:126 var
+R11013:11013 LF.Thm.Misc <> d:127 var
+R11017:11017 LF.Thm.Misc <> x:128 var
+R11023:11024 LF.Thm.Misc <> y':130 var
+R11030:11032 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R11029:11029 LF.Thm.Misc <> y:129 var
+R11033:11034 LF.Thm.Misc <> y':130 var
+R11353:11365 LF.Thm.Misc Misc shift_var_inv thm
+R11433:11445 LF.Thm.Misc Misc shift_var_inv thm
+R11520:11526 LF.Thm.Misc Misc add_det thm
+R11587:11600 LF.Thm.Misc Misc pgte_lt_absurd thm
+R11646:11659 LF.Thm.Misc Misc pgte_lt_absurd thm
+R11723:11735 LF.Thm.Misc Misc shift_app_inv thm
+R11800:11812 LF.Thm.Misc Misc shift_app_inv thm
+R11956:11968 LF.Thm.Misc Misc shift_lam_inv thm
+R12033:12045 LF.Thm.Misc Misc shift_lam_inv thm
+R12189:12202 LF.Thm.Misc Misc shift_tlam_inv thm
+R12267:12280 LF.Thm.Misc Misc shift_tlam_inv thm
+R12424:12435 LF.Thm.Misc Misc shift_pi_inv thm
+R12500:12511 LF.Thm.Misc Misc shift_pi_inv thm
+R12655:12670 LF.Thm.Misc Misc shift_forall_inv thm
+R12735:12750 LF.Thm.Misc Misc shift_forall_inv thm
+R12893:12906 LF.Thm.Misc Misc shift_star_inv thm
+R12919:12932 LF.Thm.Misc Misc shift_star_inv thm
+R12979:12993 LF.Thm.Misc Misc shift_arrow_inv thm
+R13058:13072 LF.Thm.Misc Misc shift_arrow_inv thm
+prf 13217:13231 Misc subst_var_total
+binder 13242:13242 <> n:131
+binder 13244:13244 <> s:132
+binder 13246:13246 <> m:133
+R13249:13255 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R13257:13258 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+binder 13256:13256 <> y:134
+R13259:13262 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R13264:13267 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R13269:13273 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R13276:13280 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R13263:13263 LF.Thm.Misc <> n:131 var
+R13268:13268 LF.Thm.Misc <> s:132 var
+R13274:13274 LF.Syn Term ::term_scope:'&'_x not
+R13275:13275 LF.Thm.Misc <> m:133 var
+R13281:13281 LF.Thm.Misc <> y:134 var
+R13338:13347 LF.Thm.Misc Misc pgte_cases thm
+R13391:13403 LF.Thm.Misc Misc pgte_eq_or_gt thm
+R13532:13542 LF.Thm.Misc Misc shift_total thm
+R13593:13605 LF.Fn Fn subst_var_hit constr
+R13616:13621 LF.Thm.Misc Misc peq_eq thm
+R13801:13801 LF.Syn Term ::term_scope:'&'_x not
+R13812:13826 LF.Fn Fn subst_var_above constr
+R13896:13896 LF.Syn Term ::term_scope:'&'_x not
+R13906:13920 LF.Fn Fn subst_var_below constr
+prf 13956:13966 Misc subst_total
+binder 13977:13977 <> x:135
+binder 13979:13979 <> n:136
+binder 13981:13981 <> s:137
+R13984:13990 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R13992:13993 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+binder 13991:13991 <> y:138
+R13994:13997 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R13999:14002 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R14004:14008 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R14010:14014 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R13998:13998 LF.Thm.Misc <> n:136 var
+R14003:14003 LF.Thm.Misc <> s:137 var
+R14009:14009 LF.Thm.Misc <> x:135 var
+R14015:14015 LF.Thm.Misc <> y:138 var
+R14211:14225 LF.Thm.Misc Misc subst_var_total thm
+R14313:14316 LF.Syn Term ::term_scope:x_'·'_x not
+R14328:14336 LF.Fn Fn subst_app constr
+R14399:14401 LF.Syn Name :::x_'⁺' not
+R14437:14440 LF.Syn Term ::term_scope:'λ['_x_']'_x not
+R14443:14445 LF.Syn Term ::term_scope:'λ['_x_']'_x not
+R14457:14465 LF.Fn Fn subst_lam constr
+R14528:14530 LF.Syn Name :::x_'⁺' not
+R14566:14569 LF.Syn Term ::term_scope:'Λ['_x_']'_x not
+R14572:14574 LF.Syn Term ::term_scope:'Λ['_x_']'_x not
+R14586:14595 LF.Fn Fn subst_tlam constr
+R14658:14660 LF.Syn Name :::x_'⁺' not
+R14696:14699 LF.Syn Term ::term_scope:'Π['_x_']'_x not
+R14702:14704 LF.Syn Term ::term_scope:'Π['_x_']'_x not
+R14716:14723 LF.Fn Fn subst_pi constr
+R14786:14788 LF.Syn Name :::x_'⁺' not
+R14824:14828 LF.Syn Term ::term_scope:'∀['_x_']'_x not
+R14831:14833 LF.Syn Term ::term_scope:'∀['_x_']'_x not
+R14845:14856 LF.Fn Fn subst_forall constr
+R14889:14891 LF.Syn Term ::term_scope:'⋆' not
+R14900:14909 LF.Fn Fn subst_star constr
+R14997:15001 LF.Syn Term ::term_scope:x_'⇒'_x not
+R15013:15023 LF.Fn Fn subst_arrow constr
+prf 15115:15127 Misc subst_var_det
+binder 15138:15138 <> n:139
+binder 15140:15140 <> s:140
+binder 15142:15142 <> m:141
+binder 15144:15144 <> y:142
+R15170:15181 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R15147:15150 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R15152:15155 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R15157:15161 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R15164:15168 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R15151:15151 LF.Thm.Misc <> n:139 var
+R15156:15156 LF.Thm.Misc <> s:140 var
+R15162:15162 LF.Syn Term ::term_scope:'&'_x not
+R15163:15163 LF.Thm.Misc <> m:141 var
+R15169:15169 LF.Thm.Misc <> y:142 var
+binder 15189:15190 <> y':143
+R15217:15220 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R15193:15196 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R15198:15201 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R15203:15207 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R15210:15214 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R15197:15197 LF.Thm.Misc <> n:139 var
+R15202:15202 LF.Thm.Misc <> s:140 var
+R15208:15208 LF.Syn Term ::term_scope:'&'_x not
+R15209:15209 LF.Thm.Misc <> m:141 var
+R15215:15216 LF.Thm.Misc <> y':143 var
+R15222:15224 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R15221:15221 LF.Thm.Misc <> y:142 var
+R15225:15226 LF.Thm.Misc <> y':143 var
+R15293:15305 LF.Thm.Misc Misc subst_var_inv thm
+R15411:15423 LF.Thm.Misc Misc subst_var_inv thm
+R15505:15513 LF.Thm.Misc Misc shift_det thm
+R15563:15578 LF.Thm.Misc Misc pgte_succ_absurd thm
+R15618:15633 LF.Thm.Misc Misc pgte_succ_absurd thm
+R15687:15699 LF.Thm.Misc Misc subst_var_inv thm
+R15794:15809 LF.Thm.Misc Misc pgte_succ_absurd thm
+R15893:15906 LF.Thm.Misc Misc pgte_lt_absurd thm
+R15917:15927 LF.Thm.Misc Misc pgte_weaken thm
+R15984:15996 LF.Thm.Misc Misc subst_var_inv thm
+R16092:16107 LF.Thm.Misc Misc pgte_succ_absurd thm
+R16146:16159 LF.Thm.Misc Misc pgte_lt_absurd thm
+R16171:16181 LF.Thm.Misc Misc pgte_weaken thm
+prf 16242:16250 Misc subst_det
+binder 16261:16261 <> n:144
+binder 16263:16263 <> s:145
+binder 16265:16265 <> x:146
+binder 16267:16267 <> y:147
+R16292:16295 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R16270:16273 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R16275:16278 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R16280:16284 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R16286:16290 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R16274:16274 LF.Thm.Misc <> n:144 var
+R16279:16279 LF.Thm.Misc <> s:145 var
+R16285:16285 LF.Thm.Misc <> x:146 var
+R16291:16291 LF.Thm.Misc <> y:147 var
+binder 16303:16304 <> y':148
+R16330:16333 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R16307:16310 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R16312:16315 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R16317:16321 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R16323:16327 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R16311:16311 LF.Thm.Misc <> n:144 var
+R16316:16316 LF.Thm.Misc <> s:145 var
+R16322:16322 LF.Thm.Misc <> x:146 var
+R16328:16329 LF.Thm.Misc <> y':148 var
+R16335:16337 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R16334:16334 LF.Thm.Misc <> y:147 var
+R16338:16339 LF.Thm.Misc <> y':148 var
+R16577:16589 LF.Thm.Misc Misc subst_var_det thm
+R16629:16641 LF.Thm.Misc Misc subst_app_inv thm
+R16706:16718 LF.Thm.Misc Misc subst_app_inv thm
+R16858:16870 LF.Thm.Misc Misc subst_lam_inv thm
+R16935:16947 LF.Thm.Misc Misc subst_lam_inv thm
+R17087:17100 LF.Thm.Misc Misc subst_tlam_inv thm
+R17165:17178 LF.Thm.Misc Misc subst_tlam_inv thm
+R17318:17329 LF.Thm.Misc Misc subst_pi_inv thm
+R17394:17405 LF.Thm.Misc Misc subst_pi_inv thm
+R17545:17560 LF.Thm.Misc Misc subst_forall_inv thm
+R17625:17640 LF.Thm.Misc Misc subst_forall_inv thm
+R17779:17792 LF.Thm.Misc Misc subst_star_inv thm
+R17805:17818 LF.Thm.Misc Misc subst_star_inv thm
+R17865:17879 LF.Thm.Misc Misc subst_arrow_inv thm
+R17944:17958 LF.Thm.Misc Misc subst_arrow_inv thm
+prf 18122:18130 Misc erase_det
+binder 18141:18141 <> t:149
+binder 18143:18143 <> a:150
+R18161:18164 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R18146:18149 LF.Fn Fn :::'⌊'_x_'⌋'_'↦'_x not
+R18151:18159 LF.Fn Fn :::'⌊'_x_'⌋'_'↦'_x not
+R18150:18150 LF.Thm.Misc <> t:149 var
+R18160:18160 LF.Thm.Misc <> a:150 var
+binder 18172:18173 <> a':151
+R18192:18195 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R18176:18179 LF.Fn Fn :::'⌊'_x_'⌋'_'↦'_x not
+R18181:18189 LF.Fn Fn :::'⌊'_x_'⌋'_'↦'_x not
+R18180:18180 LF.Thm.Misc <> t:149 var
+R18190:18191 LF.Thm.Misc <> a':151 var
+R18197:18199 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R18196:18196 LF.Thm.Misc <> a:150 var
+R18200:18201 LF.Thm.Misc <> a':151 var
+prf 18785:18797 Misc erase_app_inv
+binder 18808:18808 <> f:152
+binder 18810:18810 <> x:153
+binder 18812:18812 <> a:154
+R18835:18838 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R18815:18818 LF.Fn Fn :::'⌊'_x_'⌋'_'↦'_x not
+R18825:18833 LF.Fn Fn :::'⌊'_x_'⌋'_'↦'_x not
+R18820:18823 LF.Syn Term ::term_scope:x_'·'_x not
+R18819:18819 LF.Thm.Misc <> f:152 var
+R18824:18824 LF.Thm.Misc <> x:153 var
+R18834:18834 LF.Thm.Misc <> a:154 var
+R18839:18842 LF.Fn Fn :::'⌊'_x_'⌋'_'↦'_x not
+R18844:18852 LF.Fn Fn :::'⌊'_x_'⌋'_'↦'_x not
+R18843:18843 LF.Thm.Misc <> f:152 var
+R18853:18853 LF.Thm.Misc <> a:154 var
+prf 18957:18968 Misc erase_pi_inv
+binder 18979:18979 <> t:155
+binder 18981:18981 <> u:156
+binder 18983:18983 <> c:157
+R19009:19020 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R18986:18989 LF.Fn Fn :::'⌊'_x_'⌋'_'↦'_x not
+R18999:19007 LF.Fn Fn :::'⌊'_x_'⌋'_'↦'_x not
+R18990:18993 LF.Syn Term ::term_scope:'Π['_x_']'_x not
+R18995:18997 LF.Syn Term ::term_scope:'Π['_x_']'_x not
+R18994:18994 LF.Thm.Misc <> t:155 var
+R18998:18998 LF.Thm.Misc <> u:156 var
+R19008:19008 LF.Thm.Misc <> c:157 var
+R19021:19027 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R19031:19032 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+binder 19028:19028 <> a:158
+binder 19030:19030 <> b:159
+R19044:19047 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R19034:19036 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R19033:19033 LF.Thm.Misc <> c:157 var
+R19038:19042 LF.Syn Arity ::arity_scope:x_'->>'_x not
+R19037:19037 LF.Thm.Misc <> a:158 var
+R19043:19043 LF.Thm.Misc <> b:159 var
+R19063:19066 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R19048:19051 LF.Fn Fn :::'⌊'_x_'⌋'_'↦'_x not
+R19053:19061 LF.Fn Fn :::'⌊'_x_'⌋'_'↦'_x not
+R19052:19052 LF.Thm.Misc <> t:155 var
+R19062:19062 LF.Thm.Misc <> a:158 var
+R19067:19070 LF.Fn Fn :::'⌊'_x_'⌋'_'↦'_x not
+R19072:19080 LF.Fn Fn :::'⌊'_x_'⌋'_'↦'_x not
+R19071:19071 LF.Thm.Misc <> u:156 var
+R19081:19081 LF.Thm.Misc <> b:159 var
+prf 19239:19254 Misc erase_forall_inv
+binder 19265:19265 <> k:160
+binder 19267:19267 <> t:161
+binder 19269:19269 <> a:162
+R19296:19299 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R19272:19275 LF.Fn Fn :::'⌊'_x_'⌋'_'↦'_x not
+R19286:19294 LF.Fn Fn :::'⌊'_x_'⌋'_'↦'_x not
+R19276:19280 LF.Syn Term ::term_scope:'∀['_x_']'_x not
+R19282:19284 LF.Syn Term ::term_scope:'∀['_x_']'_x not
+R19281:19281 LF.Thm.Misc <> k:160 var
+R19285:19285 LF.Thm.Misc <> t:161 var
+R19295:19295 LF.Thm.Misc <> a:162 var
+R19300:19303 LF.Fn Fn :::'⌊'_x_'⌋'_'↦'_x not
+R19305:19313 LF.Fn Fn :::'⌊'_x_'⌋'_'↦'_x not
+R19304:19304 LF.Thm.Misc <> t:161 var
+R19314:19314 LF.Thm.Misc <> a:162 var
+prf 19417:19432 Misc erase_lam_absurd
+binder 19443:19443 <> t:163
+binder 19445:19445 <> y:164
+binder 19447:19447 <> a:165
+R19450:19451 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R19452:19455 LF.Fn Fn :::'⌊'_x_'⌋'_'↦'_x not
+R19465:19473 LF.Fn Fn :::'⌊'_x_'⌋'_'↦'_x not
+R19456:19459 LF.Syn Term ::term_scope:'λ['_x_']'_x not
+R19461:19463 LF.Syn Term ::term_scope:'λ['_x_']'_x not
+R19460:19460 LF.Thm.Misc <> t:163 var
+R19464:19464 LF.Thm.Misc <> y:164 var
+R19474:19474 LF.Thm.Misc <> a:165 var
+prf 19537:19546 Misc base_erase
+binder 19557:19557 <> t:166
+R19569:19572 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R19560:19566 LF.Cls Cls is_base ind
+R19568:19568 LF.Thm.Misc <> t:166 var
+R19573:19576 LF.Fn Fn :::'⌊'_x_'⌋'_'↦'_x not
+R19578:19586 LF.Fn Fn :::'⌊'_x_'⌋'_'↦'_x not
+R19577:19577 LF.Thm.Misc <> t:166 var
+R19587:19588 LF.Syn Arity ::arity_scope:'ω' not
+R19674:19682 LF.Fn Fn erase_var constr
+R19702:19710 LF.Fn Fn erase_app constr
+prf 19745:19754 Misc mono_erase
+binder 19765:19765 <> t:167
+R19777:19780 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R19768:19774 LF.Cls Cls is_mono ind
+R19776:19776 LF.Thm.Misc <> t:167 var
+R19781:19787 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R19789:19790 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+binder 19788:19788 <> a:168
+R19791:19794 LF.Fn Fn :::'⌊'_x_'⌋'_'↦'_x not
+R19796:19804 LF.Fn Fn :::'⌊'_x_'⌋'_'↦'_x not
+R19795:19795 LF.Thm.Misc <> t:167 var
+R19805:19805 LF.Thm.Misc <> a:168 var
+R19906:19907 LF.Syn Arity ::arity_scope:'ω' not
+R19916:19925 LF.Thm.Misc Misc base_erase thm
+R19958:19962 LF.Syn Arity ::arity_scope:x_'->>'_x not
+R19973:19980 LF.Fn Fn erase_pi constr
+prf 20087:20096 Misc poly_erase
+binder 20107:20107 <> t:169
+R20119:20122 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R20110:20116 LF.Cls Cls is_poly ind
+R20118:20118 LF.Thm.Misc <> t:169 var
+R20123:20129 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R20131:20132 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+binder 20130:20130 <> a:170
+R20133:20136 LF.Fn Fn :::'⌊'_x_'⌋'_'↦'_x not
+R20138:20146 LF.Fn Fn :::'⌊'_x_'⌋'_'↦'_x not
+R20137:20137 LF.Thm.Misc <> t:169 var
+R20147:20147 LF.Thm.Misc <> a:170 var
+R20259:20260 LF.Syn Arity ::arity_scope:'ω' not
+R20269:20278 LF.Thm.Misc Misc base_erase thm
+R20312:20321 LF.Thm.Misc Misc mono_erase thm
+R20360:20364 LF.Syn Arity ::arity_scope:x_'->>'_x not
+R20375:20382 LF.Fn Fn erase_pi constr
+R20424:20435 LF.Fn Fn erase_forall constr
+prf 20494:20507 Misc lookup_raw_det
+binder 20518:20518 <> g:171
+binder 20520:20520 <> n:172
+binder 20522:20522 <> s:173
+R20548:20551 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R20526:20533 LF.Cx Cx :::x_'⟨⟨'_x_'⟩⟩'_'↦'_x not
+R20535:20546 LF.Cx Cx :::x_'⟨⟨'_x_'⟩⟩'_'↦'_x not
+R20525:20525 LF.Thm.Misc <> g:171 var
+R20534:20534 LF.Thm.Misc <> n:172 var
+R20547:20547 LF.Thm.Misc <> s:173 var
+binder 20559:20560 <> s':174
+R20587:20590 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R20564:20571 LF.Cx Cx :::x_'⟨⟨'_x_'⟩⟩'_'↦'_x not
+R20573:20584 LF.Cx Cx :::x_'⟨⟨'_x_'⟩⟩'_'↦'_x not
+R20563:20563 LF.Thm.Misc <> g:171 var
+R20572:20572 LF.Thm.Misc <> n:172 var
+R20585:20586 LF.Thm.Misc <> s':174 var
+R20592:20594 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R20591:20591 LF.Thm.Misc <> s:173 var
+R20595:20596 LF.Thm.Misc <> s':174 var
+prf 20901:20910 Misc lookup_det
+binder 20921:20921 <> g:175
+binder 20923:20923 <> n:176
+binder 20925:20925 <> s:177
+R20945:20948 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R20929:20933 LF.Cx Cx :::x_'⟨'_x_'⟩'_'↦'_x not
+R20935:20943 LF.Cx Cx :::x_'⟨'_x_'⟩'_'↦'_x not
+R20928:20928 LF.Thm.Misc <> g:175 var
+R20934:20934 LF.Thm.Misc <> n:176 var
+R20944:20944 LF.Thm.Misc <> s:177 var
+binder 20956:20957 <> s':178
+R20978:20981 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R20961:20965 LF.Cx Cx :::x_'⟨'_x_'⟩'_'↦'_x not
+R20967:20975 LF.Cx Cx :::x_'⟨'_x_'⟩'_'↦'_x not
+R20960:20960 LF.Thm.Misc <> g:175 var
+R20966:20966 LF.Thm.Misc <> n:176 var
+R20976:20977 LF.Thm.Misc <> s':178 var
+R20983:20985 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R20982:20982 LF.Thm.Misc <> s:177 var
+R20986:20987 LF.Thm.Misc <> s':178 var
+R21218:21231 LF.Thm.Misc Misc lookup_raw_det thm
+R21272:21280 LF.Thm.Misc Misc shift_det thm
+prf 21346:21360 Misc head_lam_absurd
+binder 21371:21371 <> t:179
+binder 21373:21373 <> y:180
+R21376:21377 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R21378:21384 LF.Cls Cls is_head ind
+R21387:21390 LF.Syn Term ::term_scope:'λ['_x_']'_x not
+R21392:21394 LF.Syn Term ::term_scope:'λ['_x_']'_x not
+R21391:21391 LF.Thm.Misc <> t:179 var
+R21395:21395 LF.Thm.Misc <> y:180 var
+prf 21457:21468 Misc tail_app_inv
+binder 21479:21479 <> f:181
+binder 21481:21481 <> x:182
+R21500:21503 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R21484:21490 LF.Cls Cls is_tail ind
+R21494:21497 LF.Syn Term ::term_scope:x_'·'_x not
+R21493:21493 LF.Thm.Misc <> f:181 var
+R21498:21498 LF.Thm.Misc <> x:182 var
+R21513:21516 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R21504:21510 LF.Cls Cls is_head ind
+R21512:21512 LF.Thm.Misc <> f:181 var
+R21517:21523 LF.Cls Cls is_tail ind
+R21525:21525 LF.Thm.Misc <> x:182 var
+prf 21697:21708 Misc tail_lam_inv
+binder 21719:21719 <> t:183
+binder 21721:21721 <> y:184
+R21743:21746 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R21724:21730 LF.Cls Cls is_tail ind
+R21733:21736 LF.Syn Term ::term_scope:'λ['_x_']'_x not
+R21738:21740 LF.Syn Term ::term_scope:'λ['_x_']'_x not
+R21737:21737 LF.Thm.Misc <> t:183 var
+R21741:21741 LF.Thm.Misc <> y:184 var
+R21756:21759 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R21747:21753 LF.Cls Cls is_mono ind
+R21755:21755 LF.Thm.Misc <> t:183 var
+R21760:21766 LF.Cls Cls is_tail ind
+R21768:21768 LF.Thm.Misc <> y:184 var
+R21880:21894 LF.Thm.Misc Misc head_lam_absurd thm
+prf 21957:21969 Misc tail_tlam_inv
+binder 21980:21980 <> k:185
+binder 21982:21982 <> y:186
+R22004:22007 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R21985:21991 LF.Cls Cls is_tail ind
+R21994:21997 LF.Syn Term ::term_scope:'Λ['_x_']'_x not
+R21999:22001 LF.Syn Term ::term_scope:'Λ['_x_']'_x not
+R21998:21998 LF.Thm.Misc <> k:185 var
+R22002:22002 LF.Thm.Misc <> y:186 var
+R22017:22020 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R22008:22014 LF.Cls Cls is_kind ind
+R22016:22016 LF.Thm.Misc <> k:185 var
+R22021:22027 LF.Cls Cls is_tail ind
+R22029:22029 LF.Thm.Misc <> y:186 var
+prf 22246:22264 Misc non_normal_not_tail
+binder 22275:22275 <> x:187
+R22293:22296 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R22278:22290 LF.Cls Cls is_non_normal ind
+R22292:22292 LF.Thm.Misc <> x:187 var
+R22297:22298 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R22299:22305 LF.Cls Cls is_tail ind
+R22307:22307 LF.Thm.Misc <> x:187 var
+R22526:22537 LF.Thm.Misc Misc tail_app_inv thm
+R22576:22590 LF.Thm.Misc Misc head_lam_absurd thm
+R22673:22684 LF.Thm.Misc Misc tail_app_inv thm
+R22727:22738 LF.Cls Cls is_tail_head constr
+R22824:22835 LF.Thm.Misc Misc tail_app_inv thm
+R22903:22914 LF.Thm.Misc Misc tail_lam_inv thm
+R22982:22994 LF.Thm.Misc Misc tail_tlam_inv thm
+def 23168:23174 Misc poly_id
+R23199:23203 LF.Core Core ::core_scope:x_'∷'_x not
+R23178:23181 LF.Syn Term ::term_scope:'Λ['_x_']'_x not
+R23185:23187 LF.Syn Term ::term_scope:'Λ['_x_']'_x not
+R23182:23184 LF.Syn Term ::term_scope:'⋆' not
+R23188:23191 LF.Syn Term ::term_scope:'λ['_x_']'_x not
+R23194:23196 LF.Syn Term ::term_scope:'λ['_x_']'_x not
+R23192:23192 LF.Syn Term ::term_scope:'&'_x not
+R23197:23197 LF.Syn Term ::term_scope:'&'_x not
+R23204:23208 LF.Syn Term ::term_scope:'∀['_x_']'_x not
+R23212:23214 LF.Syn Term ::term_scope:'∀['_x_']'_x not
+R23209:23211 LF.Syn Term ::term_scope:'⋆' not
+R23215:23218 LF.Syn Term ::term_scope:'Π['_x_']'_x not
+R23221:23223 LF.Syn Term ::term_scope:'Π['_x_']'_x not
+R23219:23219 LF.Syn Term ::term_scope:'&'_x not
+R23224:23224 LF.Syn Term ::term_scope:'&'_x not
+R23255:23263 LF.Core Core has_check constr
+R23272:23281 LF.Core Core check_tlam constr
+R23292:23303 LF.Cls Cls is_kind_star constr
+R23390:23398 LF.Core Core check_lam constr
+R23418:23427 LF.Core Core kinded_var constr
+R23440:23451 LF.Cls Cls is_kind_star constr
+R23491:23493 LF.Syn Term ::term_scope:'⋆' not
+R23473:23484 LF.Cx Cx lookup_shift constr
+R23504:23518 LF.Cx Cx lookup_raw_base constr
+R23528:23537 LF.Fn Fn shift_star constr
+R23633:23643 LF.Core Core check_embed constr
+R23654:23664 LF.Cls Cls is_base_var constr
+R23688:23696 LF.Core Core synth_var constr
+R23709:23720 LF.Cls Cls is_poly_base constr
+R23723:23733 LF.Cls Cls is_base_var constr
+R23773:23773 LF.Syn Term ::term_scope:'&'_x not
+R23755:23766 LF.Cx Cx lookup_shift constr
+R23785:23799 LF.Cx Cx lookup_raw_base constr
+R23823:23834 LF.Fn Fn shift_var_ge constr
+R23845:23853 LF.Syn Name pgte_base constr
+R23863:23870 LF.Syn Name add_base constr
+R23890:23893 LF.Thm.Misc Misc <> mod

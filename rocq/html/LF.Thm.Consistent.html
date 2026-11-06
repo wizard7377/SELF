@@ -1,0 +1,84 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link href="coqdoc.css" rel="stylesheet" type="text/css" />
+<title>LF.Thm.Consistent</title>
+</head>
+
+<body>
+
+<div id="page">
+
+<div id="header">
+</div>
+
+<div id="main">
+
+<h1 class="libtitle">Library LF.Thm.Consistent</h1>
+
+<div class="code">
+<span class="id" title="keyword">From</span> <span class="id" title="var">LF</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="LF.Syn.html#"><span class="id" title="library">Syn</span></a> <a class="idref" href="LF.Cls.html#"><span class="id" title="library">Cls</span></a> <a class="idref" href="LF.Fn.html#"><span class="id" title="library">Fn</span></a> <a class="idref" href="LF.Cx.html#"><span class="id" title="library">Cx</span></a> <a class="idref" href="LF.Core.html#"><span class="id" title="library">Core</span></a> .<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="var">LF.Thm</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="LF.Thm.Typing.html#"><span class="id" title="library">Typing</span></a> <a class="idref" href="LF.Thm.Dec.html#"><span class="id" title="library">Dec</span></a> <a class="idref" href="LF.Thm.Misc.html#"><span class="id" title="library">Misc</span></a> <a class="idref" href="LF.Thm.Util.html#"><span class="id" title="library">Util</span></a> <a class="idref" href="LF.Thm.Nf.html#"><span class="id" title="library">Nf</span></a> <a class="idref" href="LF.Thm.Aok.html#"><span class="id" title="library">Aok</span></a> <a class="idref" href="LF.Thm.Norm.html#"><span class="id" title="library">Norm</span></a> <a class="idref" href="LF.Thm.Inv.html#"><span class="id" title="library">Inv</span></a> .<br/>
+
+<br/>
+<span class="id" title="keyword">Import</span> <a class="idref" href="LF.Syn.html#Name"><span class="id" title="module">Name</span></a> <a class="idref" href="LF.Syn.html#Arity"><span class="id" title="module">Arity</span></a> <a class="idref" href="LF.Syn.html#Term"><span class="id" title="module">Term</span></a> <a class="idref" href="LF.Syn.html#Ctx"><span class="id" title="module">Ctx</span></a> <a class="idref" href="LF.Cls.html#Cls"><span class="id" title="module">Cls</span></a> <a class="idref" href="LF.Fn.html#Fn"><span class="id" title="module">Fn</span></a> <a class="idref" href="LF.Cx.html#Cx"><span class="id" title="module">Cx</span></a> <a class="idref" href="LF.Core.html#Core"><span class="id" title="module">Core</span></a> <a class="idref" href="LF.Thm.Nf.html#Nf"><span class="id" title="module">Nf</span></a> <a class="idref" href="LF.Thm.Aok.html#Aok"><span class="id" title="module">Aok</span></a> <a class="idref" href="LF.Thm.Inv.html#Inv"><span class="id" title="module">Inv</span></a> .<br/>
+
+<br/>
+<span class="id" title="keyword">Module</span> <a id="Consistent" class="idref" href="#Consistent"><span class="id" title="module">Consistent</span></a> .<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="keyword">Lemma</span> <a id="Consistent.double_neg" class="idref" href="#Consistent.double_neg"><span class="id" title="lemma">double_neg</span></a> : <span class="id" title="keyword">∀</span> <a id="P:1" class="idref" href="#P:1"><span class="id" title="binder">P</span></a> : <span class="id" title="keyword">Prop</span>, <a class="idref" href="LF.Thm.Consistent.html#P:1"><span class="id" title="variable">P</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">→</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#63a68285c81db8f9bc456233bb9ed181"><span class="id" title="notation">¬</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#63a68285c81db8f9bc456233bb9ed181"><span class="id" title="notation">¬</span></a> <a class="idref" href="LF.Thm.Consistent.html#P:1"><span class="id" title="variable">P</span></a> .<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="keyword">Proof</span> .<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">intros</span> <span class="id" title="var">P</span> <span class="id" title="var">H</span> .<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">unfold</span> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#not"><span class="id" title="definition">not</span></a> .<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">intros</span> <span class="id" title="var">Hn</span> .<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">apply</span> <span class="id" title="var">Hn</span> .<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">exact</span> <span class="id" title="var">H</span> .<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="keyword">Qed</span> .<br/>
+
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="keyword">Theorem</span> <a id="Consistent.non_empty" class="idref" href="#Consistent.non_empty"><span class="id" title="lemma">non_empty</span></a> : <a class="idref" href="LF.Syn.html#332a63251db30a7c02b47dd970fa36be"><span class="id" title="notation">Λ</span></a><a class="idref" href="LF.Syn.html#332a63251db30a7c02b47dd970fa36be"><span class="id" title="notation">[</span></a> <a class="idref" href="LF.Syn.html#df4eb4dbad69250bb36e145aeae3a46b"><span class="id" title="notation">⋆</span></a> <a class="idref" href="LF.Syn.html#332a63251db30a7c02b47dd970fa36be"><span class="id" title="notation">]</span></a> <a class="idref" href="LF.Syn.html#69830cfa638c956f73bbcd749933b1d8"><span class="id" title="notation">λ</span></a><a class="idref" href="LF.Syn.html#69830cfa638c956f73bbcd749933b1d8"><span class="id" title="notation">[</span></a> <a class="idref" href="LF.Syn.html#Term.::term_scope:'&amp;'_x"><span class="id" title="notation">&amp;</span></a>0 <a class="idref" href="LF.Syn.html#69830cfa638c956f73bbcd749933b1d8"><span class="id" title="notation">]</span></a> <a class="idref" href="LF.Syn.html#Term.::term_scope:'&amp;'_x"><span class="id" title="notation">&amp;</span></a>0 <a class="idref" href="LF.Core.html#e38a5f7bcabf270e9cf0cb115ea5da5b"><span class="id" title="notation">∷</span></a> <a class="idref" href="LF.Syn.html#45747241243a18e3550df7a99f2e59d9"><span class="id" title="notation">∀[</span></a> <a class="idref" href="LF.Syn.html#df4eb4dbad69250bb36e145aeae3a46b"><span class="id" title="notation">⋆</span></a> <a class="idref" href="LF.Syn.html#45747241243a18e3550df7a99f2e59d9"><span class="id" title="notation">]</span></a> <a class="idref" href="LF.Syn.html#ff0fa1c65dd911b17b6d87d2083a11fd"><span class="id" title="notation">Π</span></a><a class="idref" href="LF.Syn.html#ff0fa1c65dd911b17b6d87d2083a11fd"><span class="id" title="notation">[</span></a> <a class="idref" href="LF.Syn.html#Term.::term_scope:'&amp;'_x"><span class="id" title="notation">&amp;</span></a>0 <a class="idref" href="LF.Syn.html#ff0fa1c65dd911b17b6d87d2083a11fd"><span class="id" title="notation">]</span></a> <a class="idref" href="LF.Syn.html#Term.::term_scope:'&amp;'_x"><span class="id" title="notation">&amp;</span></a>1 .<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="keyword">Proof</span> .<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">exact</span> <a class="idref" href="LF.Thm.Misc.html#Misc.poly_id"><span class="id" title="definition">Misc.poly_id</span></a> .<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="keyword">Qed</span> .<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="keyword">Theorem</span> <a id="Consistent.yes_empty" class="idref" href="#Consistent.yes_empty"><span class="id" title="lemma">yes_empty</span></a> : <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#63a68285c81db8f9bc456233bb9ed181"><span class="id" title="notation">¬</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#63a68285c81db8f9bc456233bb9ed181"><span class="id" title="notation">(</span></a><a class="idref" href="LF.Syn.html#332a63251db30a7c02b47dd970fa36be"><span class="id" title="notation">Λ</span></a><a class="idref" href="LF.Syn.html#332a63251db30a7c02b47dd970fa36be"><span class="id" title="notation">[</span></a> <a class="idref" href="LF.Syn.html#df4eb4dbad69250bb36e145aeae3a46b"><span class="id" title="notation">⋆</span></a> <a class="idref" href="LF.Syn.html#332a63251db30a7c02b47dd970fa36be"><span class="id" title="notation">]</span></a> <a class="idref" href="LF.Syn.html#Term.::term_scope:'&amp;'_x"><span class="id" title="notation">&amp;</span></a>0 <a class="idref" href="LF.Core.html#e38a5f7bcabf270e9cf0cb115ea5da5b"><span class="id" title="notation">∷</span></a> <a class="idref" href="LF.Syn.html#45747241243a18e3550df7a99f2e59d9"><span class="id" title="notation">∀[</span></a> <a class="idref" href="LF.Syn.html#df4eb4dbad69250bb36e145aeae3a46b"><span class="id" title="notation">⋆</span></a> <a class="idref" href="LF.Syn.html#45747241243a18e3550df7a99f2e59d9"><span class="id" title="notation">]</span></a> <a class="idref" href="LF.Syn.html#Term.::term_scope:'&amp;'_x"><span class="id" title="notation">&amp;</span></a>0<a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#63a68285c81db8f9bc456233bb9ed181"><span class="id" title="notation">)</span></a> .<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="keyword">Proof</span> .<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">unfold</span> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#not"><span class="id" title="definition">not</span></a> .<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">intros</span> <span class="id" title="var">H</span> .<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">inversion</span> <span class="id" title="var">H</span> .<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">inversion</span> <span class="id" title="var">H0</span> .<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-  <span class="id" title="tactic">inversion</span> <span class="id" title="var">H8</span> .<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">inversion</span> <span class="id" title="var">H10</span> .<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">inversion</span> <span class="id" title="var">H15</span> .<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">inversion</span> <span class="id" title="var">H20</span> .<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">inversion</span> <span class="id" title="var">H29</span> .<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">inversion</span> <span class="id" title="var">H28</span> .<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- <span class="id" title="tactic">inversion</span> <span class="id" title="var">H4</span> .<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="keyword">Qed</span> .<br/>
+
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="keyword">Theorem</span> <a id="Consistent.no_paradox" class="idref" href="#Consistent.no_paradox"><span class="id" title="lemma">no_paradox</span></a> : <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#63a68285c81db8f9bc456233bb9ed181"><span class="id" title="notation">¬</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#63a68285c81db8f9bc456233bb9ed181"><span class="id" title="notation">(</span></a><span class="id" title="keyword">∀</span> <a id="x:2" class="idref" href="#x:2"><span class="id" title="binder">x</span></a> <a id="t:3" class="idref" href="#t:3"><span class="id" title="binder">t</span></a> : <a class="idref" href="LF.Syn.html#Term.t"><span class="id" title="inductive">Term.t</span></a>, (<a class="idref" href="LF.Thm.Consistent.html#x:2"><span class="id" title="variable">x</span></a> <a class="idref" href="LF.Core.html#e38a5f7bcabf270e9cf0cb115ea5da5b"><span class="id" title="notation">∷</span></a> <a class="idref" href="LF.Thm.Consistent.html#t:3"><span class="id" title="variable">t</span></a>)<a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#63a68285c81db8f9bc456233bb9ed181"><span class="id" title="notation">)</span></a> .<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="keyword">Proof</span> .<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">intros</span> <span class="id" title="var">H</span> .<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">apply</span> <a class="idref" href="LF.Thm.Consistent.html#Consistent.yes_empty"><span class="id" title="lemma">yes_empty</span></a> .<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">apply</span> <span class="id" title="var">H</span> .<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="keyword">Qed</span> .<br/>
+
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="keyword">Theorem</span> <a id="Consistent.yes_goals" class="idref" href="#Consistent.yes_goals"><span class="id" title="lemma">yes_goals</span></a> : <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#63a68285c81db8f9bc456233bb9ed181"><span class="id" title="notation">¬</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#63a68285c81db8f9bc456233bb9ed181"><span class="id" title="notation">(</span></a><span class="id" title="keyword">∀</span> <a id="x:4" class="idref" href="#x:4"><span class="id" title="binder">x</span></a> <a id="t:5" class="idref" href="#t:5"><span class="id" title="binder">t</span></a> : <a class="idref" href="LF.Syn.html#Term.t"><span class="id" title="inductive">Term.t</span></a>, <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#63a68285c81db8f9bc456233bb9ed181"><span class="id" title="notation">¬</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#63a68285c81db8f9bc456233bb9ed181"><span class="id" title="notation">(</span></a><a class="idref" href="LF.Thm.Consistent.html#x:4"><span class="id" title="variable">x</span></a> <a class="idref" href="LF.Core.html#e38a5f7bcabf270e9cf0cb115ea5da5b"><span class="id" title="notation">∷</span></a> <a class="idref" href="LF.Thm.Consistent.html#t:5"><span class="id" title="variable">t</span></a><a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#63a68285c81db8f9bc456233bb9ed181"><span class="id" title="notation">))</span></a> .<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="keyword">Proof</span> .<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">intros</span> <span class="id" title="var">H</span> .<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">exact</span> (<span class="id" title="var">H</span> <span class="id" title="var">_</span> <span class="id" title="var">_</span> <a class="idref" href="LF.Thm.Consistent.html#Consistent.non_empty"><span class="id" title="lemma">non_empty</span></a>) .<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="keyword">Qed</span> .<br/>
+<span class="id" title="keyword">End</span> <a class="idref" href="LF.Thm.Consistent.html#Consistent"><span class="id" title="module">Consistent</span></a> .<br/>
+</div>
+</div>
+
+<div id="footer">
+<hr/><a href="index.html">Index</a><hr/>This page has been generated by <a href="http://rocq-prover.org/">coqdoc</a>
+</div>
+
+</div>
+
+</body>
+</html>

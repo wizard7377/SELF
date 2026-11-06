@@ -1,7 +1,2 @@
 -Q src LF
-src/Syn.v
-src/Cls.v
-src/Fn.v
-src/Cx.v
-src/Core.v
-src/Thm.v
+src

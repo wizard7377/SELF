@@ -1,0 +1,47 @@
+DIGEST d462b3a9005ae0b9846373730bb98086
+FLF.Thm.Dec
+mod 7:9 <> Dec
+ind 87:87 Dec t
+constr 120:121 Dec ok
+constr 144:146 Dec bad
+binder 90:90 <> P:1
+R126:129 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R125:125 LF.Thm.Dec <> P:1 var
+R130:130 LF.Thm.Dec <> t:2 ind
+R132:132 LF.Thm.Dec <> P:1 var
+R150:150 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R154:158 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R151:152 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R153:153 LF.Thm.Dec <> P:1 var
+R159:159 LF.Thm.Dec <> t:2 ind
+R161:161 LF.Thm.Dec <> P:1 var
+scheme 87:87 Dec t_rect
+scheme 87:87 Dec t_ind
+scheme 87:87 Dec t_rec
+scheme 87:87 Dec t_sind
+prf 184:190 Dec dec_not
+binder 201:201 <> P:4
+R207:210 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R204:204 LF.Thm.Dec Dec t ind
+R206:206 LF.Thm.Dec <> P:4 var
+R211:211 LF.Thm.Dec Dec t ind
+R214:215 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R216:216 LF.Thm.Dec <> P:4 var
+R332:334 LF.Thm.Dec Dec bad constr
+R419:420 LF.Thm.Dec Dec ok constr
+prf 456:462 Dec dec_bij
+binder 473:473 <> P:5
+binder 475:475 <> Q:6
+R478:478 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R486:490 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R480:484 Corelib.Init.Logic <> ::type_scope:x_'<->'_x not
+R479:479 LF.Thm.Dec <> P:5 var
+R485:485 LF.Thm.Dec <> Q:6 var
+R494:497 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R491:491 LF.Thm.Dec Dec t ind
+R493:493 LF.Thm.Dec <> P:5 var
+R498:498 LF.Thm.Dec Dec t ind
+R500:500 LF.Thm.Dec <> Q:6 var
+R611:612 LF.Thm.Dec Dec ok constr
+R700:702 LF.Thm.Dec Dec bad constr
+R752:754 LF.Thm.Dec Dec <> mod

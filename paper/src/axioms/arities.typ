@@ -181,6 +181,18 @@ The reason that this is important is that, as it turns out, #inline-note[Where?]
 
   We then define $beta$ as follows:
 
+  $
+    group(
+      rule(
+        name: beta_beta,
+        "valid"[Gamma, T],
+        beta'[T, U],
+        beta[Gamma, T, U]
+      )
+    )
+  $
+
+
 ]
 
 We also define what it means for either a term _or_ sort to be well aritied.

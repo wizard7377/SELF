@@ -29,3 +29,12 @@
 #let tscope = $chi$
 #let tdeq = $nolimits(limits(=)^delta)$
 #let tnat = $bb(N)$
+
+
+#let tfun(..X, T) = for x in X.pos() [
+  $limits(product)_(#x : #T)$
+]
+#let tlam(..X, T) = for x in X.pos() [
+  $lambda_(#x) #T .$
+]
+#let tzok = mono("ok")

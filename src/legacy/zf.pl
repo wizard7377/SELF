@@ -47,13 +47,13 @@ get_ctx :- (
     P ⊨ Q := ok(P) => Q,   % no instance arguments, so the same as ⊢
     P ⇔ Q := (P ⇒ Q) ∧ (Q ⇒ P),
 
-    'ok/⇒1' :: (P : o) => (Q : o) => ok(P ⇒ Q) => (P ⊢ ok(Q)),
-    'ok/⇒2' :: (P : o) => (Q : o) => (P ⊢ ok(Q)) => ok(P ⇒ Q),
+    'ok/⇒e' :: (P : o) => (Q : o) => ok(P ⇒ Q) => (P ⊢ ok(Q)),
+    'ok/⇒i' :: (P : o) => (Q : o) => (P ⊢ ok(Q)) => ok(P ⇒ Q),
     'ok/⇒3' :: (P : o) => (Q : o) => (R : o) => ok((P ⇒ Q) ⇒ (Q ⇒ R) ⇒ (P ⇒ R)),
-    'ok/all1' :: (F : (i => o)) => ((X : i) => ok(F @ X)) => ok(all((Y : i) ? F @ Y)),
-    'ok/all2' :: (F : (i => o)) => (X : i) => ok(all((Y : i) ? F @ Y) ⇒ F @ X),
+    'ok/alli' :: (F : (i => o)) => ((X : i) => ok(F @ X)) => ok(all((Y : i) ? F @ Y)),
+    'ok/alle' :: (F : (i => o)) => (X : i) => ok(all((Y : i) ? F @ Y) ⇒ F @ X),
     'ok/any' :: (F : (i => o)) => (X : i) => ok(F @ X ⇒ any((Y : i) ? F @ Y)),
-    'ok/any2' :: (Q : o) => (F : (i => o)) => ok(any((Y : i) ? F @ Y) ⇒ all((X : i) ? F @ X ⇒ Q) ⇒ Q),
+    'ok/alle' :: (Q : o) => (F : (i => o)) => ok(any((Y : i) ? F @ Y) ⇒ all((X : i) ? F @ X ⇒ Q) ⇒ Q),
     'ok/∧' :: (P : o) => (Q : o) => ok(P ⇒ Q ⇒ P ∧ Q),
     'ok/∧L' :: (P : o) => (Q : o) => ok(P ∧ Q ⇒ P),
     'ok/∧R' :: (P : o) => (Q : o) => ok(P ∧ Q ⇒ Q),
@@ -62,12 +62,12 @@ get_ctx :- (
     'ok/ind' :: (Q : o) => (P : o) => ok((P ⇒ Q) ⇒ (¬ P ⇒ Q) ⇒ Q),
 
     % Agda's `syntax` declarations.
-    intro(P, Q, Hp, Hq) := 'ok/⇒2'(P, Q, (Hp : ok(P)) ? Hq),
-    apply2(P, Q, R, F, X, Y) := 'ok/⇒12'(P, Q, R, F, X, Y),
-    apply(P, Q, F, X) := 'ok/⇒1'(P, Q, F, X),
+    intro(P, Q, Hp, Hq) := 'ok/⇒i'(P, Q, (Hp : ok(P)) ? Hq),
+    apply2(P, Q, R, F, X, Y) := 'ok/⇒e2'(P, Q, R, F, X, Y),
+    apply(P, Q, F, X) := 'ok/⇒e'(P, Q, F, X),
     'Π'(X, Y) := all((X : i) ? Y),
     'Σ'(X, Y) := any((X : i) ? Y),
-    'intro*'(F, X, Hp) := 'ok/all1'(F, (X : i) ? Hp),
+    'intro*'(F, X, Hp) := 'ok/alli'(F, (X : i) ? Hp),
     'apply*'(F, Hp, X) := 'apply-all'(F, X, Hp),
     exclude(Q, P, Hp, Hq1, Hn, Hq2) := 'ind-ok'(Q, P, (Hp : ok(P)) ? Hq1, (Hn : ok(¬ P)) ? Hq2),
     split(P, Q, Hp, Hq) := 'ok/∧\''(P, Q, Hp, Hq),
@@ -127,12 +127,12 @@ prove(Name, Type, Proof) :-
     ).
 
 % lemma(Name, Type, Proof), in Agda's order.
-lemma('ok/⇒12',
+lemma('ok/⇒e2',
       (P : o) => (Q : o) => (R : o) => (P ∧ Q ⇒ R ⊢ P ⊢ Q ⊢ ok(R)),
       (P : o) ? (Q : o) ? (R : o) ? (Hpqr : ok(P ∧ Q ⇒ R)) ? (Hp : ok(P)) ? (Hq : ok(Q)) ?
-          'ok/⇒1'(P ∧ Q, R, Hpqr, Pq)) :-
-    Qpq = 'ok/⇒1'(P, Q ⇒ P ∧ Q, 'ok/∧'(P, Q), Hp),
-    Pq = 'ok/⇒1'(Q, P ∧ Q, Qpq, Hq).
+          'ok/⇒e'(P ∧ Q, R, Hpqr, Pq)) :-
+    Qpq = 'ok/⇒e'(P, Q ⇒ P ∧ Q, 'ok/∧'(P, Q), Hp),
+    Pq = 'ok/⇒e'(Q, P ∧ Q, Qpq, Hq).
 
 lemma(then,
       (P : o) => (Q : o) => (R : o) => (P ⇒ Q ⊢ Q ⇒ R ⊢ ok(P ⇒ R)),
@@ -141,12 +141,12 @@ lemma(then,
 
 lemma('refl/⇒',
       (P : o) => ok(P ⇒ P),
-      (P : o) ? 'ok/⇒2'(P, P, (Z : ok(P)) ? Z)).
+      (P : o) ? 'ok/⇒i'(P, P, (Z : ok(P)) ? Z)).
 
 lemma('apply-all',
       (F : (i => o)) => (X : i) => (all((Y : i) ? F @ Y) ⊢ ok(F @ X)),
       (F : (i => o)) ? (X : i) ? (Hp : ok(all((Y : i) ? F @ Y))) ?
-          apply(all((Y : i) ? F @ Y), F @ X, 'ok/all2'((Y : i) ? F @ Y, X), Hp)).
+          apply(all((Y : i) ? F @ Y), F @ X, 'ok/alle'((Y : i) ? F @ Y, X), Hp)).
 
 lemma('any-intro',
       (F : (i => o)) => (X : i) => ok(F @ X) => ok(any((Y : i) ? F @ Y)),
@@ -157,7 +157,7 @@ lemma('any-elim',
       (Q : o) => (F : (i => o)) => ok(any((Y : i) ? F @ Y)) => ((X : i) => (F @ X ⊢ ok(Q))) => ok(Q),
       (Q : o) ? (F : (i => o)) ? (Hp : ok(any((Y : i) ? F @ Y))) ? (Hf : ((X : i) => (F @ X ⊢ ok(Q)))) ?
           apply(all(G), Q,
-                apply(any((Y : i) ? F @ Y), all(G) ⇒ Q, 'ok/any2'(Q, (Y : i) ? F @ Y), Hp),
+                apply(any((Y : i) ? F @ Y), all(G) ⇒ Q, 'ok/alle'(Q, (Y : i) ? F @ Y), Hp),
                 'intro*'(G, X, intro(F @ X, Q, H, Hf @ X @ H)))) :-
     G = ((X : i) ? F @ X ⇒ Q).
 
@@ -171,12 +171,12 @@ lemma('π₂',
 
 lemma('ok/∧\'1',
       (P : o) => (Q : o) => (P ⊢ ok(Q ⇒ P ∧ Q)),
-      (P : o) ? (Q : o) ? (Hp : ok(P)) ? 'ok/⇒1'(P, Q ⇒ P ∧ Q, 'ok/∧'(P, Q), Hp)).
+      (P : o) ? (Q : o) ? (Hp : ok(P)) ? 'ok/⇒e'(P, Q ⇒ P ∧ Q, 'ok/∧'(P, Q), Hp)).
 
 lemma('ok/∧\'2',
       (P : o) => (Q : o) => (P ⊢ Q ⊢ ok(P ∧ Q)),
       (P : o) ? (Q : o) ? (Hp : ok(P)) ? (Hq : ok(Q)) ?
-          'ok/⇒1'(Q, P ∧ Q, 'ok/∧\'1'(P, Q, Hp), Hq)).
+          'ok/⇒e'(Q, P ∧ Q, 'ok/∧\'1'(P, Q, Hp), Hq)).
 
 lemma('ok/∧\'',
       (P : o) => (Q : o) => (P ⊢ Q ⊢ ok(P ∧ Q)),
@@ -224,12 +224,12 @@ lemma('∨/comm',
 lemma('ok/⇔LR',
       (P : o) => (Q : o) => (P ⇔ Q ⊢ P ⊢ ok(Q)),
       (P : o) ? (Q : o) ? (Hpq : ok(P ⇔ Q)) ? (Hp : ok(P)) ?
-          'ok/⇒1'(P, Q, 'ok/⇒1'(P ⇔ Q, P ⇒ Q, 'ok/∧L'(P ⇒ Q, Q ⇒ P), Hpq), Hp)).
+          'ok/⇒e'(P, Q, 'ok/⇒e'(P ⇔ Q, P ⇒ Q, 'ok/∧L'(P ⇒ Q, Q ⇒ P), Hpq), Hp)).
 
 lemma('ok/⇔RL',
       (P : o) => (Q : o) => (P ⇔ Q ⊢ Q ⊢ ok(P)),
       (P : o) ? (Q : o) ? (Hpq : ok(P ⇔ Q)) ? (Hq : ok(Q)) ?
-          'ok/⇒1'(Q, P, 'ok/⇒1'(P ⇔ Q, Q ⇒ P, 'ok/∧R'(P ⇒ Q, Q ⇒ P), Hpq), Hq)).
+          'ok/⇒e'(Q, P, 'ok/⇒e'(P ⇔ Q, Q ⇒ P, 'ok/∧R'(P ⇒ Q, Q ⇒ P), Hpq), Hq)).
 
 lemma('⇔→',
       (P : o) => (Q : o) => ok(P ⇔ Q) => ok(P) => ok(Q),
@@ -249,8 +249,8 @@ lemma('sym/⇔',
       (P : o) => (Q : o) => (P ⇔ Q ⊢ ok(Q ⇔ P)),
       (P : o) ? (Q : o) ? (Hpq : ok(P ⇔ Q)) ?
           'ok/∧\''(Q ⇒ P, P ⇒ Q,
-              'ok/⇒2'(Q, P, (Hq : ok(Q)) ? 'ok/⇔RL'(P, Q, Hpq, Hq)),
-              'ok/⇒2'(P, Q, (Hp : ok(P)) ? 'ok/⇔LR'(P, Q, Hpq, Hp)))).
+              'ok/⇒i'(Q, P, (Hq : ok(Q)) ? 'ok/⇔RL'(P, Q, Hpq, Hq)),
+              'ok/⇒i'(P, Q, (Hp : ok(P)) ? 'ok/⇔LR'(P, Q, Hpq, Hp)))).
 
 lemma('repl/⇒L',
       (P : o) => (Q : o) => (R : o) => (P ⇔ R ⊢ P ⇒ Q ⊢ ok(R ⇒ Q)),

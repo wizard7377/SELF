@@ -28,7 +28,7 @@ lemma(then,
 
 lemma('refl/⇒',
       (P : o) in
-          'ok/⇒2'(P, P, (Z : ok(P)) ? Z)
+          'ok/⇒i'(P, P, (Z : ok(P)) ? Z)
       :? ok(P ⇒ P)).
 
 % Two-argument modus ponens
@@ -45,7 +45,7 @@ lemma(apply2,
 lemma('apply-all',
       (F : (i => o)) in (X : i) in
       (Hp : ok(all((Y : i) ? F @ Y))) in
-          apply(all((Y : i) ? F @ Y), F @ X, 'ok/all2'((Y : i) ? F @ Y, X), Hp)
+          apply(all((Y : i) ? F @ Y), F @ X, 'ok/alle'((Y : i) ? F @ Y, X), Hp)
       :? ok(F @ X)).
 
 lemma('any-intro',
@@ -58,7 +58,7 @@ lemma('any-elim',
       (Q : o) in (F : (i => o)) in
       (Hp : ok(any((Y : i) ? F @ Y))) in (Hf : ((X : i) => (F @ X ⊢ ok(Q)))) in
           apply(all(G), Q,
-                apply(any((Y : i) ? F @ Y), all(G) ⇒ Q, 'ok/any2'(Q, (Y : i) ? F @ Y), Hp),
+                apply(any((Y : i) ? F @ Y), all(G) ⇒ Q, 'ok/alle'(Q, (Y : i) ? F @ Y), Hp),
                 'intro*'(G, X, intro(F @ X, Q, H, Hf @ X @ H)))
       :? ok(Q)) :-
     G = ((X : i) ? F @ X ⇒ Q).

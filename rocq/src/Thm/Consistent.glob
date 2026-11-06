@@ -1,0 +1,88 @@
+DIGEST efac48d3b1d1888fab7e9fdb97612949
+FLF.Thm.Consistent
+R23:25 LF.Syn <> <> lib
+R27:29 LF.Cls <> <> lib
+R31:32 LF.Fn <> <> lib
+R34:35 LF.Cx <> <> lib
+R37:40 LF.Core <> <> lib
+R71:76 LF.Thm.Typing <> <> lib
+R78:80 LF.Thm.Dec <> <> lib
+R82:85 LF.Thm.Misc <> <> lib
+R87:90 LF.Thm.Util <> <> lib
+R92:93 LF.Thm.Nf <> <> lib
+R95:97 LF.Thm.Aok <> <> lib
+R99:102 LF.Thm.Norm <> <> lib
+R104:106 LF.Thm.Inv <> <> lib
+R118:121 LF.Syn Name <> mod
+R123:127 LF.Syn Arity <> mod
+R129:132 LF.Syn Term <> mod
+R134:136 LF.Syn Ctx <> mod
+R138:140 LF.Cls Cls <> mod
+R142:143 LF.Fn Fn <> mod
+R145:146 LF.Cx Cx <> mod
+R148:151 LF.Core Core <> mod
+R153:154 LF.Thm.Nf Nf <> mod
+R156:158 LF.Thm.Aok Aok <> mod
+R160:162 LF.Thm.Inv Inv <> mod
+mod 175:184 <> Consistent
+prf 198:207 Consistent double_neg
+binder 218:218 <> P:1
+R229:232 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R228:228 LF.Thm.Consistent <> P:1 var
+R233:234 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R235:236 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R237:237 LF.Thm.Consistent <> P:1 var
+R289:291 Corelib.Init.Logic <> not def
+prf 375:383 Consistent non_empty
+R408:412 LF.Core Core ::core_scope:x_'∷'_x not
+R387:390 LF.Syn Term ::term_scope:'Λ['_x_']'_x not
+R394:396 LF.Syn Term ::term_scope:'Λ['_x_']'_x not
+R391:393 LF.Syn Term ::term_scope:'⋆' not
+R397:400 LF.Syn Term ::term_scope:'λ['_x_']'_x not
+R403:405 LF.Syn Term ::term_scope:'λ['_x_']'_x not
+R401:401 LF.Syn Term ::term_scope:'&'_x not
+R406:406 LF.Syn Term ::term_scope:'&'_x not
+R413:417 LF.Syn Term ::term_scope:'∀['_x_']'_x not
+R421:423 LF.Syn Term ::term_scope:'∀['_x_']'_x not
+R418:420 LF.Syn Term ::term_scope:'⋆' not
+R424:427 LF.Syn Term ::term_scope:'Π['_x_']'_x not
+R430:432 LF.Syn Term ::term_scope:'Π['_x_']'_x not
+R428:428 LF.Syn Term ::term_scope:'&'_x not
+R433:433 LF.Syn Term ::term_scope:'&'_x not
+R464:475 LF.Thm.Misc Misc poly_id ex
+prf 501:509 Consistent yes_empty
+R513:515 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R546:546 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R528:532 LF.Core Core ::core_scope:x_'∷'_x not
+R516:519 LF.Syn Term ::term_scope:'Λ['_x_']'_x not
+R523:525 LF.Syn Term ::term_scope:'Λ['_x_']'_x not
+R520:522 LF.Syn Term ::term_scope:'⋆' not
+R526:526 LF.Syn Term ::term_scope:'&'_x not
+R533:537 LF.Syn Term ::term_scope:'∀['_x_']'_x not
+R541:543 LF.Syn Term ::term_scope:'∀['_x_']'_x not
+R538:540 LF.Syn Term ::term_scope:'⋆' not
+R544:544 LF.Syn Term ::term_scope:'&'_x not
+R577:579 Corelib.Init.Logic <> not def
+prf 862:871 Consistent no_paradox
+R875:877 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R908:908 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R891:896 LF.Syn Term t ind
+binder 885:885 <> x:2
+binder 887:887 <> t:3
+R901:905 LF.Core Core ::core_scope:x_'∷'_x not
+R900:900 LF.Thm.Consistent <> x:2 var
+R906:906 LF.Thm.Consistent <> t:3 var
+R957:965 LF.Thm.Consistent Consistent yes_empty thm
+prf 1011:1019 Consistent yes_goals
+R1023:1025 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R1058:1058 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R1039:1044 LF.Syn Term t ind
+binder 1033:1033 <> x:4
+binder 1035:1035 <> t:5
+R1047:1049 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R1057:1057 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R1051:1055 LF.Core Core ::core_scope:x_'∷'_x not
+R1050:1050 LF.Thm.Consistent <> x:4 var
+R1056:1056 LF.Thm.Consistent <> t:5 var
+R1114:1122 LF.Thm.Consistent Consistent non_empty thm
+R1141:1150 LF.Thm.Consistent Consistent <> mod

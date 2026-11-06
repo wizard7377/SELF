@@ -1,0 +1,557 @@
+DIGEST 7862bf950fde4b55f25c57b81d89f2e1
+FLF.Cx
+R56:58 LF.Syn <> <> lib
+R60:62 LF.Cls <> <> lib
+R64:65 LF.Fn <> <> lib
+R76:79 LF.Syn Name <> mod
+R81:85 LF.Syn Arity <> mod
+R87:90 LF.Syn Term <> mod
+R92:94 LF.Syn Ctx <> mod
+R96:98 LF.Cls Cls <> mod
+R100:101 LF.Fn Fn <> mod
+mod 113:114 <> Cx
+ind 661:666 Cx is_ctx
+constr 697:706 Cx is_ctx_nil
+constr 731:740 Cx is_ctx_dot
+R675:678 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R670:674 LF.Syn Ctx t ind
+R710:715 LF.Cx <> is_ctx:1 ind
+R717:719 LF.Syn Ctx ::ctx_scope:'∅' not
+binder 751:751 <> s:3
+binder 753:753 <> g:4
+R764:767 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R756:761 LF.Cx <> is_ctx:1 ind
+R763:763 LF.Cx <> g:4 var
+R777:780 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R768:774 LF.Cls Cls is_sort ind
+R776:776 LF.Cx <> s:3 var
+R781:786 LF.Cx <> is_ctx:1 ind
+R790:793 LF.Syn Ctx ::ctx_scope:x_';;'_x not
+R789:789 LF.Cx <> s:3 var
+R794:794 LF.Cx <> g:4 var
+scheme 661:666 Cx is_ctx_ind
+scheme 661:666 Cx is_ctx_sind
+ind 975:985 Cx is_good_ctx
+constr 1026:1040 Cx is_good_ctx_nil
+constr 1072:1086 Cx is_good_ctx_dot
+R995:998 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R989:994 LF.Syn Name t ind
+R1004:1007 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R999:1003 LF.Syn Ctx t ind
+R1044:1054 LF.Cx <> is_good_ctx:5 ind
+R1058:1060 LF.Syn Ctx ::ctx_scope:'∅' not
+binder 1097:1097 <> n:7
+binder 1099:1099 <> s:8
+binder 1101:1101 <> g:9
+R1131:1134 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R1116:1126 LF.Cx <> is_good_ctx:5 ind
+R1130:1130 LF.Cx <> g:9 var
+R1128:1128 LF.Cx <> n:7 var
+R1151:1154 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R1135:1146 LF.Cls Cls is_good_term ind
+R1148:1148 LF.Cx <> n:7 var
+R1150:1150 LF.Cx <> s:8 var
+R1164:1179 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R1155:1161 LF.Cls Cls is_sort ind
+R1163:1163 LF.Cx <> s:8 var
+R1180:1190 LF.Cx <> is_good_ctx:5 ind
+R1199:1202 LF.Syn Ctx ::ctx_scope:x_';;'_x not
+R1198:1198 LF.Cx <> s:8 var
+R1203:1203 LF.Cx <> g:9 var
+R1193:1195 LF.Syn Name :::x_'⁺' not
+R1192:1192 LF.Cx <> n:7 var
+scheme 975:985 Cx is_good_ctx_ind
+scheme 975:985 Cx is_good_ctx_sind
+ind 1277:1286 Cx lookup_raw
+constr 1337:1351 Cx lookup_raw_base
+constr 1406:1420 Cx lookup_raw_next
+R1295:1298 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R1290:1294 LF.Syn Ctx t ind
+R1305:1308 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R1299:1304 LF.Syn Name t ind
+R1315:1318 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R1309:1314 LF.Syn Term t ind
+R1542:1551 LF.Cx <> lookup_raw:11 ind
+binder 1362:1362 <> s:12
+binder 1364:1364 <> g:13
+R1373:1380 LF.Cx Cx :::x_'⟨⟨'_x_'⟩⟩'_'↦'_x not
+R1382:1393 LF.Cx Cx :::x_'⟨⟨'_x_'⟩⟩'_'↦'_x not
+R1368:1371 LF.Syn Ctx ::ctx_scope:x_';;'_x not
+R1367:1367 LF.Cx <> s:12 var
+R1372:1372 LF.Cx <> g:13 var
+R1394:1394 LF.Cx <> s:12 var
+binder 1431:1431 <> s:14
+binder 1433:1433 <> g:15
+binder 1435:1435 <> n:16
+binder 1437:1438 <> s':17
+R1465:1468 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R1442:1449 LF.Cx Cx :::x_'⟨⟨'_x_'⟩⟩'_'↦'_x not
+R1451:1462 LF.Cx Cx :::x_'⟨⟨'_x_'⟩⟩'_'↦'_x not
+R1441:1441 LF.Cx <> g:15 var
+R1450:1450 LF.Cx <> n:16 var
+R1463:1464 LF.Cx <> s':17 var
+R1475:1482 LF.Cx Cx :::x_'⟨⟨'_x_'⟩⟩'_'↦'_x not
+R1487:1498 LF.Cx Cx :::x_'⟨⟨'_x_'⟩⟩'_'↦'_x not
+R1470:1473 LF.Syn Ctx ::ctx_scope:x_';;'_x not
+R1469:1469 LF.Cx <> s:14 var
+R1474:1474 LF.Cx <> g:15 var
+R1484:1486 LF.Syn Name :::x_'⁺' not
+R1483:1483 LF.Cx <> n:16 var
+R1499:1500 LF.Cx <> s':17 var
+scheme 1277:1286 Cx lookup_raw_ind
+scheme 1277:1286 Cx lookup_raw_sind
+R1542:1551 LF.Cx Cx lookup_raw ind
+not 1512:1512 Cx :::x_'⟨⟨'_x_'⟩⟩'_'↦'_x
+ind 1707:1712 Cx lookup
+constr 1763:1774 Cx lookup_shift
+R1721:1724 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R1716:1720 LF.Syn Ctx t ind
+R1731:1734 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R1725:1730 LF.Syn Name t ind
+R1741:1744 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R1735:1740 LF.Syn Term t ind
+R1903:1908 LF.Cx <> lookup:19 ind
+binder 1785:1785 <> g:20
+binder 1787:1787 <> n:21
+binder 1789:1789 <> s:22
+binder 1791:1792 <> s':23
+R1818:1821 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R1796:1803 LF.Cx Cx :::x_'⟨⟨'_x_'⟩⟩'_'↦'_x not
+R1805:1816 LF.Cx Cx :::x_'⟨⟨'_x_'⟩⟩'_'↦'_x not
+R1795:1795 LF.Cx <> g:20 var
+R1804:1804 LF.Cx <> n:21 var
+R1817:1817 LF.Cx <> s:22 var
+R1846:1849 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R1822:1826 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R1828:1830 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R1835:1837 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R1839:1843 LF.Fn Fn :::'↑['_x_','_x_']'_x_'↦'_x not
+R1832:1834 LF.Syn Name :::x_'⁺' not
+R1831:1831 LF.Cx <> n:21 var
+R1838:1838 LF.Cx <> s:22 var
+R1844:1845 LF.Cx <> s':23 var
+R1851:1855 LF.Cx Cx :::x_'⟨'_x_'⟩'_'↦'_x not
+R1857:1865 LF.Cx Cx :::x_'⟨'_x_'⟩'_'↦'_x not
+R1850:1850 LF.Cx <> g:20 var
+R1856:1856 LF.Cx <> n:21 var
+R1866:1867 LF.Cx <> s':23 var
+scheme 1707:1712 Cx lookup_ind
+scheme 1707:1712 Cx lookup_sind
+R1903:1908 LF.Cx Cx lookup ind
+not 1879:1879 Cx :::x_'⟨'_x_'⟩'_'↦'_x
+ind 2037:2047 Cx arity_infer
+constr 2099:2113 Cx arity_infer_var
+constr 2206:2220 Cx arity_infer_app
+constr 2347:2361 Cx arity_infer_lam
+constr 2490:2505 Cx arity_infer_tlam
+R2056:2059 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R2051:2055 LF.Syn Ctx t ind
+R2066:2069 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R2060:2065 LF.Syn Term t ind
+R2077:2080 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R2070:2076 LF.Syn Arity t ind
+R2623:2633 LF.Cx <> arity_infer:25 ind
+binder 2124:2124 <> g:26
+binder 2126:2126 <> n:27
+binder 2128:2128 <> t:28
+binder 2130:2130 <> a:29
+R2150:2153 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R2134:2138 LF.Cx Cx :::x_'⟨'_x_'⟩'_'↦'_x not
+R2140:2148 LF.Cx Cx :::x_'⟨'_x_'⟩'_'↦'_x not
+R2133:2133 LF.Cx <> g:26 var
+R2139:2139 LF.Cx <> n:27 var
+R2149:2149 LF.Cx <> t:28 var
+R2169:2172 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R2154:2157 LF.Fn Fn :::'⌊'_x_'⌋'_'↦'_x not
+R2159:2167 LF.Fn Fn :::'⌊'_x_'⌋'_'↦'_x not
+R2158:2158 LF.Cx <> t:28 var
+R2168:2168 LF.Cx <> a:29 var
+R2174:2182 LF.Cx Cx :::x_'⊢'_'⌊'_x_'⌋'_'↦'_x not
+R2185:2193 LF.Cx Cx :::x_'⊢'_'⌊'_x_'⌋'_'↦'_x not
+R2173:2173 LF.Cx <> g:26 var
+R2183:2183 LF.Syn Term ::term_scope:'&'_x not
+R2184:2184 LF.Cx <> n:27 var
+R2194:2194 LF.Cx <> a:29 var
+binder 2231:2231 <> g:30
+binder 2233:2233 <> f:31
+binder 2235:2235 <> x:32
+binder 2237:2237 <> a:33
+binder 2239:2239 <> b:34
+R2281:2284 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R2255:2263 LF.Cx Cx :::x_'⊢'_'⌊'_x_'⌋'_'↦'_x not
+R2265:2273 LF.Cx Cx :::x_'⊢'_'⌊'_x_'⌋'_'↦'_x not
+R2254:2254 LF.Cx <> g:30 var
+R2264:2264 LF.Cx <> f:31 var
+R2275:2279 LF.Syn Arity ::arity_scope:x_'->>'_x not
+R2274:2274 LF.Cx <> a:33 var
+R2280:2280 LF.Cx <> b:34 var
+R2306:2309 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R2286:2294 LF.Cx Cx :::x_'⊢'_'⌊'_x_'⌋'_'↦'_x not
+R2296:2304 LF.Cx Cx :::x_'⊢'_'⌊'_x_'⌋'_'↦'_x not
+R2285:2285 LF.Cx <> g:30 var
+R2295:2295 LF.Cx <> x:32 var
+R2305:2305 LF.Cx <> a:33 var
+R2311:2319 LF.Cx Cx :::x_'⊢'_'⌊'_x_'⌋'_'↦'_x not
+R2326:2334 LF.Cx Cx :::x_'⊢'_'⌊'_x_'⌋'_'↦'_x not
+R2310:2310 LF.Cx <> g:30 var
+R2321:2324 LF.Syn Term ::term_scope:x_'·'_x not
+R2320:2320 LF.Cx <> f:31 var
+R2325:2325 LF.Cx <> x:32 var
+R2335:2335 LF.Cx <> b:34 var
+binder 2372:2372 <> g:35
+binder 2374:2374 <> t:36
+binder 2376:2376 <> y:37
+binder 2378:2378 <> a:38
+binder 2380:2380 <> b:39
+R2410:2413 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R2395:2398 LF.Fn Fn :::'⌊'_x_'⌋'_'↦'_x not
+R2400:2408 LF.Fn Fn :::'⌊'_x_'⌋'_'↦'_x not
+R2399:2399 LF.Cx <> t:36 var
+R2409:2409 LF.Cx <> a:38 var
+R2440:2443 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R2420:2428 LF.Cx Cx :::x_'⊢'_'⌊'_x_'⌋'_'↦'_x not
+R2430:2438 LF.Cx Cx :::x_'⊢'_'⌊'_x_'⌋'_'↦'_x not
+R2415:2418 LF.Syn Ctx ::ctx_scope:x_';;'_x not
+R2414:2414 LF.Cx <> t:36 var
+R2419:2419 LF.Cx <> g:35 var
+R2429:2429 LF.Cx <> y:37 var
+R2439:2439 LF.Cx <> b:39 var
+R2445:2453 LF.Cx Cx :::x_'⊢'_'⌊'_x_'⌋'_'↦'_x not
+R2463:2471 LF.Cx Cx :::x_'⊢'_'⌊'_x_'⌋'_'↦'_x not
+R2444:2444 LF.Cx <> g:35 var
+R2454:2457 LF.Syn Term ::term_scope:'λ['_x_']'_x not
+R2459:2461 LF.Syn Term ::term_scope:'λ['_x_']'_x not
+R2458:2458 LF.Cx <> t:36 var
+R2462:2462 LF.Cx <> y:37 var
+R2473:2477 LF.Syn Arity ::arity_scope:x_'->>'_x not
+R2472:2472 LF.Cx <> a:38 var
+R2478:2478 LF.Cx <> b:39 var
+binder 2516:2516 <> g:40
+binder 2518:2518 <> k:41
+binder 2520:2520 <> y:42
+binder 2522:2522 <> a:43
+R2551:2554 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R2531:2539 LF.Cx Cx :::x_'⊢'_'⌊'_x_'⌋'_'↦'_x not
+R2541:2549 LF.Cx Cx :::x_'⊢'_'⌊'_x_'⌋'_'↦'_x not
+R2526:2529 LF.Syn Ctx ::ctx_scope:x_';;'_x not
+R2525:2525 LF.Cx <> k:41 var
+R2530:2530 LF.Cx <> g:40 var
+R2540:2540 LF.Cx <> y:42 var
+R2550:2550 LF.Cx <> a:43 var
+R2556:2564 LF.Cx Cx :::x_'⊢'_'⌊'_x_'⌋'_'↦'_x not
+R2574:2582 LF.Cx Cx :::x_'⊢'_'⌊'_x_'⌋'_'↦'_x not
+R2555:2555 LF.Cx <> g:40 var
+R2565:2568 LF.Syn Term ::term_scope:'Λ['_x_']'_x not
+R2570:2572 LF.Syn Term ::term_scope:'Λ['_x_']'_x not
+R2569:2569 LF.Cx <> k:41 var
+R2573:2573 LF.Cx <> y:42 var
+R2583:2583 LF.Cx <> a:43 var
+scheme 2037:2047 Cx arity_infer_ind
+scheme 2037:2047 Cx arity_infer_sind
+R2623:2633 LF.Cx Cx arity_infer ind
+not 2595:2595 Cx :::x_'⊢'_'⌊'_x_'⌋'_'↦'_x
+ind 2721:2728 Cx is_valid
+constr 2769:2782 Cx is_valid_arity
+constr 2848:2862 Cx is_valid_family
+constr 2938:2949 Cx is_valid_app
+constr 3061:3071 Cx is_valid_pi
+constr 3173:3187 Cx is_valid_forall
+constr 3290:3302 Cx is_valid_star
+constr 3341:3354 Cx is_valid_arrow
+R2737:2740 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R2732:2736 LF.Syn Ctx t ind
+R2747:2750 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R2741:2746 LF.Syn Term t ind
+binder 2793:2793 <> g:46
+binder 2795:2795 <> x:47
+binder 2797:2797 <> a:48
+R2821:2824 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R2801:2809 LF.Cx Cx :::x_'⊢'_'⌊'_x_'⌋'_'↦'_x not
+R2811:2819 LF.Cx Cx :::x_'⊢'_'⌊'_x_'⌋'_'↦'_x not
+R2800:2800 LF.Cx <> g:46 var
+R2810:2810 LF.Cx <> x:47 var
+R2820:2820 LF.Cx <> a:48 var
+R2825:2832 LF.Cx <> is_valid:44 ind
+R2836:2836 LF.Cx <> x:47 var
+R2834:2834 LF.Cx <> g:46 var
+binder 2873:2873 <> g:49
+binder 2875:2875 <> n:50
+binder 2877:2877 <> k:51
+R2897:2900 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R2881:2885 LF.Cx Cx :::x_'⟨'_x_'⟩'_'↦'_x not
+R2887:2895 LF.Cx Cx :::x_'⟨'_x_'⟩'_'↦'_x not
+R2880:2880 LF.Cx <> g:49 var
+R2886:2886 LF.Cx <> n:50 var
+R2896:2896 LF.Cx <> k:51 var
+R2910:2913 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R2901:2907 LF.Cls Cls is_kind ind
+R2909:2909 LF.Cx <> k:51 var
+R2914:2921 LF.Cx <> is_valid:44 ind
+R2925:2925 LF.Syn Term ::term_scope:'&'_x not
+R2926:2926 LF.Cx <> n:50 var
+R2923:2923 LF.Cx <> g:49 var
+binder 2960:2960 <> g:52
+binder 2962:2962 <> p:53
+binder 2964:2964 <> x:54
+R2995:2998 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R2979:2985 LF.Cls Cls is_sort ind
+R2989:2992 LF.Syn Term ::term_scope:x_'·'_x not
+R2988:2988 LF.Cx <> p:53 var
+R2993:2993 LF.Cx <> x:54 var
+R3011:3014 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R2999:3006 LF.Cx <> is_valid:44 ind
+R3010:3010 LF.Cx <> p:53 var
+R3008:3008 LF.Cx <> g:52 var
+R3027:3030 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R3015:3022 LF.Cx <> is_valid:44 ind
+R3026:3026 LF.Cx <> x:54 var
+R3024:3024 LF.Cx <> g:52 var
+R3031:3038 LF.Cx <> is_valid:44 ind
+R3044:3047 LF.Syn Term ::term_scope:x_'·'_x not
+R3043:3043 LF.Cx <> p:53 var
+R3048:3048 LF.Cx <> x:54 var
+R3040:3040 LF.Cx <> g:52 var
+binder 3082:3082 <> g:55
+binder 3084:3084 <> t:56
+binder 3086:3086 <> u:57
+R3113:3116 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R3101:3108 LF.Cx <> is_valid:44 ind
+R3112:3112 LF.Cx <> t:56 var
+R3110:3110 LF.Cx <> g:55 var
+R3136:3139 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R3117:3124 LF.Cx <> is_valid:44 ind
+R3135:3135 LF.Cx <> u:57 var
+R3128:3131 LF.Syn Ctx ::ctx_scope:x_';;'_x not
+R3127:3127 LF.Cx <> t:56 var
+R3132:3132 LF.Cx <> g:55 var
+R3140:3147 LF.Cx <> is_valid:44 ind
+R3152:3155 LF.Syn Term ::term_scope:'Π['_x_']'_x not
+R3157:3159 LF.Syn Term ::term_scope:'Π['_x_']'_x not
+R3156:3156 LF.Cx <> t:56 var
+R3160:3160 LF.Cx <> u:57 var
+R3149:3149 LF.Cx <> g:55 var
+binder 3198:3198 <> g:58
+binder 3200:3200 <> k:59
+binder 3202:3202 <> t:60
+R3229:3232 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R3217:3224 LF.Cx <> is_valid:44 ind
+R3228:3228 LF.Cx <> k:59 var
+R3226:3226 LF.Cx <> g:58 var
+R3252:3255 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R3233:3240 LF.Cx <> is_valid:44 ind
+R3251:3251 LF.Cx <> t:60 var
+R3244:3247 LF.Syn Ctx ::ctx_scope:x_';;'_x not
+R3243:3243 LF.Cx <> k:59 var
+R3248:3248 LF.Cx <> g:58 var
+R3256:3263 LF.Cx <> is_valid:44 ind
+R3268:3272 LF.Syn Term ::term_scope:'∀['_x_']'_x not
+R3274:3276 LF.Syn Term ::term_scope:'∀['_x_']'_x not
+R3273:3273 LF.Cx <> k:59 var
+R3277:3277 LF.Cx <> t:60 var
+R3265:3265 LF.Cx <> g:58 var
+binder 3313:3313 <> g:61
+R3316:3323 LF.Cx <> is_valid:44 ind
+R3327:3329 LF.Syn Term ::term_scope:'⋆' not
+R3325:3325 LF.Cx <> g:61 var
+binder 3365:3365 <> g:62
+binder 3367:3367 <> t:63
+binder 3369:3369 <> k:64
+R3396:3399 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R3384:3391 LF.Cx <> is_valid:44 ind
+R3395:3395 LF.Cx <> t:63 var
+R3393:3393 LF.Cx <> g:62 var
+R3412:3415 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R3400:3407 LF.Cx <> is_valid:44 ind
+R3411:3411 LF.Cx <> k:64 var
+R3409:3409 LF.Cx <> g:62 var
+R3416:3423 LF.Cx <> is_valid:44 ind
+R3429:3433 LF.Syn Term ::term_scope:x_'⇒'_x not
+R3428:3428 LF.Cx <> t:63 var
+R3434:3434 LF.Cx <> k:64 var
+R3425:3425 LF.Cx <> g:62 var
+scheme 2721:2728 Cx is_valid_ind
+scheme 2721:2728 Cx is_valid_sind
+ind 3696:3699 Cx hsub
+constr 3770:3779 Cx hsub_intro
+R3708:3711 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R3703:3707 LF.Syn Ctx t ind
+R3718:3721 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R3712:3717 LF.Syn Name t ind
+R3728:3731 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R3722:3727 LF.Syn Term t ind
+R3738:3741 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R3732:3737 LF.Syn Term t ind
+R3748:3751 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R3742:3747 LF.Syn Term t ind
+R3963:3966 LF.Cx <> hsub:66 ind
+binder 3790:3790 <> g:67
+binder 3792:3792 <> n:68
+binder 3794:3794 <> s:69
+binder 3796:3796 <> x:70
+binder 3798:3798 <> z:71
+binder 3800:3800 <> y:72
+binder 3802:3802 <> a:73
+binder 3804:3804 <> b:74
+R3840:3843 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R3820:3828 LF.Cx Cx :::x_'⊢'_'⌊'_x_'⌋'_'↦'_x not
+R3830:3838 LF.Cx Cx :::x_'⊢'_'⌊'_x_'⌋'_'↦'_x not
+R3819:3819 LF.Cx <> g:67 var
+R3829:3829 LF.Cx <> s:69 var
+R3839:3839 LF.Cx <> a:73 var
+R3866:3869 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R3844:3847 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R3849:3852 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R3854:3858 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R3860:3864 LF.Fn Fn :::'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R3848:3848 LF.Cx <> n:68 var
+R3853:3853 LF.Cx <> s:69 var
+R3859:3859 LF.Cx <> x:70 var
+R3865:3865 LF.Cx <> z:71 var
+R3885:3888 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R3870:3873 LF.Fn Fn :::'β['_x_']'_x_'↦'_x not
+R3875:3877 LF.Fn Fn :::'β['_x_']'_x_'↦'_x not
+R3879:3883 LF.Fn Fn :::'β['_x_']'_x_'↦'_x not
+R3874:3874 LF.Cx <> b:74 var
+R3878:3878 LF.Cx <> z:71 var
+R3884:3884 LF.Cx <> y:72 var
+R3890:3898 LF.Cx Cx :::x_'⊢'_'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R3900:3903 LF.Cx Cx :::x_'⊢'_'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R3905:3909 LF.Cx Cx :::x_'⊢'_'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R3911:3915 LF.Cx Cx :::x_'⊢'_'⟦'_x_':='_x_'⟧'_x_'↦'_x not
+R3889:3889 LF.Cx <> g:67 var
+R3899:3899 LF.Cx <> n:68 var
+R3904:3904 LF.Cx <> s:69 var
+R3910:3910 LF.Cx <> x:70 var
+R3916:3916 LF.Cx <> y:72 var
+scheme 3696:3699 Cx hsub_ind
+scheme 3696:3699 Cx hsub_sind
+R3963:3966 LF.Cx Cx hsub ind
+not 3928:3928 Cx :::x_'⊢'_'⟦'_x_':='_x_'⟧'_x_'↦'_x
+ind 4152:4157 Cx H_expr
+constr 4208:4217 Cx H_expr_nil
+constr 4256:4266 Cx H_expr_type
+constr 4355:4365 Cx H_expr_kind
+R4166:4169 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R4161:4165 LF.Syn Ctx t ind
+R4176:4179 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R4170:4175 LF.Syn Term t ind
+R4186:4189 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R4180:4185 LF.Syn Term t ind
+binder 4228:4228 <> x:77
+R4231:4236 LF.Cx <> H_expr:75 ind
+R4244:4244 LF.Cx <> x:77 var
+R4242:4242 LF.Cx <> x:77 var
+R4238:4240 LF.Syn Ctx ::ctx_scope:'∅' not
+binder 4277:4277 <> s:78
+binder 4279:4279 <> g:79
+binder 4281:4281 <> x:80
+binder 4283:4283 <> y:81
+R4295:4298 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R4286:4292 LF.Cls Cls is_poly ind
+R4294:4294 LF.Cx <> s:78 var
+R4321:4324 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R4299:4304 LF.Cx <> H_expr:75 ind
+R4320:4320 LF.Cx <> y:81 var
+R4309:4312 LF.Syn Term ::term_scope:'λ['_x_']'_x not
+R4314:4316 LF.Syn Term ::term_scope:'λ['_x_']'_x not
+R4313:4313 LF.Cx <> s:78 var
+R4317:4317 LF.Cx <> x:80 var
+R4306:4306 LF.Cx <> g:79 var
+R4325:4330 LF.Cx <> H_expr:75 ind
+R4343:4343 LF.Cx <> y:81 var
+R4341:4341 LF.Cx <> x:80 var
+R4334:4337 LF.Syn Ctx ::ctx_scope:x_';;'_x not
+R4333:4333 LF.Cx <> s:78 var
+R4338:4338 LF.Cx <> g:79 var
+binder 4376:4376 <> s:82
+binder 4378:4378 <> g:83
+binder 4380:4380 <> x:84
+binder 4382:4382 <> y:85
+R4394:4397 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R4385:4391 LF.Cls Cls is_kind ind
+R4393:4393 LF.Cx <> s:82 var
+R4420:4423 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R4398:4403 LF.Cx <> H_expr:75 ind
+R4419:4419 LF.Cx <> y:85 var
+R4408:4411 LF.Syn Term ::term_scope:'Λ['_x_']'_x not
+R4413:4415 LF.Syn Term ::term_scope:'Λ['_x_']'_x not
+R4412:4412 LF.Cx <> s:82 var
+R4416:4416 LF.Cx <> x:84 var
+R4405:4405 LF.Cx <> g:83 var
+R4424:4429 LF.Cx <> H_expr:75 ind
+R4442:4442 LF.Cx <> y:85 var
+R4440:4440 LF.Cx <> x:84 var
+R4433:4436 LF.Syn Ctx ::ctx_scope:x_';;'_x not
+R4432:4432 LF.Cx <> s:82 var
+R4437:4437 LF.Cx <> g:83 var
+scheme 4152:4157 Cx H_expr_ind
+scheme 4152:4157 Cx H_expr_sind
+ind 4465:4470 Cx H_type
+constr 4521:4530 Cx H_type_nil
+constr 4569:4579 Cx H_type_type
+constr 4668:4678 Cx H_type_kind
+R4479:4482 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R4474:4478 LF.Syn Ctx t ind
+R4489:4492 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R4483:4488 LF.Syn Term t ind
+R4499:4502 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R4493:4498 LF.Syn Term t ind
+binder 4541:4541 <> t:88
+R4544:4549 LF.Cx <> H_type:86 ind
+R4557:4557 LF.Cx <> t:88 var
+R4555:4555 LF.Cx <> t:88 var
+R4551:4553 LF.Syn Ctx ::ctx_scope:'∅' not
+binder 4590:4590 <> s:89
+binder 4592:4592 <> g:90
+binder 4594:4594 <> t:91
+binder 4596:4596 <> u:92
+R4608:4611 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R4599:4605 LF.Cls Cls is_poly ind
+R4607:4607 LF.Cx <> s:89 var
+R4634:4637 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R4612:4617 LF.Cx <> H_type:86 ind
+R4633:4633 LF.Cx <> u:92 var
+R4622:4625 LF.Syn Term ::term_scope:'Π['_x_']'_x not
+R4627:4629 LF.Syn Term ::term_scope:'Π['_x_']'_x not
+R4626:4626 LF.Cx <> s:89 var
+R4630:4630 LF.Cx <> t:91 var
+R4619:4619 LF.Cx <> g:90 var
+R4638:4643 LF.Cx <> H_type:86 ind
+R4656:4656 LF.Cx <> u:92 var
+R4654:4654 LF.Cx <> t:91 var
+R4647:4650 LF.Syn Ctx ::ctx_scope:x_';;'_x not
+R4646:4646 LF.Cx <> s:89 var
+R4651:4651 LF.Cx <> g:90 var
+binder 4689:4689 <> s:93
+binder 4691:4691 <> g:94
+binder 4693:4693 <> t:95
+binder 4695:4695 <> u:96
+R4707:4710 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R4698:4704 LF.Cls Cls is_kind ind
+R4706:4706 LF.Cx <> s:93 var
+R4734:4737 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R4711:4716 LF.Cx <> H_type:86 ind
+R4733:4733 LF.Cx <> u:96 var
+R4721:4725 LF.Syn Term ::term_scope:'∀['_x_']'_x not
+R4727:4729 LF.Syn Term ::term_scope:'∀['_x_']'_x not
+R4726:4726 LF.Cx <> s:93 var
+R4730:4730 LF.Cx <> t:95 var
+R4718:4718 LF.Cx <> g:94 var
+R4738:4743 LF.Cx <> H_type:86 ind
+R4756:4756 LF.Cx <> u:96 var
+R4754:4754 LF.Cx <> t:95 var
+R4747:4750 LF.Syn Ctx ::ctx_scope:x_';;'_x not
+R4746:4746 LF.Cx <> s:93 var
+R4751:4751 LF.Cx <> g:94 var
+scheme 4465:4470 Cx H_type_ind
+scheme 4465:4470 Cx H_type_sind
+R4768:4769 LF.Cx Cx <> mod
+R4802:4810 LF.Cx <> Cx.is_ctx ind
+R4812:4825 LF.Cx <> Cx.is_good_ctx ind
+R4827:4839 LF.Cx <> Cx.lookup_raw ind
+R4841:4849 LF.Cx <> Cx.lookup ind
+R4855:4868 LF.Cx <> Cx.arity_infer ind
+R4870:4880 LF.Cx <> Cx.is_valid ind
+R4882:4888 LF.Cx <> Cx.hsub ind
+R4890:4898 LF.Cx <> Cx.H_expr ind
+R4900:4908 LF.Cx <> Cx.H_type ind

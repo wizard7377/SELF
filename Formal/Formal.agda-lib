@@ -1,0 +1,4 @@
+name: Formal
+depend: standard-library
+include: src
+flags: --without-K 

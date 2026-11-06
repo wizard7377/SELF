@@ -334,3 +334,7 @@ TSWLatexianTemp*
 
 CLAUDE.md
 ltximg/
+
+rocq/**/*.v*
+!rocq/**/*.v
+

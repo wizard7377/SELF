@@ -96,3 +96,26 @@ For instance, while we take the pure sequent calculus as a system to an extreme,
 
 As an example, let us consider a simple system of
 
+=== Naming Variables
+While $Delta$ equivalence allows us to define names as shorthands, and while $Eta$ allows us to create "global" names, we still have no way to make these globals have _meaningful_ names.
+
+To a certain point, this is desired, given that a system can model everything, for it to have relevant names is for it to have infintie names.
+
+However, it can be useful to define yet another abstraction, this one being actual variable names
+We treat globally defined names, locally defined names, and names in delta redices the same way.
+Namely, every symbol that is either lowercase or not a letter corresponds to a variable.
+
+We write an "elaborated syntax" $lambda[X : T, Y]$, $Lambda[X : K, Y]$, $Pi[X : T, Y]$, and $forall[X : K, U]$, which all represent the name $X$ "approperiately bound" in the body" #inline-note[Elaborate]
+
+
+=== A Simpler Syntax
+All that being said, our syntax still leaves something to be desired.
+Namely, applications firstly are overtly long and binders hard to read.
+For this reason, we introduce the following notations
+
+#clue.info[
+  Whenever we write $tfun(X, T) U$, we are refering to the same "bound in scope" as $Pi[X : T, U]$.
+  Moreover, when we write $tlam(X, T) Y$ denotates $Lambda[X : T, Y]$.
+
+  Perhaps most importantly, we write $f(x)$ for $dot[f, x]$, $f(x, y)$ for $dot[dot[f, x], y]$, and so on.
+]

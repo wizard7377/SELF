@@ -1,0 +1,194 @@
+DIGEST a05a7feb5a2801f65ef737554c8fb3ef
+FLF.Thm
+R23:25 LF.Syn <> <> lib
+R27:29 LF.Cls <> <> lib
+R31:32 LF.Fn <> <> lib
+R34:35 LF.Cx <> <> lib
+R37:40 LF.Core <> <> lib
+R71:73 LF.Thm.Dec <> <> lib
+R75:78 LF.Thm.Misc <> <> lib
+R80:83 LF.Thm.Util <> <> lib
+R85:86 LF.Thm.Nf <> <> lib
+R88:90 LF.Thm.Aok <> <> lib
+R92:95 LF.Thm.Norm <> <> lib
+R97:99 LF.Thm.Inv <> <> lib
+R101:106 LF.Thm.Typing <> <> lib
+R118:121 LF.Syn Name <> mod
+R123:127 LF.Syn Arity <> mod
+R129:132 LF.Syn Term <> mod
+R134:136 LF.Syn Ctx <> mod
+R138:140 LF.Cls Cls <> mod
+R142:143 LF.Fn Fn <> mod
+R145:146 LF.Cx Cx <> mod
+R148:151 LF.Core Core <> mod
+R153:154 LF.Thm.Nf Nf <> mod
+R156:158 LF.Thm.Aok Aok <> mod
+R160:162 LF.Thm.Inv Inv <> mod
+R164:169 LF.Thm.Typing Typing <> mod
+mod 181:183 <> Thm
+prf 251:256 Thm typing
+binder 267:267 <> x:1
+binder 269:269 <> t:2
+R272:272 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R280:284 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R274:278 LF.Core Core ::core_scope:x_'∷'_x not
+R273:273 LF.Thm <> x:1 var
+R279:279 LF.Thm <> t:2 var
+R285:287 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R295:295 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R289:293 LF.Core Core ::core_scope:x_'∷'_x not
+R288:288 LF.Thm <> x:1 var
+R294:294 LF.Thm <> t:2 var
+R350:366 LF.Thm.Typing Typing typing_dec thm
+def 822:835 Thm embed_inferred
+R842:846 LF.Syn Ctx t ind
+binder 838:838 <> g:3
+R854:859 LF.Syn Term t ind
+binder 850:850 <> x:4
+R869:870 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R871:876 LF.Thm.Typing Typing is_abs def
+R878:878 LF.Thm <> x:4 var
+binder 863:865 <> Hna:5
+R900:907 LF.Thm.Typing Typing inferred ind
+binder 914:914 <> t:6
+R920:924 LF.Core Core ::core_scope:x_'⊢'_x_':>'_x not
+R926:929 LF.Core Core ::core_scope:x_'⊢'_x_':>'_x not
+R919:919 LF.Thm <> g:3 var
+R925:925 LF.Thm <> x:4 var
+R930:930 LF.Thm <> t:6 var
+binder 890:896 <> x_synth:7
+R936:943 LF.Thm.Typing Typing inferred ind
+binder 950:950 <> T:8
+R956:960 LF.Core Core ::core_scope:x_'⊢'_x_'<:'_x not
+R962:965 LF.Core Core ::core_scope:x_'⊢'_x_'<:'_x not
+R955:955 LF.Thm <> g:3 var
+R961:961 LF.Thm <> x:4 var
+R966:966 LF.Thm <> T:8 var
+R1057:1063 LF.Thm.Typing Typing nothing constr
+R1103:1118 LF.Thm.Typing Typing check_embed_only thm
+R1187:1202 LF.Thm.Util Util is_base_dec def
+R1240:1246 LF.Thm.Typing Typing exactly constr
+R1260:1270 LF.Core Core check_embed constr
+R1323:1338 LF.Thm.Typing Typing check_embed_only thm
+R1405:1411 LF.Thm.Typing Typing nothing constr
+R1448:1463 LF.Thm.Typing Typing check_embed_only thm
+def 1581:1594 Thm check_inferred
+R1601:1606 LF.Syn Term t ind
+binder 1597:1597 <> x:9
+R1614:1618 LF.Syn Ctx t ind
+binder 1610:1610 <> g:10
+R1627:1632 LF.Thm.Inv Inv ctx_ok ind
+R1634:1634 LF.Thm <> g:10 var
+binder 1622:1623 <> Hg:11
+R1658:1665 LF.Thm.Typing Typing inferred ind
+binder 1672:1672 <> T:12
+R1678:1682 LF.Core Core ::core_scope:x_'⊢'_x_'<:'_x not
+R1684:1687 LF.Core Core ::core_scope:x_'⊢'_x_'<:'_x not
+R1677:1677 LF.Thm <> g:10 var
+R1683:1683 LF.Thm <> x:9 var
+R1688:1688 LF.Thm <> T:12 var
+R1874:1885 LF.Thm.Typing Typing inferred_dec def
+R1913:1915 LF.Syn Term ::term_scope:'⋆' not
+R1888:1894 LF.Thm.Typing Typing kind_of proj
+R1897:1902 LF.Thm.Typing Typing decide def
+R1958:1964 LF.Thm.Typing Typing nothing constr
+R2008:2022 LF.Thm.Typing Typing check_lam_shape thm
+R2075:2087 LF.Thm.Typing Typing check_lam_inv thm
+R2178:2181 LF.Syn Ctx ::ctx_scope:x_';;'_x not
+R2186:2196 LF.Thm.Inv Inv ctx_ok_star thm
+R2262:2268 LF.Thm.Typing Typing exactly constr
+R2271:2274 LF.Syn Term ::term_scope:'Π['_x_']'_x not
+R2276:2278 LF.Syn Term ::term_scope:'Π['_x_']'_x not
+R2292:2300 LF.Core Core check_lam constr
+R2357:2371 LF.Thm.Typing Typing check_lam_shape thm
+R2422:2434 LF.Thm.Typing Typing check_lam_inv thm
+R2541:2547 LF.Thm.Typing Typing nothing constr
+R2572:2586 LF.Thm.Typing Typing check_lam_shape thm
+R2637:2649 LF.Thm.Typing Typing check_lam_inv thm
+R2808:2823 LF.Thm.Util Util is_kind_dec def
+R2868:2874 LF.Thm.Typing Typing nothing constr
+R2918:2933 LF.Thm.Typing Typing check_tlam_shape thm
+R2986:2999 LF.Thm.Typing Typing check_tlam_inv thm
+R3090:3093 LF.Syn Ctx ::ctx_scope:x_';;'_x not
+R3098:3108 LF.Thm.Inv Inv ctx_ok_kind constr
+R3174:3180 LF.Thm.Typing Typing exactly constr
+R3183:3187 LF.Syn Term ::term_scope:'∀['_x_']'_x not
+R3189:3191 LF.Syn Term ::term_scope:'∀['_x_']'_x not
+R3205:3214 LF.Core Core check_tlam constr
+R3271:3286 LF.Thm.Typing Typing check_tlam_shape thm
+R3337:3350 LF.Thm.Typing Typing check_tlam_inv thm
+R3457:3463 LF.Thm.Typing Typing nothing constr
+R3488:3503 LF.Thm.Typing Typing check_tlam_shape thm
+R3554:3567 LF.Thm.Typing Typing check_tlam_inv thm
+R3685:3692 LF.Thm.Typing Typing inferred ind
+binder 3699:3699 <> T:14
+R3705:3709 LF.Core Core ::core_scope:x_'⊢'_x_'<:'_x not
+R3712:3715 LF.Core Core ::core_scope:x_'⊢'_x_'<:'_x not
+R3716:3716 LF.Thm <> T:14 var
+binder 3699:3699 <> T:15
+R3716:3716 LF.Thm <> T:15 var
+R3746:3759 LF.Thm Thm embed_inferred def
+R3765:3766 Corelib.Init.Datatypes <> id def
+R3769:3776 LF.Thm.Typing Typing synth_of proj
+R3779:3784 LF.Thm.Typing Typing decide def
+prf 3892:3902 Thm typing_term
+binder 3913:3913 <> x:16
+R3916:3916 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R3934:3938 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R3917:3923 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R3925:3926 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+binder 3924:3924 <> t:17
+R3928:3932 LF.Core Core ::core_scope:x_'∷'_x not
+R3927:3927 LF.Thm <> x:16 var
+R3933:3933 LF.Thm <> t:17 var
+R3939:3941 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R3959:3959 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R3942:3948 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R3950:3951 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+binder 3949:3949 <> t:18
+R3953:3957 LF.Core Core ::core_scope:x_'∷'_x not
+R3952:3952 LF.Thm <> x:16 var
+R3958:3958 LF.Thm <> t:18 var
+R4012:4025 LF.Thm Thm check_inferred def
+R4029:4031 LF.Syn Ctx ::ctx_scope:'∅' not
+R4033:4042 LF.Thm.Inv Inv ctx_ok_nil constr
+R4099:4107 LF.Core Core has_check constr
+prf 4232:4242 Thm typing_type
+binder 4253:4253 <> t:19
+R4256:4256 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R4274:4278 Corelib.Init.Logic <> ::type_scope:x_'\/'_x not
+R4257:4263 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R4265:4266 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+binder 4264:4264 <> x:20
+R4268:4272 LF.Core Core ::core_scope:x_'∷'_x not
+R4267:4267 LF.Thm <> x:20 var
+R4273:4273 LF.Thm <> t:19 var
+R4279:4281 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R4299:4299 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R4282:4288 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+R4290:4291 Corelib.Init.Logic <> ::type_scope:'exists'_x_'..'_x_','_x not
+binder 4289:4289 <> x:21
+R4293:4297 LF.Core Core ::core_scope:x_'∷'_x not
+R4292:4292 LF.Thm <> x:21 var
+R4298:4298 LF.Thm <> t:19 var
+prf 4381:4393 Thm typing_unique
+binder 4404:4404 <> x:22
+binder 4406:4406 <> t:23
+binder 4408:4408 <> u:24
+R4434:4437 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R4412:4412 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R4420:4425 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R4433:4433 Corelib.Init.Logic <> ::type_scope:x_'/\'_x not
+R4414:4418 LF.Core Core ::core_scope:x_'∷'_x not
+R4413:4413 LF.Thm <> x:22 var
+R4419:4419 LF.Thm <> t:23 var
+R4427:4431 LF.Core Core ::core_scope:x_'∷'_x not
+R4426:4426 LF.Thm <> x:22 var
+R4432:4432 LF.Thm <> u:24 var
+R4439:4441 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R4438:4438 LF.Thm <> t:23 var
+R4442:4442 LF.Thm <> u:24 var
+R4581:4594 LF.Thm Thm check_inferred def
+R4598:4600 LF.Syn Ctx ::ctx_scope:'∅' not
+R4602:4611 LF.Thm.Inv Inv ctx_ok_nil constr
+R4750:4752 LF.Thm Thm <> mod

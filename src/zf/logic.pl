@@ -26,12 +26,12 @@ ctx :- (
     P ⊨ Q := ok(P) => Q,   % no instance arguments, so the same as ⊢
 
     % Modus ponens, and its inverse
-    'ok/⇒1' :: (P : o) => (Q : o) => ok(P ⇒ Q) => (P ⊢ ok(Q)),
-    'ok/⇒2' :: (P : o) => (Q : o) => (P ⊢ ok(Q)) => ok(P ⇒ Q),
+    'ok/⇒e' :: (P : o) => (Q : o) => ok(P ⇒ Q) => (P ⊢ ok(Q)),
+    'ok/⇒i' :: (P : o) => (Q : o) => (P ⊢ ok(Q)) => ok(P ⇒ Q),
     % Syllogism
     'ok/⇒3' :: (P : o) => (Q : o) => (R : o) => ok((P ⇒ Q) ⇒ (Q ⇒ R) ⇒ (P ⇒ R)),
-    'ok/all1' :: (F : (i => o)) => ((X : i) => ok(F @ X)) => ok(all((Y : i) ? F @ Y)),
-    'ok/all2' :: (F : (i => o)) => (X : i) => ok(all((Y : i) ? F @ Y) ⇒ F @ X),
+    'ok/alli' :: (F : (i => o)) => ((X : i) => ok(F @ X)) => ok(all((Y : i) ? F @ Y)),
+    'ok/alle' :: (F : (i => o)) => (X : i) => ok(all((Y : i) ? F @ Y) ⇒ F @ X),
     'ok/any' :: (F : (i => o)) => (X : i) => ok(F @ X ⇒ any((Y : i) ? F @ Y)),
     'ok/any2' :: (Q : o) => (F : (i => o)) =>
         ok(any((Y : i) ? F @ Y) ⇒ all((X : i) ? F @ X ⇒ Q) ⇒ Q),
@@ -45,9 +45,9 @@ ctx :- (
     'ok/ind' :: (Q : o) => (P : o) => ok((P ⇒ Q) ⇒ (¬ P ⇒ Q) ⇒ Q),
 
     % Agda's `syntax` declarations
-    apply(P, Q, F, X) := 'ok/⇒1'(P, Q, F, X),
-    intro(P, Q, Hp, Hq) := 'ok/⇒2'(P, Q, (Hp : ok(P)) ? Hq),
-    'intro*'(F, X, Hp) := 'ok/all1'(F, (X : i) ? Hp),
+    apply(P, Q, F, X) := 'ok/⇒e'(P, Q, F, X),
+    intro(P, Q, Hp, Hq) := 'ok/⇒i'(P, Q, (Hp : ok(P)) ? Hq),
+    'intro*'(F, X, Hp) := 'ok/alli'(F, (X : i) ? Hp),
     'Π'(X, Y) := all((X : i) ? Y),
     'Σ'(X, Y) := any((X : i) ? Y)
 ).
