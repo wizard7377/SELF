@@ -1,0 +1,10 @@
+name = "Selfish"
+version = "0.1.0"
+defaultTargets = ["selfish"]
+
+[[lean_lib]]
+name = "Selfish"
+
+[[lean_exe]]
+name = "selfish"
+root = "Main"

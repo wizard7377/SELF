@@ -96,6 +96,28 @@ We have a couple of special forms specifically for theorems and lemmas:
 1. $not Gamma$, the theorem $Gamma$ has a refutation, i.e, it is false
 2. $X ~ Y$, $X$ and $Y$ are the same term
 
+== Pure Rewriting
+As has been noted by many before, the connection between logic (particularly linear logic) and parsing, rewriting, generative languages is quite strong.
+Namely, $(Gamma...)/(Delta...)$ can be taken as
+1. $(Delta...)$ is a way to parse $(Gamma...)$
+2. $(Delta...)$ is a redux of $(Gamma...)$
+3. $(Gamma...)$ is a language that contains $(Delta...)$
+4. $Gamma...$ suffices to prove $(Delta...)$
+
+
+We thus yield a $+$ and $*$ operator for each of these, as alternation, joins/meets, union, and disjunction, as well as for $*$ we have conjunction, joins and meets again, cross product, and conjunction, as well as zereos and ones for all of these in _some_ sense ($#raw("error"), #raw("empty")$; $and, or$, ${}, {epsilon}$, $bot$, $top$).
+However, in general, the structural rules change this correspondence.
+This is because logic traditional deals with sets of premises, while all the others deal with sequences of premises.
+Linear logic solves this to an extent by not admitting contraction or weakening, but this is not enough to make the correspondence exact, as this only serves to make them into multisets, which still do not enforce order.
+
+The way we solve this is to rather simply state that the system only produces sensible results for inputs where the resultant is empty.
+That is, we only considers statements in the metalogic about the logic of the form "is $Delta$ parsed within the syntax, producing the empty string and only the empty string?".
+Because the empty string is both equivalent to its reverse and well as its repetition, it must be trivially true that the judgements must act like parses.
+
+One consequence of this is that we can't use linear logic, as linear logic dosen't admit $|- A, B => |- A$.
+This however ends up having no consequence for the same reason
+
+For this reason, we can minimally implement this system _as_ a pure rewriting system, and indeed, it has proven extremely easy (as well as extreemly performant) to implement SELF in a language like the Maude rewriting sytem #inline-note[Cite]
 == Induction Arguments
 
 While we will not define induction for SELF, certain properties of the sequent calculus necessitate making inductive arguments about SELF itself, and thus we will provide an overview of inductive arguments here.

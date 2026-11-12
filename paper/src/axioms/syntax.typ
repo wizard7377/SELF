@@ -138,5 +138,27 @@ The next concepts we will consider are sorts and kinds.
     )
   $
 
-  We also refer to sorts as "individual contexts"
+  We also refer to sorts as "individual contexts".
+]
+
+Finally, we define the families as follows
+
+#definition[
+  A family is any structure $F$ that satisfies $"family"[F]$, and is defined as follows:
+
+  $
+    group(
+      rule(
+        name: "family"_"tname",
+        tname[N],
+        "family"[N]
+      ),
+      rule(
+        name: "family"_"dot",
+        "family"[F],
+        "family"[dot[F, X]]
+      )
+    )
+  $
+
 ]
