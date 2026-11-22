@@ -58,7 +58,7 @@ At this point, we should define what it means for a natural number to correspond
   Given that $lambda[T, X]$ is, with the "intuitive mapping" $Mu$ from names to "values", well scoped, then $X$ is well scoped under $Mu'$, where $Mu'$ interprets the name $0$ as a "term of type $T$" and $Mu'$ at $s[N]$ is $Mu$ at $N$.
   For instance, ignoring the exact behavior of $T$ and $U$ for now (in reality the shifting would also affect the types, but that is a complexity for later), $lambda[T, 0]$ is the identity lambda, written more commonly as $lambda (x : T) . x$, while $lambda[T, lambda[U, s[0]]]$ is the constant function, $lambda (x : T) . lambda (y : U) . x$, where $s[0]$ refers to the zeroth argument.
 
-  This is an idea known as De Bruijn indices, best thought of by equating $0$ and $0$ and $s[N]$ and $N + 1$, and then thinking of the name $N$ as referring to what would be, in Python, `Ctx[-N]`, i.e., the $N$th term from the last. #cite(label("DBLP:journals/iandc/Bruijn91"))
+  This is an idea known as De Bruijn indices, best thought of by equating $0$ and $0$ and $s[N]$ and $N + 1$, and then thinking of the name $N$ as referring to what would be, in Python, `Ctx[-(N+1)]`, i.e., the $N$th term from the last, counting from zero. #cite(label("DBLP:journals/iandc/Bruijn91"))
   As mentioned before, this view is slightly simplified from the actual perspective, and it should be noted that $lambda$ is not the only form (indeed, $Lambda$ also has this same behavior) that does this.
 ]
 

@@ -1,19 +1,18 @@
 #import "../code/macros.typ": *
 = A Case Study: ZFC in SELF
 
-To prove the utility of SELF, we demonstrate that SELF is sufficently powerful to mdoel the ZFC theorem, as stated in the case study on the Twelf website #inline-note[Where?]
+To prove the utility of SELF, we demonstrate that SELF is sufficiently powerful to model ZFC set theory, as stated in the case study on the Twelf website @TwelfProject. #inline-note[Which page of the Twelf wiki?]
 
-Note that when we refer to the "ambient context" we refer to a list to be passed onto $Eta$ normalization as described before.
+Note that when we refer to the "ambient context" we refer to a list to be passed on to $Eta$ normalization as described before.
 
-The system is thus as follows
+The system is thus as follows.
 
 == ZFC Syntax
 
-The ZFC set theory is firstly based off a first order logic
+ZFC set theory is based on first order logic.
 
 #axiom[
-  In the ZFC, we have the classes $i$ (indivduals, or sets) and $o$ (objects, propositions).
-  We also have #tzok, which is a sort parameterized over $o$, thus, we have
-
-  The context, $ i : ast ; o : ast ; tzok : o => ast $
+  In ZFC, we have the classes $i$ (individuals, or sets) and $o$ (propositions).
+  We also have #tzok, which is a sort parameterized over $o$; thus, we have the context
+  $ i : ast ; o : ast ; tzok : o => ast $
 ]

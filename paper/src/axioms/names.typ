@@ -5,7 +5,8 @@
   The form $tname[N]$ describes whether a given structure $N$ describes a valid name.
   It takes only one parameter.
 
-  The valid names are the base name $0$, and the successor name $s[...]$, which return the most recent name (for $0$), and the name mentioned just before the inner name (for $s[...]$).
+  The valid names are the base name $0$, which refers to the most recently bound name, and the successor $s[N]$, which refers to the name bound just before the one $N$ refers to.
+  These are de Bruijn indices #cite(label("DBLP:journals/iandc/Bruijn91")).
 
   $
     group(
@@ -23,17 +24,17 @@
 ]
 
 #clue.info[
-  When dealing with names, we treat $0$ as the minimal element and the transative closure of $A prec s[A]$ as the relation.
-  This means that given that if $Phi(A)$ is an $aleph$ for any name $A$, and we have a theorem $Psi |= Phi(0)$ and a theorem $Psi, Phi(N) |= Phi(s[N])$, then we also have $Psi |= Phi(N)$ as a metatheorem
+  When dealing with names, we treat $0$ as the minimal element and the transitive closure of $A prec s[A]$ as a well-founded order.
+  This means that, for any property $Phi$ of names, if we have a theorem "if $epsilon |- Psi$ then $epsilon |- Phi(0)$" and a theorem "if $epsilon |- Psi, Phi(N)$ then $epsilon |- Phi(s[N])$", then we also have "if $epsilon |- Psi$ then $epsilon |- Phi(N)$" for every name $N$, as a metatheorem.
 ]
 
-It bears recalling the rules of this system with this. Firstly, note that $N$ describes a "variable", which in reality means that this is an axiom schema over every possible variable $N$.
+It bears recalling the rules of this system here. Firstly, note that $N$ describes a "variable", which in reality means that this is an axiom schema over every possible choice of $N$.
 Granted, for most choices, it is impossible to derive $tname[N]$, and indeed the only "interesting" choices for $N$ are $0$, $s[0]$, $s[s[0]]$, etc., which is exactly the point of the $tname$ judgement.
 
 There are a couple of name-based operations we are interested in:
 
 #definition[Addition][
-  There is a judgement, $+[A, B, C]$, which models the statement $A + B equiv C$, defined with the following rules
+  There is a judgement, $+[A, B, C]$, which models the statement $A + B equiv C$, defined with the following rules:
   $
     group(
       rule(
@@ -54,28 +55,30 @@ There are a couple of name-based operations we are interested in:
   As an example of the kind of reasoning we will employ here, let us consider that any time $+[A, B, C]$ is derivable, so must $tname[A]$, $tname[B]$, and $tname[C]$ be derivable.
 ]
 #proof[
-  Firstly, we note that there are two ways to derive $+[A, B, C]$, the first as $+_0$, the second as $+_s$; however, to derive $+_0$, we must have $B := A$ and $C := A$ as our substitution.
-  As the requirement for $+_0$ is that $tname[A]$, and that we have $tname_0$, we must always be able to derive $+[A, s[B], s[C]]$
+  We proceed by induction on the derivation of $+[A, B, C]$, of which the last rule is either $+_0$ or $+_s$.
 
-  In the other case, we have $+[A, s[B'], s[C']]$ with $B = s[B']$ and $C = s[C']$, and thus we have (by ordering on the term sizes) that $B succ B'$ and $C succ C'$, as well as by reflexivity $A succ.eq A$; therefore these form a mutual order. Because we have established that some smaller $B'$ and $C'$ must satisfy the above $+_s$, we also have $+[A, B', C']$.
-  Through well-founded induction on this proof, we then get $tname[A]$, $tname[B']$ and $tname[C']$; thus by $tname_s$, we finally have $tname[B]$ and $tname[C]$
+  If it is $+_0$, the conclusion forces $B = 0$ and $C = A$.
+  The premise of $+_0$ is $tname[A]$, which also gives $tname[C]$, and $tname[B]$ is $tname_0$.
+
+  If it is $+_s$, the conclusion forces $B = s[B']$ and $C = s[C']$ for some $B'$ and $C'$, and its premise is $+[A, B', C']$.
+  That premise has a strictly smaller derivation, so by induction we get $tname[A]$, $tname[B']$ and $tname[C']$; by $tname_s$, we finally have $tname[B]$ and $tname[C]$.
 ]
 
 While this example may have seemed long and circuitous, it is the style of proof that we will use throughout here.
 We justify this long-winded style of proof by noting that _every_ theory modelled in SELF assumes that these proofs are justified, which is a very high bar, and thus requires very clear proofs.
 
-The next thing we define is the binary judgement $>=[A, B]$, which is defined as
+The next thing we define is the binary judgement $>=[A, B]$.
 #definition[Comparison][
-  There is a judgement, $>=[A, B, C]$, which models the statement $A >= B$, defined with the following rules
+  There is a judgement, $>=[A, B]$, which models the statement $A >= B$, defined with the following rules:
   $
     group(
       rule(
-        name: >isEq_0,
+        name: >=_0,
         tname[A],
         >=[A, 0]
       ),
       rule(
-        name: >isEq_s,
+        name: >=_s,
         >=[A, B],
         >=[s[A], s[B]]
       )
@@ -84,13 +87,13 @@ The next thing we define is the binary judgement $>=[A, B]$, which is defined as
 ]
 
 #exercise[
-  Prove that $>=[A, B] |= tname[A], tname[B]$.
+  Prove that if $epsilon |- >=[A, B]$ then $epsilon |- tname[A], tname[B]$.
 ]
 
-We also define the negation, $<[A, B]$,
+We also define its negation, $<[A, B]$.
 
 #definition[Comparison (negation)][
-  There is a judgement, $<[A, B]$, which models the statement $A < B$, defined with the following rules
+  There is a judgement, $<[A, B]$, which models the statement $A < B$, defined with the following rules:
   $
     group(
       rule(
@@ -108,13 +111,14 @@ We also define the negation, $<[A, B]$,
 ]
 
 #definition[Equality and Inequality of Names][
-  Because it is impossible to define inequality of arbitrary terms in a generic way in the zeroth order logic, while we could define a generic judgement $=$, simply by reflexive equality, we instead define a separate equality judgement for each term, if for no other reason than to ensure consistency with the inequality judgements
+  Because it is impossible to define inequality of arbitrary terms in a generic way in the zeroth order logic, we do not define a generic judgement $=$ by reflexivity, even though we could.
+  We instead define a separate equality judgement for each class of terms, if for no other reason than to keep it consistent with the inequality judgement.
 
   $
     group(
       rule(
         name: isEq_tname^0,
-        =tname[0, 0]
+        isEq_tname[0, 0]
       ),
       rule(
         name: isEq_tname^s,
