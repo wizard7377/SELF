@@ -1,0 +1,27 @@
+fmod SYNTAX is
+    sorts Recent Distal Name .
+    subsort Recent Distal < Name .
+    op z : -> Recent . 
+    op s : Name -> Distal .
+
+
+
+    sorts Expr Head .
+    sorts Type Sort Kind Fam .
+    sort Term .
+    
+    sort Ctx .
+    op nil : -> Ctx . 
+    op dot : Sort Ctx -> Ctx .
+
+    subsort Name < Head < Expr .
+    subsort Type Kind < Sort .
+    subsort Name < Fam < Type .
+    subsorts Expr Sort < Term .
+
+
+    op lam : Type Expr -> Expr .
+    op app : Head Expr -> Head .
+    op spc : Head Type -> Head .
+    op gen : Kind Expr -> Expr .
+endfm

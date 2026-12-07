@@ -1,2 +1,0 @@
-sload ./self.maude 
-search is-of(C:Ctx, F:Expr, P:Type) =>* is-of-raw(C:Ctx, F:Expr, P:Type) .

@@ -1,8 +1,0 @@
-# NuITP proof script (alpha 39)
-set module SELF-ITP .
-load ./genset.nuitp
-set goal types-before-terms(C:Ctx) = true -> is-of-raw(C:Ctx, F:Expr, P:Type) = is-of(C:Ctx, F:Expr, P:Type) .
-apply gsi to 0 on $1 .
-apply eps to 0.1 .
-apply gsi to 0.2 on $5 .
-apply eps to 0.2.1 .

@@ -1,8 +1,0 @@
-mod RESULT{T :: TRIV} is
-    sort Result .
-    op good : T$Elt String -> Result .
-endm    
-mod SELF-Parse is
-    
-    
-endm

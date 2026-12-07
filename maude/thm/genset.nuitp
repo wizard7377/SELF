@@ -1,9 +1,0 @@
-genset GEN-NAME for Name is z ;; s(N:Name) .
-genset GEN-HEAD for Head is trm N:Name ;; H:Head app E:Expr .
-genset GEN-EXPR for Expr is trm N:Name ;; H:Head app E:Expr ;; (lambda T:Type . X:Expr) ;; (functor K:Kind . F:Expr) .
-genset GEN-SORT for Sort is typ N:Name ;; S:Sort spec E:Expr .
-genset GEN-TYPE for Type is typ N:Name ;; S:Sort spec E:Expr ;; (pi T:Type . U:Type) ;; (forall K:Kind . P:Type) .
-genset GEN-KIND for Kind is set ;; T:Type arr K:Kind .
-genset GEN-ARITY for Arity is null ;; A:Arity over B:Arity .
-genset GEN-CTXI for Ctxi is term(T:Type) ;; type(K:Kind) .
-genset GEN-CTX for Ctx is nil ;; I:Ctxi dot G:Ctx .

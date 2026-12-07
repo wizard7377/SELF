@@ -1,29 +1,33 @@
 #import "../../code/macros.typ": *
-== Removal of Context
+== Removal of Context <sec:removal>
 
-The final step that we will take is to make the user unable to use most of the system.
-This may sound counterproductive, and upon seeing what we do, even more so, but we explain it later on.
+The final step is to restrict which judgements a user may state.
+This may appear counterproductive; we justify it in @sec:usage.
 
-#definition[Typing Judgement][
-  $:?$ is a judgement.
-  It has only one rule:
+#definition[Typing judgement][
+  The judgement $:?$ has a single rule:
 
   $
     group(
-      rule(
-        name: "proof",
-        <: [emptyset, X, T],
-        :? [X, T]
+      dual(
+        rule(
+          name: "proof",
+          <: [emptyset, X, T],
+          :? [X, T]
+        ),
+        conv(
+          {emptyset} thin X chk T,
+          X : T,
+        ),
       )
     )
   $
 
-  That is, this is just the checking judgement, but in the empty context.
-  The final step is to forbid any other reference to $<:$, $:>$ and $in$: a theory may only state judgements of the form $:?[X, T]$.
-  The system is complete.
+  That is, $:?$ is the checking judgement in the empty context.
+  We therefore forbid any other reference to $<:$, $:>$ and $memb$: a theory may state only judgements of the form $:?[X, T]$.
+  This completes the definition of the system.
 ]
 
 #clue.info[
-  Because of how ridiculously common this will be, for simplicity's sake we just denote this judgement as $X : T$.
+  Since this judgement is used throughout, we write it simply as $X : T$.
 ]
-

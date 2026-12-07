@@ -1,10 +1,12 @@
-@incollection{Clavel2015,
-  title = {Two Decades of Maude},
+@inproceedings{Clavel2015,
+  title = {Two Decades of {Maude}},
   booktitle = {Logic, Rewriting, and Concurrency: {{Essays}} Dedicated to Jos\'e Meseguer on the Occasion of His 65th Birthday},
   author = {Clavel, Manuel and Dur{\'a}n, Francisco and Eker, Steven and Escobar, Santiago and Lincoln, Patrick and {Mart{\'i}-Oliet}, Narciso and Talcott, Carolyn},
   editor = {{Mart{\'i}-Oliet}, Narciso and {\"O}lveczky, Peter Csaba and Talcott, Carolyn},
   year = 2015,
   pages = {232--254},
+  series = {Lecture Notes in Computer Science},
+  volume = {9200},
   publisher = {Springer International Publishing},
   address = {Cham},
   doi = {10.1007/978-3-319-23165-5_11},
@@ -24,7 +26,7 @@
   doi = {10.1016/0890-5401(88)90005-3}
 }
 
-@article{DBLP:journals/iandc/Bruijn91,
+@article{debruijn1991,
   title = {Telescopic Mappings in Typed Lambda Calculus},
   author = {{de Bruijn}, N. G.},
   year = 1991,
@@ -32,12 +34,10 @@
   volume = {91},
   number = {2},
   pages = {189--204},
-  doi = {10.1016/0890-5401(91)90066-B},
-  bibsource = {dblp computer science bibliography, https://dblp.org},
-  timestamp = {Fri, 12 Feb 2021 22:16:17 +0100}
+  doi = {10.1016/0890-5401(91)90066-B}
 }
 
-@article{DBLP:journals/jsyml/Church40,
+@article{church1940,
   title = {A Formulation of the Simple Theory of Types},
   author = {Church, Alonzo},
   year = 1940,
@@ -45,9 +45,7 @@
   volume = {5},
   number = {2},
   pages = {56--68},
-  doi = {10.2307/2266170},
-  bibsource = {dblp computer science bibliography, https://dblp.org},
-  timestamp = {Wed, 14 Nov 2018 10:49:18 +0100}
+  doi = {10.2307/2266170}
 }
 
 @article{Harp1993,
@@ -55,7 +53,7 @@
   author = {Harper, Robert and Honsell, Furio and Plotkin, Gordon},
   year = 1993,
   month = jan,
-  journal = {Journal of The Acm},
+  journal = {Journal of the {ACM}},
   volume = {40},
   number = {1},
   pages = {143--184},
@@ -87,7 +85,7 @@
 
 @book{hottbook,
   title = {Homotopy Type Theory: {{Univalent}} Foundations of Mathematics},
-  author = {Univalent Foundations Program, The},
+  author = {{The Univalent Foundations Program}},
   year = 2013,
   publisher = {Institute for Advanced Study},
   url = {https://homotopytypetheory.org/book}
@@ -105,34 +103,43 @@
 }
 
 @inproceedings{Pfen1999,
-  title = {System {{Description}}: {{Twelf}} - {{A Meta-Logical Framework}} for {{Deductive Systems}}},
-  booktitle = {Proceedings of the 16th {{International Conference}} on {{Automated Deduction}}: {{Automated Deduction}}},
+  title = {System Description: {Twelf} --- A Meta-Logical Framework for Deductive Systems},
+  booktitle = {Automated Deduction --- {CADE-16}},
   author = {Pfenning, Frank and Sch{\"u}rmann, Carsten},
+  editor = {Ganzinger, Harald},
   year = 1999,
-  series = {{{CADE-16}}},
+  series = {Lecture Notes in Computer Science},
+  volume = {1632},
   pages = {202--206},
-  publisher = {Springer-Verlag},
+  publisher = {Springer},
   address = {Berlin, Heidelberg},
+  doi = {10.1007/3-540-48660-7_14},
   abstract = {Twelf is a meta-logical framework for the specification, implementation, and meta-theory of deductive systems from the theory of programming languages and logics. It relies on the LF type theory and the judgments-as-types methodology for specification [HHP93], a constraint logic programming interpreter for implementation [Pfe91], and the meta-logic M2 for reasoning about object languages encoded in LF [SP98]. It is a significant extension and complete reimplementation of the Elf system [Pfe94].Twelf is written in Standard ML and runs under SML of New Jersey and MLWorks on Unix and Window platforms. The current version (1.2) is distributed with a complete manual, example suites, a tutorial in the form of on-line lecture notes [Pfe], and an Emacs interface. Source and binary distributions are accessible via the Twelf home page http://www.cs.cmu.edu/ twelf.},
   isbn = {3-540-66222-7}
 }
 
 @misc{TwelfProject,
   title = {The {{Twelf Project}}},
+  author = {{The Twelf Project}},
   url = {https://twelf.org},
   urldate = {2026-07-30},
   abstract = {Twelf is a language used to specify, implement, and prove properties of deductive systems such as programming languages and logics.},
   langid = {english}
 }
 
-@misc{Wang2013,
+@inproceedings{Wang2013,
   title = {Towards {{Extracting Explicit Proofs}} from {{Totality Checking}} in {{Twelf}}},
   author = {Wang, Yuting and Nadathur, Gopalan},
-  year = 2013
+  booktitle = {Proceedings of the Eighth {ACM SIGPLAN} International Workshop on Logical Frameworks and Meta-Languages: Theory and Practice ({LFMTP} '13)},
+  year = 2013,
+  pages = {55--66},
+  publisher = {ACM},
+  address = {New York, NY, USA},
+  doi = {10.1145/2503887.2503893}
 }
 
 @article{wielemaker:2011:tplp,
-  title = {{{SWI}}-Prolog},
+  title = {{{SWI}}-{Prolog}},
   author = {Wielemaker, Jan and Schrijvers, Tom and Triska, Markus and Lager, Torbj{\"o}rn},
   year = 2012,
   journal = {Theory and Practice of Logic Programming},
@@ -140,6 +147,7 @@
   number = {1-2},
   pages = {67--96},
   issn = {1471-0684},
+  doi = {10.1017/S1471068411000494},
   abstract = {SWI-Prolog is neither a commercial Prolog system nor a purely academic enterprise, but increasingly a community project. The core system has been shaped to its current form while being used as a tool for building research prototypes, primarily for knowledge-intensive and interactive systems. Community contributions have added several interfaces and the constraint (CLP) libraries. Commercial involvement has created the initial garbage collector, added several interfaces and two development tools: PlDoc (a literate programming documentation system) and PlUnit (a unit testing environment). In this article we present SWI-Prolog as an integrating tool, supporting a wide range of ideas developed in the Prolog community and acting as glue between foreign resources. This article itself is the glue between technical articles on SWI-Prolog, providing context and experience in applying them over a longer period.}
 }
 
@@ -149,7 +157,9 @@
   year = 2003,
   institution = {Carnegie Mellon University},
   number = {CMU-CS-02-101},
-  note = {Revised May 2003}
+  month = may,
+  note = {March 2002, revised May 2003},
+  url = {https://www.cs.princeton.edu/~dpw/papers/CMU-CS-02-101.pdf}
 }
 
 @inproceedings{coquand1990cic,
@@ -169,7 +179,8 @@
   title = {Towards a Practical Programming Language Based on Dependent Type Theory},
   author = {Norell, Ulf},
   year = 2007,
-  school = {Chalmers University of Technology}
+  school = {Chalmers University of Technology},
+  address = {G{\"o}teborg, Sweden}
 }
 
 @inproceedings{demoura2021lean4,
@@ -185,9 +196,11 @@
 }
 
 @misc{rocq,
-  title = {The {Rocq} Prover},
+  title = {The {Rocq} Prover, Version 9.0},
   author = {{The Rocq Development Team}},
-  url = {https://rocq-prover.org}
+  year = 2025,
+  howpublished = {Zenodo},
+  doi = {10.5281/zenodo.15149629}
 }
 
 @phdthesis{girard1972,
@@ -256,10 +269,10 @@
   author = {Barendregt, Henk P.},
   year = 1984,
   series = {Studies in Logic and the Foundations of Mathematics},
-  volume = {103},
+  number = {103},
   publisher = {North-Holland},
   address = {Amsterdam},
-  edition = {Revised}
+  edition = {2}
 }
 
 @article{girard1987linear,
@@ -313,4 +326,286 @@
   number = {1},
   pages = {73--155},
   doi = {10.1016/0304-3975(92)90182-F}
+}
+
+@article{debruijn1972,
+  title = {Lambda Calculus Notation with Nameless Dummies, a Tool for Automatic Formula Manipulation, with Application to the {Church-Rosser} Theorem},
+  author = {{de Bruijn}, N. G.},
+  year = 1972,
+  journal = {Indagationes Mathematicae (Proceedings)},
+  volume = {75},
+  number = {5},
+  pages = {381--392},
+  doi = {10.1016/1385-7258(72)90034-0}
+}
+
+@book{pierce2002,
+  title = {Types and Programming Languages},
+  author = {Pierce, Benjamin C.},
+  year = 2002,
+  publisher = {MIT Press},
+  address = {Cambridge, MA},
+  isbn = {0-262-16209-1}
+}
+
+@article{church1936note,
+  title = {A Note on the {Entscheidungsproblem}},
+  author = {Church, Alonzo},
+  year = 1936,
+  journal = {The Journal of Symbolic Logic},
+  volume = {1},
+  number = {1},
+  pages = {40--41},
+  doi = {10.2307/2269326}
+}
+
+@article{turing1936,
+  title = {On Computable Numbers, with an Application to the {Entscheidungsproblem}},
+  author = {Turing, A. M.},
+  year = 1936,
+  journal = {Proceedings of the London Mathematical Society},
+  volume = {s2-42},
+  number = {1},
+  pages = {230--265},
+  doi = {10.1112/plms/s2-42.1.230}
+}
+
+@book{jech2003,
+  title = {Set Theory: The Third Millennium Edition, Revised and Expanded},
+  author = {Jech, Thomas},
+  year = 2003,
+  series = {Springer Monographs in Mathematics},
+  publisher = {Springer},
+  address = {Berlin, Heidelberg},
+  doi = {10.1007/3-540-44761-X}
+}
+
+@misc{twelfzf,
+  title = {Zermelo Frankel},
+  author = {Wang, Daniel C.},
+  howpublished = {Twelf wiki},
+  url = {https://twelf.org/wiki/zermelo-frankel/}
+}
+
+@book{nordstrom1990,
+  title = {Programming in {Martin-L{\"o}f}'s Type Theory: An Introduction},
+  author = {Nordstr{\"o}m, Bengt and Petersson, Kent and Smith, Jan M.},
+  year = 1990,
+  series = {International Series of Monographs on Computer Science},
+  number = {7},
+  publisher = {Oxford University Press},
+  address = {Oxford}
+}
+
+@inproceedings{lawvere1969,
+  title = {Diagonal Arguments and Cartesian Closed Categories},
+  author = {Lawvere, F. William},
+  booktitle = {Category Theory, Homology Theory and their Applications {II}},
+  year = 1969,
+  series = {Lecture Notes in Mathematics},
+  volume = {92},
+  pages = {134--145},
+  publisher = {Springer},
+  address = {Berlin, Heidelberg},
+  doi = {10.1007/BFb0080769}
+}
+
+@article{vanemden1976,
+  title = {The Semantics of Predicate Logic as a Programming Language},
+  author = {{van Emden}, M. H. and Kowalski, R. A.},
+  year = 1976,
+  journal = {Journal of the {ACM}},
+  volume = {23},
+  number = {4},
+  pages = {733--742},
+  doi = {10.1145/321978.321991}
+}
+
+@article{horn1951,
+  title = {On Sentences Which Are True of Direct Unions of Algebras},
+  author = {Horn, Alfred},
+  year = 1951,
+  journal = {The Journal of Symbolic Logic},
+  volume = {16},
+  number = {1},
+  pages = {14--21},
+  doi = {10.2307/2268661}
+}
+
+@inproceedings{pfenning1989elf,
+  title = {{Elf}: A Language for Logic Definition and Verified Metaprogramming},
+  author = {Pfenning, Frank},
+  booktitle = {Proceedings of the Fourth Annual Symposium on Logic in Computer Science ({LICS} '89)},
+  year = 1989,
+  pages = {313--322},
+  publisher = {IEEE},
+  doi = {10.1109/LICS.1989.39186}
+}
+
+@article{okhotin2001,
+  title = {Conjunctive Grammars},
+  author = {Okhotin, Alexander},
+  year = 2001,
+  journal = {Journal of Automata, Languages and Combinatorics},
+  volume = {6},
+  number = {4},
+  pages = {519--535},
+  doi = {10.25596/jalc-2001-519}
+}
+
+@inproceedings{schurmann1998,
+  title = {Automated Theorem Proving in a Simple Meta-Logic for {LF}},
+  author = {Sch{\"u}rmann, Carsten and Pfenning, Frank},
+  booktitle = {Automated Deduction --- {CADE-15}},
+  year = 1998,
+  series = {Lecture Notes in Computer Science},
+  volume = {1421},
+  pages = {286--300},
+  publisher = {Springer},
+  address = {Berlin, Heidelberg},
+  doi = {10.1007/BFb0054266}
+}
+
+@book{troelstra2000,
+  title = {Basic Proof Theory},
+  author = {Troelstra, A. S. and Schwichtenberg, H.},
+  year = 2000,
+  edition = {2},
+  series = {Cambridge Tracts in Theoretical Computer Science},
+  number = {43},
+  publisher = {Cambridge University Press},
+  address = {Cambridge},
+  doi = {10.1017/CBO9781139168717}
+}
+
+@article{dunfield2021,
+  title = {Bidirectional Typing},
+  author = {Dunfield, Jana and Krishnaswami, Neel},
+  year = 2021,
+  journal = {ACM Computing Surveys},
+  volume = {54},
+  number = {5},
+  pages = {1--38},
+  note = {Article 98},
+  doi = {10.1145/3450952}
+}
+
+@article{stickel1988,
+  title = {A {Prolog} Technology Theorem Prover: Implementation by an Extended {Prolog} Compiler},
+  author = {Stickel, Mark E.},
+  year = 1988,
+  journal = {Journal of Automated Reasoning},
+  volume = {4},
+  number = {4},
+  pages = {353--380},
+  doi = {10.1007/BF00297245}
+}
+
+@article{beckert1995,
+  title = {{leanTAP}: Lean Tableau-Based Deduction},
+  author = {Beckert, Bernhard and Posegga, Joachim},
+  year = 1995,
+  journal = {Journal of Automated Reasoning},
+  volume = {15},
+  number = {3},
+  pages = {339--358},
+  doi = {10.1007/BF00881804}
+}
+
+@article{zermelo1908,
+  title = {Untersuchungen {\"u}ber die Grundlagen der Mengenlehre. {I}},
+  author = {Zermelo, Ernst},
+  year = 1908,
+  journal = {Mathematische Annalen},
+  volume = {65},
+  number = {2},
+  pages = {261--281},
+  doi = {10.1007/BF01449999}
+}
+
+@book{kunen1980,
+  title = {Set Theory: An Introduction to Independence Proofs},
+  author = {Kunen, Kenneth},
+  year = 1980,
+  series = {Studies in Logic and the Foundations of Mathematics},
+  volume = {102},
+  publisher = {North-Holland},
+  address = {Amsterdam},
+  isbn = {0-444-85401-0}
+}
+
+@misc{setmm,
+  title = {Metamath Proof Explorer ({set.mm})},
+  author = {Megill, Norman and others},
+  url = {https://us.metamath.org/mpeuni/mmset.html}
+}
+
+@inproceedings{carneiro2020mm0,
+  title = {Metamath Zero: Designing a Theorem Prover Prover},
+  author = {Carneiro, Mario},
+  booktitle = {Intelligent Computer Mathematics ({CICM} 2020)},
+  year = 2020,
+  series = {Lecture Notes in Computer Science},
+  volume = {12236},
+  pages = {71--88},
+  publisher = {Springer},
+  address = {Cham},
+  doi = {10.1007/978-3-030-53518-6_5}
+}
+
+@inproceedings{cousineau2007,
+  title = {Embedding Pure Type Systems in the Lambda-Pi-Calculus Modulo},
+  author = {Cousineau, Denis and Dowek, Gilles},
+  booktitle = {Typed Lambda Calculi and Applications ({TLCA} 2007)},
+  year = 2007,
+  series = {Lecture Notes in Computer Science},
+  volume = {4583},
+  pages = {102--117},
+  publisher = {Springer},
+  address = {Berlin, Heidelberg},
+  doi = {10.1007/978-3-540-73228-0_9}
+}
+
+@misc{dedukti2023,
+  title = {Dedukti: a Logical Framework based on the λΠ-Calculus Modulo Theory},
+  author = {Assaf, Ali and Burel, Guillaume and Cauderlier, Rapha{\"e}l and Delahaye, David and Dowek, Gilles and Dubois, Catherine and Gilbert, Fr{\'e}d{\'e}ric and Halmagrand, Pierre and Hermant, Olivier and Saillard, Ronan},
+  year = 2023,
+  eprint = {2311.07185},
+  archiveprefix = {arXiv},
+  url = {https://arxiv.org/abs/2311.07185}
+}
+
+@article{paulson1989,
+  title = {The Foundation of a Generic Theorem Prover},
+  author = {Paulson, Lawrence C.},
+  journal = {Journal of Automated Reasoning},
+  year = 1989,
+  volume = {5},
+  number = {3},
+  pages = {363--397},
+  doi = {10.1007/BF00248324}
+}
+
+@article{paulson1993zf,
+  title = {Set Theory for Verification: {I}. From Foundations to Functions},
+  author = {Paulson, Lawrence C.},
+  journal = {Journal of Automated Reasoning},
+  year = 1993,
+  volume = {11},
+  number = {3},
+  pages = {353--389},
+  doi = {10.1007/BF00881873}
+}
+
+@incollection{debruijn1994automath,
+  title = {A Survey of the Project {Automath}},
+  author = {de Bruijn, N. G.},
+  booktitle = {Selected Papers on Automath},
+  editor = {Nederpelt, R. P. and Geuvers, J. H. and de Vrijer, R. C.},
+  series = {Studies in Logic and the Foundations of Mathematics},
+  volume = {133},
+  pages = {141--161},
+  publisher = {Elsevier},
+  year = 1994,
+  doi = {10.1016/S0049-237X(08)70203-9}
 }

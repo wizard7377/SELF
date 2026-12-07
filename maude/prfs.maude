@@ -1,4 +1,0 @@
---- The NuITP half only. The sufficient-completeness half needs maude-ceta,
---- which cannot load NuITP, so the two cannot share a Maude process -- ../prfs.sh
---- is the entry point that runs both, thm/scc.maude first and then this.
-sload thm/itp.maude

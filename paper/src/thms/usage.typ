@@ -1,57 +1,58 @@
 #import "../../code/macros.typ": *
-== Usage of SELF
+== Usage of SELF <sec:usage>
 
-So far, we have highlighted how SELF works without describing how we actually translate proofs into SELF.
-We hope to elucidate this here.
+So far we have described how SELF works, but not how proofs are translated into it.
+This section addresses that question.
 
 === Terms in Context and Signature
 
-We now follow up on the perhaps unimpressive (lack of) reasoning behind the decision to abandon the context at the top level.
-Firstly, we note that the ability to model certain constructs with a context is useful.
-Indeed, in many cases, the version that does not require a context is more useful than the simpler case.
+We now return to the justification, deferred in @sec:removal, for removing the context at the top level.
+First, the version of a judgement that does not take a context is simpler than the version that does.
+Many constructs are nevertheless most naturally stated relative to a context, and we show here that nothing is lost by stating them without one.
 
-To do this, we note that in the original canonical LF paper @harper2007, whenever the form $Gamma, phi |-_(Sigma, psi) Delta$ occurs, $phi$ is _only_ ever of the form $x : T$, where $x$ is a name and $T$ is a type.
-In addition, $psi$ is only ever of one of $x : T$, with the same restrictions, or $x : K$, where $K$ is a kind.
+To see this, observe that in LF @Harp1993, and likewise in its canonical presentation @watkins2003 (see @harper2007 for a tutorial presentation), whenever the form $Gamma, phi scripts(tack)_(Sigma, psi) Delta$ occurs, $phi$ is always of the form $x : T$, where $x$ is a name and $T$ is a type.
+Likewise, $psi$ is always of the form $x : T$, subject to the same restrictions, or $x : K$, where $K$ is a kind.
 
-We instead also note something interesting:
+We also make the following observation.
 
 #note[
-  Every statement that uses postulates (as in Agda's `postulate` keyword @norell2007agda) can be rewritten in an equivalent way without using a postulate.
+  A proof of $U$ that uses a postulate $x : T$ (as in Agda's `postulate` keyword @norell2007agda) corresponds exactly to a closed proof of $Pi x : T . U$, and a proof that postulates a family of kind $K$ corresponds to a closed proof of $forall K . U$.
 ]
 
-To recall, `postulate` asserts that a proof exists, without actually proving that it does.
-However, something else also does that: functions.
-${x : T} U$ is the statement, "postulating that we can prove $T$ under the name $x$, we can prove $U$".
-By introduction and application, this can be rewritten as $lambda (x : T) . U$. Using de Bruijn indices, we can write this even more simply as ${T} U$ and $lambda T . U$.
-Now, of course, the original LF still couldn't model introducing types into a term, but we add $Lambda K . U$ to remedy this.
+Recall that `postulate` asserts that a proof exists without providing one.
+A function abstraction achieves the same effect.
+In Twelf's notation, ${x : T} U$ is the dependent function type $Pi x : T . U$ @Pfen1999: the statement "postulating a proof of $T$ under the name $x$, we can prove $U$".
+A proof of it is a function $lambda (x : T) . M$, where $M$ is a proof of $U$ that may use $x$.
+Using de Bruijn indices, these are written more simply as $Pi[T, U]$ and $lambda[T, M]$.
+LF, however, cannot abstract a term over a type family, since its contexts contain no kinds; SELF adds the polymorphic type $forall K . U$, inhabited by $Lambda K . M$, for this purpose.
 
-The reason we can do this without adding complexity is that we can never _apply_ terms of the type $Lambda K . U$, that is, we don't give a way to actually "prove" the existence of these values.
-This ultimately makes more sense than it seems, because, for instance, `nat` would have to be a proof that "types are inhabited", which isn't a very useful statement.
+This adds no complexity because SELF has no type application: a term of type $forall K . U$ can never be _applied_, so there is no rule that instantiates the bound family, and no substitution of a type into a type ever takes place.
+A polymorphic proof is therefore used only as a whole, as the closure of the context it was proved in, which is exactly the role defined next.
 
-In particular, we define the following.
-
-#definition[$Eta$#footnote[Read as #xsampa("hEta"), then either proof or type depending on the context, then long form]][
-  $Eta_texpr$ (that is, "Heta long form proofs") is a judgement that "embeds" an input context into an input term, yielding a term.
-  $Eta_ttype$ (that is, "Heta long form types") is a judgement that embeds an input context into an input type, yielding a type.
-  The most recent entry of the context becomes the innermost binder.
+#definition[Context closure $Eta$][
+  The symbol $Eta$ is read as #xsampa("hEta").
+  It remains the formal name of the judgement, but in prose we write it out as _close_: $Eta_(texpr)[Gamma, X, Y]$ is read "closing $X$ over $Gamma$ gives $Y$".
+  The judgement $Eta_(texpr)[Gamma, X, Y]$ closes an input term $X$ over an input context $Gamma$, yielding a term $Y$.
+  The judgement $Eta_(ttype)[Gamma, T, U]$ closes an input type $T$ over $Gamma$, yielding a type $U$.
+  In both, the most recent entry of the context becomes the innermost binder.
 
   $
     group(
       rule(
         name: Eta_texpr^emptyset,
-        Eta_texpr[emptyset, X, X]
+        Eta_(texpr)[emptyset, X, X]
       ),
       rule(
         name: Eta_texpr^ttype,
         ttype[T],
-        Eta_texpr[Gamma, lambda[T, X], Y],
-        Eta_texpr[;[T, Gamma], X, Y]
+        Eta_(texpr)[Gamma, lambda[T, X], Y],
+        Eta_(texpr)[cons[T, Gamma], X, Y]
       ),
       rule(
         name: Eta_texpr^tkind,
         tkind[K],
-        Eta_texpr[Gamma, Lambda[K, X], Y],
-        Eta_texpr[;[K, Gamma], X, Y]
+        Eta_(texpr)[Gamma, Lambda[K, X], Y],
+        Eta_(texpr)[cons[K, Gamma], X, Y]
       ),
     )
   $
@@ -60,95 +61,133 @@ In particular, we define the following.
     group(
       rule(
         name: Eta_ttype^emptyset,
-        Eta_ttype[emptyset, T, T]
+        Eta_(ttype)[emptyset, T, T]
       ),
       rule(
         name: Eta_ttype^ttype,
         ttype[T],
-        Eta_ttype[Gamma, Pi[T, U], V],
-        Eta_ttype[;[T, Gamma], U, V]
+        Eta_(ttype)[Gamma, Pi[T, U], V],
+        Eta_(ttype)[cons[T, Gamma], U, V]
       ),
       rule(
         name: Eta_ttype^tkind,
         tkind[K],
-        Eta_ttype[Gamma, forall[K, U], V],
-        Eta_ttype[;[K, Gamma], U, V]
+        Eta_(ttype)[Gamma, forall[K, U], V],
+        Eta_(ttype)[cons[K, Gamma], U, V]
       ),
     )
   $
 ]
 
-In addition, this always leads to an equivalent combination of terms and types: if $Eta_texpr[Gamma, X, Y]$ and $Eta_ttype[Gamma, T, U]$, then $<:[Gamma, X, T]$ exactly when $Y : U$, since each step is one use of $<:_lambda$ or $<:_Lambda$.
-But there are still a couple of things we need to cover first.
+Typing the closed term implies typing in context: if $Eta_(texpr)[Gamma, X, Y]$ and $Eta_(ttype)[Gamma, T, U]$, then $Y : U$ implies $<:[Gamma, X, T]$, since each step is one use of $<:_lambda$ or $<:_Lambda$, which can be inverted.
+The converse holds when every type entry $T_i$ of $Gamma$ satisfies $memb[Gamma_i, T_i, ast]$ in the context $Gamma_i$ beneath it, since $<:_lambda$ has that premise.
+Without it the converse fails: in $Gamma = cons[0, emptyset]$, $<:[Gamma, 0, s[0]]$ holds by $:>_tname$ and $<:_"family"$, but the closed term $lambda[0, 0]$ does not check against the closed type $Pi[0, s[0]]$, since $memb[emptyset, 0, ast]$ fails.
 
-#clue.tip[
-  In general, it is still useful to consider a "global context" which we add to each and every theorem, containing the common types, constructors, and assertions found in every theorem.
-  Each of these may reference all the "global" definitions before it.
-  These are reduced in the same way, with $Eta$, just implicitly.
-  This assignment of usable names to scopes is greatly helpful.
+#example[Closing a context][
+  In $Gamma_"nat" = cons[Pi[1, 2], cons[0, cons[ast, emptyset]]]$ of @sec:contexts, the term $"s" thin "z"$ is $sap(0, 1)$, and $<:[Gamma_"nat", sap(0, 1), 2]$ (@ex:typing).
+  Closing it over $Gamma_"nat"$ takes three steps, the first of which binds the most recent entry innermost:
+
+  $
+    Eta_(texpr)[Gamma_"nat", sap(0, 1), Lambda[ast, lambda[0, lambda[Pi[1, 2], sap(0, 1)]]]], quad
+    Eta_(ttype)[Gamma_"nat", 2, forall[ast, Pi[0, Pi[Pi[1, 2], 2]]]]
+  $
+
+  The indices do not change, because each entry of $Gamma_"nat"$ is already stored relative to the entries beneath it.
+  The closed term checks against the closed type in $emptyset$: $<:_Lambda$ and two uses of $<:_lambda$ return to $Gamma_"nat"$, and their side premises $memb[cons[ast, emptyset], 0, ast]$ and $memb[cons[0, cons[ast, emptyset]], Pi[1, 2], ast]$ hold.
+  In words, the closed term proves "for every type $"nat"$, every $"z" : "nat"$ and every $"s" : Pi (n : "nat") . "nat"$, there is an element of $"nat"$".
 ]
 
+Two further matters remain: lemmas and definitions, and the naming of variables.
 
-Let us consider sub-lemmas and definitions.
-It can quickly become unreasonable to write out the full proof every single time we want to use a lemma.
-For this, we have to define a system for managing sub-lemmas and definitions.
+#clue.tip[
+  In general, it is still useful to consider a global context, prepended to every theorem, that contains the common types, constructors and assertions.
+  Each of these may refer to all the global definitions before it.
+  A theorem is closed over it in the same way, by close ($Eta$), but implicitly.
+  This assignment of names to scopes is a considerable convenience.
+]
+
+The first matter is lemmas and definitions.
+Writing out the full proof of a lemma at every use quickly becomes impractical.
+We therefore require a mechanism for managing lemmas and definitions.
 
 === Delta Equivalence
 
-We now define $"SELF"_delta$, an extension of the $"SELF"$ calculus that admits a notion of $delta$ equivalence.
-Because we only use this as a notational convenience, we do not define the full system here.
-Suffice it to say that for anything of the form $f(x_0, x_1, ..., x_n) := y$, we replace each occurrence of $f(x_0, x_1, ..., x_n)$ (matching over $x_0, x_1, ..., x_n$) with $y$.
-The reason we do this instead of using lambdas is that lambdas cannot take kinds in either the domain or the codomain, nor types in the codomain.
-In either of these cases there is no SELF term that the definition could stand for.
-A definition such as $"pred"(P) := Pi n : "nat" . "pf"(P n)$ abbreviates a _type_, and no $lambda$ can return one.
-So instead of being typed itself, every definition is unfolded before checking: the checker only ever sees the fully expanded term, and the rules of SELF, and every theorem about them, are unchanged.
+We now define $"SELF"_delta$, an extension of SELF that admits a notion of $delta$-equivalence.
+Because we use it only as a notational convenience, we do not define the full system here.
+In outline, for every definition of the form $f(x_0, x_1, ..., x_n) := y$, we replace each occurrence of $f(x_0, x_1, ..., x_n)$ (matching over $x_0, x_1, ..., x_n$) with $y$.
+We do this rather than use $lambda$ because SELF has no type-level abstraction: no $lambda$ or $Lambda$ can return a type or a kind.
+A definition that abbreviates a type or a kind therefore has no SELF term for which it could stand; for instance, $"pred"(P) := Pi n : "nat" . "pf"(P thin n)$ abbreviates a _type_.
+Accordingly, rather than being typed itself, every definition is unfolded before checking: the checker only ever sees the fully expanded term, and the rules of SELF, and every theorem about them, are unchanged.
 
-=== Object Induction
+Unfolding can create redexes.
+With the definition above, $"pred"(lambda (m : "nat") . "even"(m))$ unfolds to $Pi n : "nat" . "pf"((lambda (m : "nat") . "even"(m)) thin n)$, which no rule of SELF accepts, since nothing synthesizes a type for a $lambda$.
+Each unfolding is therefore followed by $beta'$, which here yields $Pi n : "nat" . "pf"("even"(n))$.
 
-As mentioned before, _SELF_ cannot do induction.
-This, however, has nothing to do with stopping object logics from defining rules that are inductive in nature.
-For instance, while we take the pure sequent calculus as a system to an extreme, it is known from, say, homotopy type theory @hottbook, that we can model inductive axioms in the sequent calculus, despite it being non-inductive.
+=== Object Induction <sec:objind>
 
-As an example, let us consider a simple system of natural numbers over propositions, in the style of the ZFC case study below.
+As noted above, SELF has no induction principle.
+This does not, however, prevent object logics from stating inductive rules.
+In LF, any rule of an object logic, including an induction rule, is represented as a constant of the signature, by the judgements-as-types principle @Harp1993, and SELF inherits this: the framework itself need not support induction for an object theory to state it as an axiom.
+
+As an example, consider a simple system of natural numbers over propositions, in the style of the ZFC case study below.
 Its ambient context is:
 
 $
-  "nat" & : ast \; quad "z" : "nat" \; quad "s" : Pi "nat" . "nat" \; \
+  "nat" & : ast \; quad "z" : "nat" \; quad "s" : "nat" -> "nat" \; \
   "o" & : ast \; quad "pf" : "o" => ast \; \
-  "ind" & : Pi P : (Pi "nat" . "o") . \
-  & quad "pf"(P "z") -> (Pi n : "nat" . thin "pf"(P n) -> "pf"(P ("s" n))) -> Pi n : "nat" . thin "pf"(P n)
+  "ind" & : Pi P : ("nat" -> "o") . \
+  & quad "pf"(P thin "z") -> (Pi n : "nat" . thin "pf"(P thin n) -> "pf"(P thin ("s" thin n))) -> Pi n : "nat" . thin "pf"(P thin n)
 $
 
 where $A -> B$ is a $Pi$ whose body does not mention its name.
-Here $"o"$ is the class of object-level propositions, $"pf"(A)$ is the type of proofs of $A$, and a predicate on numbers is a term $P$ of type $Pi "nat" . "o"$.
-The constant $"ind"$ is the induction principle: given a proof for $"z"$ and a way to step from $n$ to $"s" n$, it gives a proof for every $n$.
+Here $"o"$ is the class of object-level propositions, $"pf"(A)$ is the type of proofs of $A$, and a predicate on numbers is a term $P$ of type $"nat" -> "o"$.
+The constant $"ind"$ is the induction principle: given a proof for $"z"$ and a way to step from $n$ to $"s" thin n$, it gives a proof for every $n$.
 
 Nothing about $"ind"$ is special to SELF.
-It is one more entry in the context, a type like any other, and checking a proof that uses it only checks that $"ind"$ is applied to arguments of the right types, which is the ordinary $:>_dot$ rule.
+It is one more entry in the context, a type like any other, and checking a proof that uses it only checks that $"ind"$ is applied to arguments of the right types, which is the ordinary $:>_"app"$ rule.
 SELF never performs the induction; it only records that the object theory allows it.
 Whether $"ind"$ is a _sound_ axiom is a question about the object theory of natural numbers, not about SELF.
-Because $P$ ranges over terms of type $Pi "nat" . "o"$ rather than over all families, this is the first-order induction schema of Peano arithmetic, stated once as a single constant rather than once per formula.
+Because $P$ ranges over terms of type $"nat" -> "o"$ rather than over all families, and provided $"o"$ adequately encodes first-order formulas, this is the first-order induction schema of Peano arithmetic, stated once as a single constant rather than once per formula.
+
+#example[Instantiating induction][
+  Suppose the context also has $"even" : "nat" -> "o"$.
+  The predicate "is even" is the term $P := lambda (m : "nat") . "even"(m)$, the $eta$-long form of $"even"$, as $<:_lambda$ requires of an argument of type $"nat" -> "o"$.
+  By $:>_"app"$, $"ind"(P)$ synthesizes the codomain of the type of $"ind"$ with $P$ hereditarily substituted for its bound name.
+  Simple substitution alone would leave the redexes $P thin "z"$, $P thin n$ and $P thin ("s" thin n)$; $beta'$ contracts each of them, so that
+  $ "ind"(P) : "pf"("even"("z")) -> (Pi n : "nat" . thin "pf"("even"(n)) -> "pf"("even"("s" thin n))) -> Pi n : "nat" . thin "pf"("even"(n)) $
+  This specialization of the schema to one formula is the only work SELF does with $"ind"$, and it is ordinary hereditary substitution.
+]
 
 === Naming Variables
-While $Delta$ equivalence allows us to define names as shorthands, and while $Eta$ allows us to create "global" names, we still have no way to make these globals have _meaningful_ names.
 
-To a certain point, this is desired: since the system can model everything, for it to have relevant names would be for it to have infinitely many names.
+The second matter is the naming of variables.
+While $delta$-equivalence allows us to define names as shorthands, and close ($Eta$) allows us to create global names, we still have no way to give these globals _meaningful_ names.
 
-However, it can be useful to define yet another abstraction, this one being actual variable names.
-We treat globally defined names, locally defined names, and names in delta redices the same way.
-Namely, every symbol that is either lowercase or not a letter corresponds to a variable.
+To some extent this is intended: since the framework is not tied to any one object theory, built-in meaningful names would have to cover every object theory at once.
 
-We write an "elaborated syntax" $lambda[X : T, Y]$, $Lambda[X : K, Y]$, $Pi[X : T, Y]$, and $forall[X : K, U]$, which all represent the name $X$ "appropriately bound" in the body: each occurrence of $X$ in the body stands for the de Bruijn index that counts the binders between it and its own binder.
-Here, we always include the "actual" internal name for the variable as a numeric subscript, so, if we use $bb(N)$ to refer to the natural numbers, which is the second most recently bound term, we write $bb(N)_2$
+It is nevertheless useful to introduce one further abstraction: named variables.
+We treat globally defined names, locally defined names, and names in $delta$-redexes in the same way.
+Namely, a fixed set of symbols are constants: the constructors of SELF, such as $lambda$, $Pi$ and $ast$, and the names of its judgements.
+Every other symbol, in either case, forms the name of a variable.
+In a schematic form such as $lambda[X : T, Y]$ below, $X$ stands for such a name, while $T$ and $Y$ stand for structures, as in the rest of the paper.
+
+We write an elaborated syntax $lambda[X : T, Y]$, $Lambda[X : K, Y]$, $Pi[X : T, U]$ and $forall[X : K, U]$, each of which represents the name $X$ bound in the body: each occurrence of $X$ in the body stands for the de Bruijn index that counts the binders between it and its own binder.
+We always include the internal name of the variable as a numeric subscript; so if $bb(N)$, the natural numbers, is the second most recently bound entry, we write $bb(N)_1$.
+
+#example[Named and nameless][
+  In $Gamma_"nat"$, the names $"s"$, $"z"$ and $"nat"$ are $0$, $1$ and $2$, so we write them $"s"_0$, $"z"_1$ and $"nat"_2$, and $"s" thin "z"$ is $sap("s"_0, "z"_1)$, that is, $sap(0, 1)$.
+  The subscript is the index at the point of use, not a fixed label: the type of $"s"$ is $Pi[n : "nat"_2, "nat"_3]$, that is, $Pi[2, 3]$, because under the binder $n$ the same $"nat"$ is one entry further away.
+]
 
 === A Simpler Syntax
-All that being said, our syntax still leaves something to be desired.
-Namely, applications firstly are overtly long and binders hard to read.
+
+Even so, the notation remains cumbersome.
+In particular, applications are overly long and binders are hard to read.
 For this reason, we introduce the following notations.
 
 #clue.info[
-  Whenever we write $tfun(X, T) U$, we are referring to the same "bound in scope" as $Pi[X : T, U]$.
-  Moreover, $tlam(X, T) Y$ denotes $Lambda[X : T, Y]$.
+  Whenever we write $tfun(X, T) U$, we mean $Pi[X : T, U]$.
+  Moreover, $tlam(X, K) Y$ denotes $Lambda[X : K, Y]$.
 
-  Perhaps most importantly, we write $f(x)$ for $dot[f, x]$, $f(x, y)$ for $dot[dot[f, x], y]$, and so on.
+  Most importantly, we write $f(x)$ for $sap(f, x)$, $f(x, y)$ for $sap(sap(f, x), y)$, and so on.
 ]

@@ -15,7 +15,7 @@ ctx :- forall(axiom(N, T), N :: T).
 
 % axiom(Name, Type), in Agda's order.
 
-% Pairing (Jech 1.3; set.mm ax-pr is the weak form)
+% Pairing (Jech 1.2; set.mm ax-pr is the weak form)
 axiom('ok/pair',
       ok('Π'(A, 'Π'(B, 'Σ'(P, 'Π'(X, X ∈ P ⇔ X ≡ A ∨ X ≡ B)))))).
 
@@ -27,7 +27,7 @@ axiom('ok/union',
 axiom('ok/pow',
       ok('Π'(A, 'Σ'(S, 'Π'(X, X ∈ S ⇔ 'Π'(Z, Z ∈ X ⇒ Z ∈ A)))))).
 
-% Separation schema (Jech 1.2; set.mm ax-sep)
+% Separation schema (Jech 1.3; set.mm ax-sep)
 axiom('ok/sep',
       (F : (i => o)) => ok('Π'(A, 'Σ'(S, 'Π'(X, X ∈ S ⇔ X ∈ A ∧ F @ X))))).
 

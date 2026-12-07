@@ -1,0 +1,209 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+    "http://www.w3.org/TR/html4/loose.dtd">
+<HTML LANG="EN-US">
+<HEAD>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+<META NAME="viewport" CONTENT="width=device-width, initial-scale=1.0">
+<STYLE TYPE="text/css">
+<!--
+img { margin-bottom: -4px }
+.r { font-family: "Arial Narrow";
+     font-size: x-small;
+   }
+.i { font-family: "Arial Narrow";
+     font-size: x-small;
+     color: gray;
+   }
+-->
+</STYLE>
+
+<TITLE>claim70 - SELF in Metamath</TITLE>
+<LINK REL="shortcut icon" HREF="favicon.ico" TYPE="image/x-icon">
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<TABLE BORDER=0 CELLSPACING=0 CELLPADDING=0 WIDTH="100%">
+  <TR>
+    <TD ALIGN=LEFT VALIGN=TOP WIDTH="25%"><A HREF=
+    "mmtheorems.html"><IMG SRC="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      BORDER=0
+      ALT="SELFM Home"
+      TITLE="SELFM Home"
+      HEIGHT=32 WIDTH=32 ALIGN=TOP STYLE="margin-bottom:0px"></A>
+    </TD>
+    <TD ALIGN=CENTER COLSPAN=2 VALIGN=TOP><FONT SIZE="+3" COLOR="#006633"><B>
+SELF in Metamath
+      </B></FONT></TD>
+    <TD ALIGN=RIGHT VALIGN=TOP WIDTH="25%">
+      <FONT SIZE=-1 FACE=sans-serif>
+      <A HREF="claim69.html">
+      &lt; Previous</A>&nbsp;&nbsp;
+      <A HREF="claim72.html">Next &gt;</A>
+      </FONT><FONT FACE=sans-serif SIZE=-2>
+      <BR><A HREF="mmtheorems3.html#claim70">Nearby theorems</A>
+      </FONT>
+    </TD>
+  </TR>
+  <TR>
+    <TD COLSPAN=2 ALIGN=LEFT VALIGN=TOP><FONT SIZE=-2
+      FACE=sans-serif>
+      <A HREF="index.html">Mirrors</A>&nbsp; &gt;
+      &nbsp;<A HREF="index.html">Home</A>&nbsp; &gt;
+      &nbsp;<A HREF="index.html">SELFM Home</A>&nbsp; &gt;
+      &nbsp;<A HREF="mmtheorems.html">Th. List</A>&nbsp; &gt;
+      &nbsp;claim70
+      </FONT>
+    </TD>
+    <TD COLSPAN=2 ALIGN=RIGHT VALIGN=TOP>
+      <FONT SIZE=-2 FACE=sans-serif>
+
+      <A HREF="./claim70.html">Unicode version</A>
+      </FONT>
+    </TD>
+  </TR>
+</TABLE>
+<HR NOSHADE SIZE=1>
+<CENTER><B><FONT SIZE="+1">Theorem <FONT
+COLOR="#006633">claim70</FONT></FONT></B>&nbsp;<SPAN CLASS=r
+STYLE="color:#D70BE7">215</SPAN></CENTER>
+<CENTER><TABLE><TR><TD ALIGN=LEFT><B>Description: </B>From axioms/typing.typ,
+&quot;Checking canonical terms (prose)&quot;.</TD></TR></TABLE></CENTER>
+
+<CENTER><TABLE BORDER CELLSPACING=0 BGCOLOR="#EEFFFA"
+SUMMARY="Assertion">
+<CAPTION><B>Assertion</B></CAPTION>
+<TR><TH>Ref
+</TH><TH>Expression</TH></TR>
+<TR ALIGN=LEFT><TD><FONT COLOR="#006633"><B>claim70</B></FONT></TD><TD>
+&#8866; ctx[;[&#8658;[&#183;[0, 0], &#8727;], ;[&#8727;, &#8709;]]]</TD></TR>
+</TABLE></CENTER>
+
+
+<HR NOSHADE SIZE=1>
+<CENTER><TABLE BORDER CELLSPACING=0 BGCOLOR="#EEFFFA"
+SUMMARY="Proof of theorem">
+<CAPTION><B>Proof of Theorem <FONT
+   COLOR="#006633">claim70</FONT></B></CAPTION>
+<TR><TH>Step</TH><TH>Hyp</TH><TH>Ref
+</TH><TH>Expression</TH></TR>
+<TR ALIGN=LEFT><TD>1</TD><TD>&nbsp;</TD><TD><A HREF="ax-ctx_empty.html"
+TITLE="Rule ctx_empty of the paper.">ax-ctx_empty</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#0C930C">99</SPAN></TD><TD><A NAME="1"></A>
+<SPAN CLASS=i>. . 3</SPAN>
+&#8866; ctx[&#8709;]</TD></TR>
+<TR ALIGN=LEFT><TD>2</TD><TD>&nbsp;</TD><TD><A HREF="ax-kind_star.html"
+TITLE="Rule kind_star of the paper.">ax-kind_star</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#678900">71</SPAN></TD><TD><A NAME="2"></A>
+<SPAN CLASS=i>. . . 4</SPAN>
+&#8866; kind[&#8727;]</TD></TR>
+<TR ALIGN=LEFT><TD>3</TD><TD><A HREF="#2">2</A></TD><TD><A
+HREF="ax-sort_kind.html"
+TITLE="Rule sort_kind of the paper.">ax-sort_kind</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#5F8B00">74</SPAN></TD><TD><A NAME="3"></A>
+<SPAN CLASS=i>. . 3</SPAN>
+&#8866; sort[&#8727;]</TD></TR>
+<TR ALIGN=LEFT><TD>4</TD><TD><A HREF="#1">1</A>, <A HREF="#3">3</A></TD><TD><A
+HREF="ax-ctx_cons.html"
+TITLE="Rule ctx_cons of the paper.">ax-ctx_cons</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#09930F">100</SPAN></TD><TD><A NAME="4"></A>
+<SPAN CLASS=i>. 2</SPAN>
+&#8866; ctx[;[&#8727;, &#8709;]]</TD></TR>
+<TR ALIGN=LEFT><TD>5</TD><TD>&nbsp;</TD><TD><A HREF="ax-name_zero.html"
+TITLE="Rule name_zero of the paper.">ax-name_zero</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#9C7800">51</SPAN></TD><TD><A NAME="5"></A>
+<SPAN CLASS=i>. . . . . . 7</SPAN>
+&#8866; name[0]</TD></TR>
+<TR ALIGN=LEFT><TD>6</TD><TD><A HREF="#5">5</A></TD><TD><A
+HREF="ax-family_name.html"
+TITLE="Rule family_name of the paper.">ax-family_name</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#5C8B00">75</SPAN></TD><TD><A NAME="6"></A>
+<SPAN CLASS=i>. . . . . 6</SPAN>
+&#8866; family[0]</TD></TR>
+<TR ALIGN=LEFT><TD>7</TD><TD><A HREF="#6">6</A></TD><TD><A
+HREF="ax-canonical_family.html"
+TITLE="Rule canonical_family of the paper.">ax-canonical_family</A>&nbsp;<SPAN
+CLASS=r STYLE="color:#568C00">77</SPAN></TD><TD><A NAME="7"></A>
+<SPAN CLASS=i>. . . . . 6</SPAN>
+&#8866; canonical[0]</TD></TR>
+<TR ALIGN=LEFT><TD>8</TD><TD><A HREF="#6">6</A>, <A HREF="#7">7</A></TD><TD><A
+HREF="ax-family_app.html"
+TITLE="Rule family_app of the paper.">ax-family_app</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#598C00">76</SPAN></TD><TD><A NAME="8"></A>
+<SPAN CLASS=i>. . . . 5</SPAN>
+&#8866; family[&#183;[0, 0]]</TD></TR>
+<TR ALIGN=LEFT><TD>9</TD><TD><A HREF="#8">8</A></TD><TD><A
+HREF="ax-type_family.html"
+TITLE="Rule type_family of the paper.">ax-type_family</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#6F8700">68</SPAN></TD><TD><A NAME="9"></A>
+<SPAN CLASS=i>. . . 4</SPAN>
+&#8866; type[&#183;[0, 0]]</TD></TR>
+<TR ALIGN=LEFT><TD>10</TD><TD><A HREF="#9">9</A>, <A HREF="#2">2</A></TD><TD><A
+HREF="ax-kind_karr.html"
+TITLE="Rule kind_karr of the paper.">ax-kind_karr</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#648900">72</SPAN></TD><TD><A NAME="10"></A>
+<SPAN CLASS=i>. . 3</SPAN>
+&#8866; kind[&#8658;[&#183;[0, 0], &#8727;]]</TD></TR>
+<TR ALIGN=LEFT><TD>11</TD><TD><A HREF="#10">10</A></TD><TD><A
+HREF="ax-sort_kind.html"
+TITLE="Rule sort_kind of the paper.">ax-sort_kind</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#5F8B00">74</SPAN></TD><TD><A NAME="11"></A>
+<SPAN CLASS=i>. 2</SPAN>
+&#8866; sort[&#8658;[&#183;[0, 0], &#8727;]]</TD></TR>
+<TR ALIGN=LEFT><TD>12</TD><TD><A HREF="#4">4</A>, <A
+HREF="#11">11</A></TD><TD><A HREF="ax-ctx_cons.html"
+TITLE="Rule ctx_cons of the paper.">ax-ctx_cons</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#09930F">100</SPAN></TD><TD><A NAME="12"></A>
+<SPAN CLASS=i>1</SPAN>
+&#8866; ctx[;[&#8658;[&#183;[0, 0], &#8727;], ;[&#8727;, &#8709;]]]</TD></TR>
+</TABLE></CENTER>
+<CENTER><TABLE CELLSPACING=5><TR><TD ALIGN=LEFT><FONT SIZE=-1><B>Colors of
+variables:</B> &nbsp; &nbsp;<span
+style="font-style: italic">variable</span></FONT></TD></TR>
+<TR><TD ALIGN=LEFT><FONT SIZE=-1><B>This proof depends on syntax axioms:</B> 
+&nbsp;&#183;<A HREF="s.app.2.html">s.app.2</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#F90400">4</SPAN> &nbsp;;<A
+HREF="s.cons.2.html">s.cons.2</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#F21D00">14</SPAN> &nbsp;&#8709;<A
+HREF="s.empty.0.html">s.empty.0</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#F02400">16</SPAN> &nbsp;&#8658;<A
+HREF="s.karr.2.html">s.karr.2</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#E04200">25</SPAN> &nbsp;&#8727;<A
+HREF="s.star.0.html">s.star.0</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#B86600">41</SPAN> &nbsp;0<A
+HREF="s.zero.0.html">s.zero.0</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#9F7700">50</SPAN></FONT></TD></TR>
+<TR><TD ALIGN=LEFT><FONT SIZE=-1><B>This proof depends on axioms:</B> &nbsp;<A
+HREF="ax-name_zero.html">ax-name_zero</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#9C7800">51</SPAN> &nbsp;<A
+HREF="ax-type_family.html">ax-type_family</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#6F8700">68</SPAN> &nbsp;<A
+HREF="ax-kind_star.html">ax-kind_star</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#678900">71</SPAN> &nbsp;<A
+HREF="ax-kind_karr.html">ax-kind_karr</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#648900">72</SPAN> &nbsp;<A
+HREF="ax-sort_kind.html">ax-sort_kind</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#5F8B00">74</SPAN> &nbsp;<A
+HREF="ax-family_name.html">ax-family_name</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#5C8B00">75</SPAN> &nbsp;<A
+HREF="ax-family_app.html">ax-family_app</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#598C00">76</SPAN> &nbsp;<A
+HREF="ax-canonical_family.html">ax-canonical_family</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#568C00">77</SPAN> &nbsp;<A
+HREF="ax-ctx_empty.html">ax-ctx_empty</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#0C930C">99</SPAN> &nbsp;<A
+HREF="ax-ctx_cons.html">ax-ctx_cons</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#09930F">100</SPAN></FONT></TD></TR>
+<TR><TD ALIGN=LEFT><FONT SIZE=-1><B>This theorem is used by:</B>
+(None)</FONT></TD></TR>
+</TABLE></CENTER>
+<TABLE BORDER=0 WIDTH="100%">
+<TR><TD WIDTH="25%">&nbsp;</TD>
+<TD ALIGN=CENTER VALIGN=BOTTOM>
+<FONT SIZE=-2 FACE=sans-serif>
+Copyright terms:
+<A HREF="index.html">Public domain</A>
+</FONT></TD><TD ALIGN=RIGHT VALIGN=BOTTOM WIDTH="25%">
+<FONT SIZE=-2 FACE=sans-serif>
+<A HREF="http://validator.w3.org/check?uri=referer">
+W3C validator</A>
+</FONT></TD></TR></TABLE>
+</BODY></HTML>

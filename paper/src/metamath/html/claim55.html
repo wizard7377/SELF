@@ -1,0 +1,205 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+    "http://www.w3.org/TR/html4/loose.dtd">
+<HTML LANG="EN-US">
+<HEAD>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+<META NAME="viewport" CONTENT="width=device-width, initial-scale=1.0">
+<STYLE TYPE="text/css">
+<!--
+img { margin-bottom: -4px }
+.r { font-family: "Arial Narrow";
+     font-size: x-small;
+   }
+.i { font-family: "Arial Narrow";
+     font-size: x-small;
+     color: gray;
+   }
+-->
+</STYLE>
+
+<TITLE>claim55 - SELF in Metamath</TITLE>
+<LINK REL="shortcut icon" HREF="favicon.ico" TYPE="image/x-icon">
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<TABLE BORDER=0 CELLSPACING=0 CELLPADDING=0 WIDTH="100%">
+  <TR>
+    <TD ALIGN=LEFT VALIGN=TOP WIDTH="25%"><A HREF=
+    "mmtheorems.html"><IMG SRC="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      BORDER=0
+      ALT="SELFM Home"
+      TITLE="SELFM Home"
+      HEIGHT=32 WIDTH=32 ALIGN=TOP STYLE="margin-bottom:0px"></A>
+    </TD>
+    <TD ALIGN=CENTER COLSPAN=2 VALIGN=TOP><FONT SIZE="+3" COLOR="#006633"><B>
+SELF in Metamath
+      </B></FONT></TD>
+    <TD ALIGN=RIGHT VALIGN=TOP WIDTH="25%">
+      <FONT SIZE=-1 FACE=sans-serif>
+      <A HREF="claim54.html">
+      &lt; Previous</A>&nbsp;&nbsp;
+      <A HREF="claim58.html">Next &gt;</A>
+      </FONT><FONT FACE=sans-serif SIZE=-2>
+      <BR><A HREF="mmtheorems3.html#claim55">Nearby theorems</A>
+      </FONT>
+    </TD>
+  </TR>
+  <TR>
+    <TD COLSPAN=2 ALIGN=LEFT VALIGN=TOP><FONT SIZE=-2
+      FACE=sans-serif>
+      <A HREF="index.html">Mirrors</A>&nbsp; &gt;
+      &nbsp;<A HREF="index.html">Home</A>&nbsp; &gt;
+      &nbsp;<A HREF="index.html">SELFM Home</A>&nbsp; &gt;
+      &nbsp;<A HREF="mmtheorems.html">Th. List</A>&nbsp; &gt;
+      &nbsp;claim55
+      </FONT>
+    </TD>
+    <TD COLSPAN=2 ALIGN=RIGHT VALIGN=TOP>
+      <FONT SIZE=-2 FACE=sans-serif>
+
+      <A HREF="./claim55.html">Unicode version</A>
+      </FONT>
+    </TD>
+  </TR>
+</TABLE>
+<HR NOSHADE SIZE=1>
+<CENTER><B><FONT SIZE="+1">Theorem <FONT
+COLOR="#006633">claim55</FONT></FONT></B>&nbsp;<SPAN CLASS=r
+STYLE="color:#C924F9">203</SPAN></CENTER>
+<CENTER><TABLE><TR><TD ALIGN=LEFT><B>Description: </B>From axioms/arities.typ,
+&quot;beta' and the redexes it creates&quot;.</TD></TR></TABLE></CENTER>
+
+<CENTER><TABLE BORDER CELLSPACING=0 BGCOLOR="#EEFFFA"
+SUMMARY="Assertion">
+<CAPTION><B>Assertion</B></CAPTION>
+<TR><TH>Ref
+</TH><TH>Expression</TH></TR>
+<TR ALIGN=LEFT><TD><FONT COLOR="#006633"><B>claim55</B></FONT></TD><TD>
+&#8866; sub[0, &#955;[0, &#183;[0, 0]], &#183;[0, 0], &#183;[&#955;[0,
+&#183;[0, 0]], &#955;[0, &#183;[0, 0]]]]</TD></TR>
+</TABLE></CENTER>
+
+
+<HR NOSHADE SIZE=1>
+<CENTER><TABLE BORDER CELLSPACING=0 BGCOLOR="#EEFFFA"
+SUMMARY="Proof of theorem">
+<CAPTION><B>Proof of Theorem <FONT
+   COLOR="#006633">claim55</FONT></B></CAPTION>
+<TR><TH>Step</TH><TH>Hyp</TH><TH>Ref
+</TH><TH>Expression</TH></TR>
+<TR ALIGN=LEFT><TD>1</TD><TD>&nbsp;</TD><TD><A HREF="ax-eq_name_zero.html"
+TITLE="Rule eq_name_zero of the paper.">ax-eq_name_zero</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#828100">59</SPAN></TD><TD><A NAME="1"></A>
+<SPAN CLASS=i>. . 3</SPAN>
+&#8866; =<sub>name</sub>[0, 0]</TD></TR>
+<TR ALIGN=LEFT><TD>2</TD><TD>&nbsp;</TD><TD><A HREF="ax-name_zero.html"
+TITLE="Rule name_zero of the paper.">ax-name_zero</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#9C7800">51</SPAN></TD><TD><A NAME="2"></A>
+<SPAN CLASS=i>. . . . 5</SPAN>
+&#8866; name[0]</TD></TR>
+<TR ALIGN=LEFT><TD>3</TD><TD><A HREF="#2">2</A></TD><TD><A
+HREF="ax-geq_zero.html"
+TITLE="Rule geq_zero of the paper.">ax-geq_zero</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#8F7D00">55</SPAN></TD><TD><A NAME="3"></A>
+<SPAN CLASS=i>. . . . 5</SPAN>
+&#8866; &#8805;[0, 0]</TD></TR>
+<TR ALIGN=LEFT><TD>4</TD><TD><A HREF="#2">2</A></TD><TD><A
+HREF="ax-add_zero.html"
+TITLE="Rule add_zero of the paper.">ax-add_zero</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#967B00">53</SPAN></TD><TD><A NAME="4"></A>
+<SPAN CLASS=i>. . . . 5</SPAN>
+&#8866; +[0, 0, 0]</TD></TR>
+<TR ALIGN=LEFT><TD>5</TD><TD><A HREF="#2">2</A>, <A HREF="#3">3</A>, <A
+HREF="#4">4</A></TD><TD><A HREF="ax-shift_geq.html"
+TITLE="Rule shift_geq of the paper.">ax-shift_geq</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#4D8E00">80</SPAN></TD><TD><A NAME="5"></A>
+<SPAN CLASS=i>. . . 4</SPAN>
+&#8866; &#8593;[0, 0, 0, 0]</TD></TR>
+<TR ALIGN=LEFT><TD>6</TD><TD><A HREF="#2">2</A></TD><TD><A
+HREF="ax-lt_zero.html"
+TITLE="Rule lt_zero of the paper.">ax-lt_zero</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#897F00">57</SPAN></TD><TD><A NAME="6"></A>
+<SPAN CLASS=i>. . . . . 6</SPAN>
+&#8866; &lt;[0, 1]</TD></TR>
+<TR ALIGN=LEFT><TD>7</TD><TD><A HREF="#2">2</A>, <A HREF="#6">6</A></TD><TD><A
+HREF="ax-shift_lt.html"
+TITLE="Rule shift_lt of the paper.">ax-shift_lt</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#4A8E00">81</SPAN></TD><TD><A NAME="7"></A>
+<SPAN CLASS=i>. . . . 5</SPAN>
+&#8866; &#8593;[1, 0, 0, 0]</TD></TR>
+<TR ALIGN=LEFT><TD>8</TD><TD><A HREF="#7">7</A>, <A HREF="#7">7</A></TD><TD><A
+HREF="ax-shift_app.html"
+TITLE="Rule shift_app of the paper.">ax-shift_app</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#478E00">82</SPAN></TD><TD><A NAME="8"></A>
+<SPAN CLASS=i>. . . 4</SPAN>
+&#8866; &#8593;[1, 0, &#183;[0, 0], &#183;[0, 0]]</TD></TR>
+<TR ALIGN=LEFT><TD>9</TD><TD><A HREF="#5">5</A>, <A HREF="#8">8</A></TD><TD><A
+HREF="ax-shift_lam.html"
+TITLE="Rule shift_lam of the paper.">ax-shift_lam</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#448F00">83</SPAN></TD><TD><A NAME="9"></A>
+<SPAN CLASS=i>. . 3</SPAN>
+&#8866; &#8593;[0, 0, &#955;[0, &#183;[0, 0]], &#955;[0, &#183;[0,
+0]]]</TD></TR>
+<TR ALIGN=LEFT><TD>10</TD><TD><A HREF="#1">1</A>, <A HREF="#9">9</A></TD><TD><A
+HREF="ax-sub_eq.html"
+TITLE="Rule sub_eq of the paper.">ax-sub_eq</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#309100">89</SPAN></TD><TD><A NAME="10"></A>
+<SPAN CLASS=i>. 2</SPAN>
+&#8866; sub[0, &#955;[0, &#183;[0, 0]], 0, &#955;[0, &#183;[0, 0]]]</TD></TR>
+<TR ALIGN=LEFT><TD>11</TD><TD><A HREF="#10">10</A>, <A
+HREF="#10">10</A></TD><TD><A HREF="ax-sub_app.html"
+TITLE="Rule sub_app of the paper.">ax-sub_app</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#259200">92</SPAN></TD><TD><A NAME="11"></A>
+<SPAN CLASS=i>1</SPAN>
+&#8866; sub[0, &#955;[0, &#183;[0, 0]], &#183;[0, 0], &#183;[&#955;[0,
+&#183;[0, 0]], &#955;[0, &#183;[0, 0]]]]</TD></TR>
+</TABLE></CENTER>
+<CENTER><TABLE CELLSPACING=5><TR><TD ALIGN=LEFT><FONT SIZE=-1><B>Colors of
+variables:</B> &nbsp; &nbsp;<span
+style="font-style: italic">variable</span></FONT></TD></TR>
+<TR><TD ALIGN=LEFT><FONT SIZE=-1><B>This proof depends on syntax axioms:</B> 
+&nbsp;&#183;<A HREF="s.app.2.html">s.app.2</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#F90400">4</SPAN> &nbsp;&#955;<A
+HREF="s.lam.2.html">s.lam.2</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#DC4800">27</SPAN> &nbsp;s<A
+HREF="s.succ.1.html">s.succ.1</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#B06D00">44</SPAN> &nbsp;0<A
+HREF="s.zero.0.html">s.zero.0</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#9F7700">50</SPAN></FONT></TD></TR>
+<TR><TD ALIGN=LEFT><FONT SIZE=-1><B>This proof depends on axioms:</B> &nbsp;<A
+HREF="ax-name_zero.html">ax-name_zero</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#9C7800">51</SPAN> &nbsp;<A
+HREF="ax-add_zero.html">ax-add_zero</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#967B00">53</SPAN> &nbsp;<A
+HREF="ax-geq_zero.html">ax-geq_zero</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#8F7D00">55</SPAN> &nbsp;<A
+HREF="ax-lt_zero.html">ax-lt_zero</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#897F00">57</SPAN> &nbsp;<A
+HREF="ax-eq_name_zero.html">ax-eq_name_zero</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#828100">59</SPAN> &nbsp;<A
+HREF="ax-shift_geq.html">ax-shift_geq</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#4D8E00">80</SPAN> &nbsp;<A
+HREF="ax-shift_lt.html">ax-shift_lt</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#4A8E00">81</SPAN> &nbsp;<A
+HREF="ax-shift_app.html">ax-shift_app</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#478E00">82</SPAN> &nbsp;<A
+HREF="ax-shift_lam.html">ax-shift_lam</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#448F00">83</SPAN> &nbsp;<A
+HREF="ax-sub_eq.html">ax-sub_eq</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#309100">89</SPAN> &nbsp;<A
+HREF="ax-sub_app.html">ax-sub_app</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#259200">92</SPAN></FONT></TD></TR>
+<TR><TD ALIGN=LEFT><FONT SIZE=-1><B>This theorem is used by:</B>
+(None)</FONT></TD></TR>
+</TABLE></CENTER>
+<TABLE BORDER=0 WIDTH="100%">
+<TR><TD WIDTH="25%">&nbsp;</TD>
+<TD ALIGN=CENTER VALIGN=BOTTOM>
+<FONT SIZE=-2 FACE=sans-serif>
+Copyright terms:
+<A HREF="index.html">Public domain</A>
+</FONT></TD><TD ALIGN=RIGHT VALIGN=BOTTOM WIDTH="25%">
+<FONT SIZE=-2 FACE=sans-serif>
+<A HREF="http://validator.w3.org/check?uri=referer">
+W3C validator</A>
+</FONT></TD></TR></TABLE>
+</BODY></HTML>

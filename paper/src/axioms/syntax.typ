@@ -6,17 +6,18 @@
 
 The next simplest forms are terms.
 
-#note[Deferred Judgements][
-  The judgement $tsort[T]$ has not been defined yet, but we shall use it here, the same being said for $ttype[T]$, $tkind[K]$, and $"family"[F]$
+#note[Deferred judgements][
+  The judgements $ttype[T]$ and $tkind[K]$ are used below before they are defined, and so are $"family"[F]$ and $"canonical"[X]$, on which the rules for types depend.
+  These four and $texpr[T]$ are defined together, by mutual induction.
 ]
 
-We denote the terms with the following judgement
+Terms are characterized by the following judgement.
 
 #definition[Terms][
-  The form $texpr[T]$ describes whether a given structure $T$ describes a valid term.
-  For reasons mostly relating to preference, but also to slight differences in the development of SELF, we chose to _first_ model terms (including non-normalizing ones) and _separately_ consider the judgement of normalization
+  The judgement $texpr[T]$ states that the structure $T$ is a valid term.
+  Partly as a matter of preference, and partly because of differences between earlier developments of SELF, we first model all terms, including non-normalizing ones, and treat normalization as a separate judgement.
 
-  The forms are as follows:
+  The rules are as follows:
 
   $
     group(
@@ -26,7 +27,7 @@ We denote the terms with the following judgement
         texpr[N]
       ),
       rule(
-        name: texpr_dot,
+        name: texpr_"app",
         texpr[X],
         texpr[Y],
         texpr[sap(X, Y)]
@@ -48,41 +49,35 @@ We denote the terms with the following judgement
 ]
 
 These are the only ways to construct a term.
-There are a couple of notes that should be discussed about this:
-The first is that terms have no guarantee of being $beta$ normalizing, as we don't have a way of, with this judgement alone, distinguishing terms with $lambda$ head forms from $beta$-reducible terms.
+Two remarks are in order.
+First, terms are not guaranteed to be $beta$-normalizing, since this judgement alone does not distinguish $beta$-normal terms from terms that contain a $beta$-redex, let alone normalizing terms from non-normalizing ones.
 
-Second, we _also_ don't have a way of distinguishing well-scoped terms from terms that reference other terms that don't exist.
-At this point, we should define what it means for a natural number to correspond to the name
+Second, the judgement does not distinguish well-scoped terms from terms containing names with no corresponding binder.
+We therefore make precise how a name refers to its binder.
 
 #note[
-  Given that $lambda[T, X]$ is, with the "intuitive mapping" $Mu$ from names to "values", well scoped, then $X$ is well scoped under $Mu'$, where $Mu'$ interprets the name $0$ as a "term of type $T$" and $Mu'$ at $s[N]$ is $Mu$ at $N$.
-  For instance, ignoring the exact behavior of $T$ and $U$ for now (in reality the shifting would also affect the types, but that is a complexity for later), $lambda[T, 0]$ is the identity lambda, written more commonly as $lambda (x : T) . x$, while $lambda[T, lambda[U, s[0]]]$ is the constant function, $lambda (x : T) . lambda (y : U) . x$, where $s[0]$ refers to the zeroth argument.
+  If $lambda[T, X]$ is well-scoped under an interpretation $mu$ of names, then $X$ is well-scoped under $mu'$, where $mu'$ maps the name $0$ to a term of type $T$, and $s[N]$ to $mu(N)$.
+  For instance, ignoring the exact behavior of $T$ and $U$ for now (in general, shifting also affects the types; we return to this in @sec:shifting), $lambda[T, 0]$ is the identity function, more commonly written $lambda (x : T) . x$, while $lambda[T, lambda[U, s[0]]]$ is the constant function $lambda (x : T) . lambda (y : U) . x$, where $s[0]$ refers to $x$, the outer binder ($0$ would refer to $y$).
 
-  This is an idea known as De Bruijn indices, best thought of by equating $0$ and $0$ and $s[N]$ and $N + 1$, and then thinking of the name $N$ as referring to what would be, in Python, `Ctx[-(N+1)]`, i.e., the $N$th term from the last, counting from zero. #cite(label("DBLP:journals/iandc/Bruijn91"))
-  As mentioned before, this view is slightly simplified from the actual perspective, and it should be noted that $lambda$ is not the only form (indeed, $Lambda$ also has this same behavior) that does this.
+  This is the idea of de Bruijn indices @debruijn1972 @pierce2002[ch. 6]: identify the name $0$ with the number $0$ and $s[N]$ with $N + 1$, and read the name $N$ as the $N$th entry from the end of the context, counting from zero (in Python notation, `ctx[-(N+1)]`).
+  This view is somewhat simplified.
+  Moreover, $lambda$ is not the only binder: $Lambda$, $Pi$ and $forall$ bind names in the same way.
 ]
 
-=== Sorts and Kinds
+=== Types, Kinds, Sorts and Families
 
-The next concepts we will consider are sorts and kinds.
+The next concepts we consider are types, kinds, sorts and families.
 
-#definition[
-  A type is a term $T$ that satisfies $ttype[T]$
-
-  They are defined as follows:
+#definition[Types][
+  A type is a structure $T$ that satisfies $ttype[T]$.
+  Types are defined by the following rules:
 
   $
     group(
       rule(
-        name: ttype_tname,
-        tname[N],
-        ttype[N]
-      ),
-      rule(
-        name: ttype_dot,
-        ttype[T],
-        texpr[X],
-        ttype[dot[T, X]]
+        name: ttype_"family",
+        "family"[F],
+        ttype[F]
       ),
       rule(
         name: ttype_Pi,
@@ -98,12 +93,10 @@ The next concepts we will consider are sorts and kinds.
       )
     )
   $
-
 ]
 
-#definition[
-
-  A kind is any structure $K$ that satisfies $tkind[K]$, and is defined as follows:
+#definition[Kinds][
+  A kind is a structure $K$ that satisfies $tkind[K]$. Kinds are defined by the following rules:
 
   $
     group(
@@ -112,16 +105,14 @@ The next concepts we will consider are sorts and kinds.
         name: tkind_=>,
         ttype[T],
         tkind[K],
-        tkind[=>[T, K]]
+        tkind[karr[T, K]]
       )
     )
   $
-
 ]
 
-
-#definition[
-  A sort is either a type or a kind, as defined by the following two rules
+#definition[Sorts][
+  A sort is either a type or a kind, as given by the following two rules:
 
   $
     group(
@@ -138,27 +129,76 @@ The next concepts we will consider are sorts and kinds.
     )
   $
 
-  We also refer to sorts as "individual contexts".
+  Sorts are exactly the structures that may appear as a single entry of a context (see $tctx_;$ in @sec:contexts).
+  This differs from the usage of pure type systems @barendregt1991, where the sorts are the constants $ast$ and $square$.
 ]
 
-Finally, we define the families as follows
+Finally, families are defined as follows:
 
-#definition[
-  A family is any structure $F$ that satisfies $"family"[F]$, and is defined as follows:
+#definition[Families][
+  A family is a structure $F$ that satisfies $"family"[F]$. Families are defined by the following rules:
 
   $
     group(
       rule(
-        name: "family"_"tname",
+        name: "family"_tname,
         tname[N],
         "family"[N]
       ),
       rule(
-        name: "family"_"dot",
+        name: "family"_"app",
         "family"[F],
-        "family"[dot[F, X]]
+        "canonical"[X],
+        "family"[sap(F, X)]
       )
     )
   $
 
+  A family is thus a name applied to zero or more canonical arguments, a spine.
+  When it is a type, it is what canonical LF @watkins2003 calls an atomic type; when it is a term, it is what canonical LF calls an atomic object.
+]
+
+#definition[Canonical terms][
+  A term $X$ is canonical, $"canonical"[X]$, if it is a family or an abstraction over a canonical body:
+
+  $
+    group(
+      rule(
+        name: "canonical"_"family",
+        "family"[X],
+        "canonical"[X]
+      ),
+      rule(
+        name: "canonical"_lambda,
+        ttype[T],
+        "canonical"[Y],
+        "canonical"[lambda[T, Y]]
+      ),
+      rule(
+        name: "canonical"_Lambda,
+        tkind[K],
+        "canonical"[Y],
+        "canonical"[Lambda[K, Y]]
+      )
+    )
+  $
+
+  A canonical term contains no $beta$-redex: the head of every application in it is a name.
+  So the arguments of a family, and hence of an atomic type, are already in normal form, and an application whose head is a $lambda$ is a term (by $texpr_"app"$) but neither a family nor a type.
+  The judgement does not ask for $eta$-long form: $"canonical"[X]$ holds of a name whatever its type. The typing rules of @sec:typing add that requirement, so a term that type-checks is canonical in the stronger sense of canonical LF.
+]
+
+#example[Types, kinds and families][
+  Suppose that the name $0$ stands for a type $o$ of propositions.
+  Then $tkind[karr[0, ast]]$ is derived from $ttype[0]$, by $ttype_"family"$, $"family"_tname$ and $tname_0$, and from $tkind[ast]$, by $tkind_ast$.
+  It is the kind of a family indexed by one proposition, such as a family $"pf"$ where $sap("pf", A)$ is the type of proofs of $A$.
+
+  The structure $sap(1, 0)$ is a family, by $"family"_"app"$ and $"family"_tname$, since its argument $0$ is canonical by $"canonical"_"family"$; it is therefore a type, by $ttype_"family"$.
+  The type $Pi[0, 0]$ is a type but not a family, since no rule concludes $"family"$ of a $Pi$.
+  The structure $sap(0, Pi[0, 0])$ is neither: $Pi[0, 0]$ is not a term, so it is not canonical.
+  Nor is $sap(0, sap(lambda[0, 0], 1))$, although it is a term: its argument is a redex, which is not canonical.
+
+  None of these judgements examines what a name refers to.
+  $ttype[0]$ holds whether or not $0$ actually names a type, and $texpr[2]$ holds although nothing has been bound.
+  Scoping is checked later, by $tat$ and the typing judgements of @sec:typing.
 ]

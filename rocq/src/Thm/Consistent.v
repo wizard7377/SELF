@@ -14,6 +14,7 @@ Module Consistent .
         exact H .
     Qed .
 
+
     Theorem non_empty : Λ[ ⋆ ] λ[ &0 ] &0 ∷ ∀[ ⋆ ] Π[ &0 ] &1 .
     Proof .
         exact Misc.poly_id .
@@ -39,6 +40,8 @@ Module Consistent .
         apply yes_empty .
         apply H .
     Qed .
+
+
 
 
     Theorem yes_goals : ~ (forall x t : Term.t, ~ (x ∷ t)) .

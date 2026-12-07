@@ -1,0 +1,714 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+    "http://www.w3.org/TR/html4/loose.dtd">
+<HTML LANG="EN-US">
+<HEAD>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+<META NAME="viewport" CONTENT="width=device-width, initial-scale=1.0">
+<STYLE TYPE="text/css">
+<!--
+img { margin-bottom: -4px }
+.r { font-family: "Arial Narrow";
+     font-size: x-small;
+   }
+.i { font-family: "Arial Narrow";
+     font-size: x-small;
+     color: gray;
+   }
+-->
+</STYLE>
+
+<TITLE>claim63 - SELF in Metamath</TITLE>
+<LINK REL="shortcut icon" HREF="favicon.ico" TYPE="image/x-icon">
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+<TABLE BORDER=0 CELLSPACING=0 CELLPADDING=0 WIDTH="100%">
+  <TR>
+    <TD ALIGN=LEFT VALIGN=TOP WIDTH="25%"><A HREF=
+    "mmtheorems.html"><IMG SRC="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      BORDER=0
+      ALT="SELFM Home"
+      TITLE="SELFM Home"
+      HEIGHT=32 WIDTH=32 ALIGN=TOP STYLE="margin-bottom:0px"></A>
+    </TD>
+    <TD ALIGN=CENTER COLSPAN=2 VALIGN=TOP><FONT SIZE="+3" COLOR="#006633"><B>
+SELF in Metamath
+      </B></FONT></TD>
+    <TD ALIGN=RIGHT VALIGN=TOP WIDTH="25%">
+      <FONT SIZE=-1 FACE=sans-serif>
+      <A HREF="claim62.html">
+      &lt; Previous</A>&nbsp;&nbsp;
+      <A HREF="claim64.html">Next &gt;</A>
+      </FONT><FONT FACE=sans-serif SIZE=-2>
+      <BR><A HREF="mmtheorems3.html#claim63">Nearby theorems</A>
+      </FONT>
+    </TD>
+  </TR>
+  <TR>
+    <TD COLSPAN=2 ALIGN=LEFT VALIGN=TOP><FONT SIZE=-2
+      FACE=sans-serif>
+      <A HREF="index.html">Mirrors</A>&nbsp; &gt;
+      &nbsp;<A HREF="index.html">Home</A>&nbsp; &gt;
+      &nbsp;<A HREF="index.html">SELFM Home</A>&nbsp; &gt;
+      &nbsp;<A HREF="mmtheorems.html">Th. List</A>&nbsp; &gt;
+      &nbsp;claim63
+      </FONT>
+    </TD>
+    <TD COLSPAN=2 ALIGN=RIGHT VALIGN=TOP>
+      <FONT SIZE=-2 FACE=sans-serif>
+
+      <A HREF="./claim63.html">Unicode version</A>
+      </FONT>
+    </TD>
+  </TR>
+</TABLE>
+<HR NOSHADE SIZE=1>
+<CENTER><B><FONT SIZE="+1">Theorem <FONT
+COLOR="#006633">claim63</FONT></FONT></B>&nbsp;<SPAN CLASS=r
+STYLE="color:#D117F0">209</SPAN></CENTER>
+<CENTER><TABLE><TR><TD ALIGN=LEFT><B>Description: </B>From axioms/arities.typ,
+&quot;Hereditary substitution&quot;.</TD></TR></TABLE></CENTER>
+
+<CENTER><TABLE BORDER CELLSPACING=0 BGCOLOR="#EEFFFA"
+SUMMARY="Assertion">
+<CAPTION><B>Assertion</B></CAPTION>
+<TR><TH>Ref
+</TH><TH>Expression</TH></TR>
+<TR ALIGN=LEFT><TD><FONT COLOR="#006633"><B>claim63</B></FONT></TD><TD>
+&#8866; subst[;[&#928;[1, 2], ;[&#8658;[0, &#8727;], ;[&#8727;,
+&#8709;]]], &#955;[2, &#183;[1, &#183;[1, 0]]], &#928;[3,
+&#183;[3, &#183;[1, 0]]], &#928;[2, &#183;[2,
+&#183;[1, &#183;[1, 0]]]]]</TD></TR>
+</TABLE></CENTER>
+
+
+<HR NOSHADE SIZE=1>
+<CENTER><TABLE BORDER CELLSPACING=0 BGCOLOR="#EEFFFA"
+SUMMARY="Proof of theorem">
+<CAPTION><B>Proof of Theorem <FONT
+   COLOR="#006633">claim63</FONT></B></CAPTION>
+<TR><TH>Step</TH><TH>Hyp</TH><TH>Ref
+</TH><TH>Expression</TH></TR>
+<TR ALIGN=LEFT><TD>1</TD><TD>&nbsp;</TD><TD><A HREF="ax-index_zero.html"
+TITLE="Rule index_zero of the paper.">ax-index_zero</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#059311">101</SPAN></TD><TD><A NAME="1"></A>
+<SPAN CLASS=i>. . . . . . . 8</SPAN>
+&#8866; index[;[&#8727;, &#8709;], 0, &#8727;]</TD></TR>
+<TR ALIGN=LEFT><TD>2</TD><TD><A HREF="#1">1</A></TD><TD><A
+HREF="ax-index_succ.html"
+TITLE="Rule index_succ of the paper.">ax-index_succ</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#029314">102</SPAN></TD><TD><A NAME="2"></A>
+<SPAN CLASS=i>. . . . . . 7</SPAN>
+&#8866; index[;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]], 1,
+&#8727;]</TD></TR>
+<TR ALIGN=LEFT><TD>3</TD><TD><A HREF="#2">2</A></TD><TD><A
+HREF="ax-index_succ.html"
+TITLE="Rule index_succ of the paper.">ax-index_succ</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#029314">102</SPAN></TD><TD><A NAME="3"></A>
+<SPAN CLASS=i>. . . . . 6</SPAN>
+&#8866; index[;[&#928;[1, 2], ;[&#8658;[0, &#8727;], ;[&#8727;,
+&#8709;]]], 2, &#8727;]</TD></TR>
+<TR ALIGN=LEFT><TD>4</TD><TD>&nbsp;</TD><TD><A HREF="ax-shift_star.html"
+TITLE="Rule shift_star of the paper.">ax-shift_star</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#379000">87</SPAN></TD><TD><A NAME="4"></A>
+<SPAN CLASS=i>. . . . . 6</SPAN>
+&#8866; &#8593;[0, 3, &#8727;, &#8727;]</TD></TR>
+<TR ALIGN=LEFT><TD>5</TD><TD><A HREF="#3">3</A>, <A HREF="#4">4</A></TD><TD><A
+HREF="ax-at_index.html"
+TITLE="Rule at_index of the paper.">ax-at_index</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#009317">103</SPAN></TD><TD><A NAME="5"></A>
+<SPAN CLASS=i>. . . . 5</SPAN>
+&#8866; at[;[&#928;[1, 2], ;[&#8658;[0, &#8727;], ;[&#8727;,
+&#8709;]]], 2, &#8727;]</TD></TR>
+<TR ALIGN=LEFT><TD>6</TD><TD>&nbsp;</TD><TD><A HREF="ax-kind_star.html"
+TITLE="Rule kind_star of the paper.">ax-kind_star</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#678900">71</SPAN></TD><TD><A NAME="6"></A>
+<SPAN CLASS=i>. . . . 5</SPAN>
+&#8866; kind[&#8727;]</TD></TR>
+<TR ALIGN=LEFT><TD>7</TD><TD><A HREF="#5">5</A>, <A HREF="#6">6</A></TD><TD><A
+HREF="ax-far_name.html"
+TITLE="Rule far_name of the paper.">ax-far_name</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#009144">113</SPAN></TD><TD><A NAME="7"></A>
+<SPAN CLASS=i>. . . 4</SPAN>
+&#8866; far[;[&#928;[1, 2], ;[&#8658;[0, &#8727;], ;[&#8727;,
+&#8709;]]], 2, &#969;]</TD></TR>
+<TR ALIGN=LEFT><TD>8</TD><TD><A HREF="#7">7</A></TD><TD><A
+HREF="ax-tar_family.html"
+TITLE="Rule tar_family of the paper.">ax-tar_family</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#00914C">115</SPAN></TD><TD><A NAME="8"></A>
+<SPAN CLASS=i>. . 3</SPAN>
+&#8866; tar[;[&#928;[1, 2], ;[&#8658;[0, &#8727;], ;[&#8727;,
+&#8709;]]], 2]</TD></TR>
+<TR ALIGN=LEFT><TD>9</TD><TD>&nbsp;</TD><TD><A HREF="ax-name_zero.html"
+TITLE="Rule name_zero of the paper.">ax-name_zero</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#9C7800">51</SPAN></TD><TD><A NAME="9"></A>
+<SPAN CLASS=i>. . . . . 6</SPAN>
+&#8866; name[0]</TD></TR>
+<TR ALIGN=LEFT><TD>10</TD><TD><A HREF="#9">9</A></TD><TD><A
+HREF="ax-name_succ.html"
+TITLE="Rule name_succ of the paper.">ax-name_succ</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#997A00">52</SPAN></TD><TD><A NAME="10"></A>
+<SPAN CLASS=i>. . . . 5</SPAN>
+&#8866; name[1]</TD></TR>
+<TR ALIGN=LEFT><TD>11</TD><TD><A HREF="#10">10</A></TD><TD><A
+HREF="ax-name_succ.html"
+TITLE="Rule name_succ of the paper.">ax-name_succ</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#997A00">52</SPAN></TD><TD><A NAME="11"></A>
+<SPAN CLASS=i>. . . 4</SPAN>
+&#8866; name[2]</TD></TR>
+<TR ALIGN=LEFT><TD>12</TD><TD><A HREF="#11">11</A></TD><TD><A
+HREF="ax-erase_name.html"
+TITLE="Rule erase_name of the paper.">ax-erase_name</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#009225">106</SPAN></TD><TD><A NAME="12"></A>
+<SPAN CLASS=i>. . 3</SPAN>
+&#8866; erase[2, &#969;]</TD></TR>
+<TR ALIGN=LEFT><TD>13</TD><TD>&nbsp;</TD><TD><A HREF="ax-index_zero.html"
+TITLE="Rule index_zero of the paper.">ax-index_zero</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#059311">101</SPAN></TD><TD><A NAME="13"></A>
+<SPAN CLASS=i>. . . . . . 7</SPAN>
+&#8866; index[;[&#928;[1, 2], ;[&#8658;[0, &#8727;], ;[&#8727;,
+&#8709;]]], 0, &#928;[1, 2]]</TD></TR>
+<TR ALIGN=LEFT><TD>14</TD><TD><A HREF="#13">13</A></TD><TD><A
+HREF="ax-index_succ.html"
+TITLE="Rule index_succ of the paper.">ax-index_succ</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#029314">102</SPAN></TD><TD><A NAME="14"></A>
+<SPAN CLASS=i>. . . . . 6</SPAN>
+&#8866; index[;[2, ;[&#928;[1, 2], ;[&#8658;[0, &#8727;],
+;[&#8727;, &#8709;]]]], 1, &#928;[1, 2]]</TD></TR>
+<TR ALIGN=LEFT><TD>15</TD><TD><A HREF="#10">10</A></TD><TD><A
+HREF="ax-geq_zero.html"
+TITLE="Rule geq_zero of the paper.">ax-geq_zero</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#8F7D00">55</SPAN></TD><TD><A NAME="15"></A>
+<SPAN CLASS=i>. . . . . . . 8</SPAN>
+&#8866; &#8805;[1, 0]</TD></TR>
+<TR ALIGN=LEFT><TD>16</TD><TD><A HREF="#10">10</A></TD><TD><A
+HREF="ax-add_zero.html"
+TITLE="Rule add_zero of the paper.">ax-add_zero</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#967B00">53</SPAN></TD><TD><A NAME="16"></A>
+<SPAN CLASS=i>. . . . . . . . . 10</SPAN>
+&#8866; +[1, 0, 1]</TD></TR>
+<TR ALIGN=LEFT><TD>17</TD><TD><A HREF="#16">16</A></TD><TD><A
+HREF="ax-add_succ.html"
+TITLE="Rule add_succ of the paper.">ax-add_succ</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#927C00">54</SPAN></TD><TD><A NAME="17"></A>
+<SPAN CLASS=i>. . . . . . . . 9</SPAN>
+&#8866; +[1, 1, 2]</TD></TR>
+<TR ALIGN=LEFT><TD>18</TD><TD><A HREF="#17">17</A></TD><TD><A
+HREF="ax-add_succ.html"
+TITLE="Rule add_succ of the paper.">ax-add_succ</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#927C00">54</SPAN></TD><TD><A NAME="18"></A>
+<SPAN CLASS=i>. . . . . . . 8</SPAN>
+&#8866; +[1, 2, 3]</TD></TR>
+<TR ALIGN=LEFT><TD>19</TD><TD><A HREF="#10">10</A>, <A HREF="#15">15</A>, <A
+HREF="#18">18</A></TD><TD><A HREF="ax-shift_geq.html"
+TITLE="Rule shift_geq of the paper.">ax-shift_geq</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#4D8E00">80</SPAN></TD><TD><A NAME="19"></A>
+<SPAN CLASS=i>. . . . . . 7</SPAN>
+&#8866; &#8593;[0, 2, 1, 3]</TD></TR>
+<TR ALIGN=LEFT><TD>20</TD><TD><A HREF="#15">15</A></TD><TD><A
+HREF="ax-geq_succ.html"
+TITLE="Rule geq_succ of the paper.">ax-geq_succ</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#8C7E00">56</SPAN></TD><TD><A NAME="20"></A>
+<SPAN CLASS=i>. . . . . . . 8</SPAN>
+&#8866; &#8805;[2, 1]</TD></TR>
+<TR ALIGN=LEFT><TD>21</TD><TD><A HREF="#11">11</A></TD><TD><A
+HREF="ax-add_zero.html"
+TITLE="Rule add_zero of the paper.">ax-add_zero</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#967B00">53</SPAN></TD><TD><A NAME="21"></A>
+<SPAN CLASS=i>. . . . . . . . . 10</SPAN>
+&#8866; +[2, 0, 2]</TD></TR>
+<TR ALIGN=LEFT><TD>22</TD><TD><A HREF="#21">21</A></TD><TD><A
+HREF="ax-add_succ.html"
+TITLE="Rule add_succ of the paper.">ax-add_succ</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#927C00">54</SPAN></TD><TD><A NAME="22"></A>
+<SPAN CLASS=i>. . . . . . . . 9</SPAN>
+&#8866; +[2, 1, 3]</TD></TR>
+<TR ALIGN=LEFT><TD>23</TD><TD><A HREF="#22">22</A></TD><TD><A
+HREF="ax-add_succ.html"
+TITLE="Rule add_succ of the paper.">ax-add_succ</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#927C00">54</SPAN></TD><TD><A NAME="23"></A>
+<SPAN CLASS=i>. . . . . . . 8</SPAN>
+&#8866; +[2, 2, 4]</TD></TR>
+<TR ALIGN=LEFT><TD>24</TD><TD><A HREF="#11">11</A>, <A HREF="#20">20</A>, <A
+HREF="#23">23</A></TD><TD><A HREF="ax-shift_geq.html"
+TITLE="Rule shift_geq of the paper.">ax-shift_geq</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#4D8E00">80</SPAN></TD><TD><A NAME="24"></A>
+<SPAN CLASS=i>. . . . . . 7</SPAN>
+&#8866; &#8593;[1, 2, 2, 4]</TD></TR>
+<TR ALIGN=LEFT><TD>25</TD><TD><A HREF="#19">19</A>, <A
+HREF="#24">24</A></TD><TD><A HREF="ax-shift_pi.html"
+TITLE="Rule shift_pi of the paper.">ax-shift_pi</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#3D8F00">85</SPAN></TD><TD><A NAME="25"></A>
+<SPAN CLASS=i>. . . . . 6</SPAN>
+&#8866; &#8593;[0, 2, &#928;[1, 2], &#928;[3,
+4]]</TD></TR>
+<TR ALIGN=LEFT><TD>26</TD><TD><A HREF="#14">14</A>, <A
+HREF="#25">25</A></TD><TD><A HREF="ax-at_index.html"
+TITLE="Rule at_index of the paper.">ax-at_index</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#009317">103</SPAN></TD><TD><A NAME="26"></A>
+<SPAN CLASS=i>. . . . 5</SPAN>
+&#8866; at[;[2, ;[&#928;[1, 2], ;[&#8658;[0, &#8727;],
+;[&#8727;, &#8709;]]]], 1, &#928;[3, 4]]</TD></TR>
+<TR ALIGN=LEFT><TD>27</TD><TD><A HREF="#11">11</A></TD><TD><A
+HREF="ax-name_succ.html"
+TITLE="Rule name_succ of the paper.">ax-name_succ</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#997A00">52</SPAN></TD><TD><A NAME="27"></A>
+<SPAN CLASS=i>. . . . . . 7</SPAN>
+&#8866; name[3]</TD></TR>
+<TR ALIGN=LEFT><TD>28</TD><TD><A HREF="#27">27</A></TD><TD><A
+HREF="ax-erase_name.html"
+TITLE="Rule erase_name of the paper.">ax-erase_name</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#009225">106</SPAN></TD><TD><A NAME="28"></A>
+<SPAN CLASS=i>. . . . . 6</SPAN>
+&#8866; erase[3, &#969;]</TD></TR>
+<TR ALIGN=LEFT><TD>29</TD><TD><A HREF="#27">27</A></TD><TD><A
+HREF="ax-name_succ.html"
+TITLE="Rule name_succ of the paper.">ax-name_succ</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#997A00">52</SPAN></TD><TD><A NAME="29"></A>
+<SPAN CLASS=i>. . . . . . 7</SPAN>
+&#8866; name[4]</TD></TR>
+<TR ALIGN=LEFT><TD>30</TD><TD><A HREF="#29">29</A></TD><TD><A
+HREF="ax-erase_name.html"
+TITLE="Rule erase_name of the paper.">ax-erase_name</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#009225">106</SPAN></TD><TD><A NAME="30"></A>
+<SPAN CLASS=i>. . . . . 6</SPAN>
+&#8866; erase[4, &#969;]</TD></TR>
+<TR ALIGN=LEFT><TD>31</TD><TD><A HREF="#28">28</A>, <A
+HREF="#30">30</A></TD><TD><A HREF="ax-erase_pi.html"
+TITLE="Rule erase_pi of the paper.">ax-erase_pi</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#00922F">108</SPAN></TD><TD><A NAME="31"></A>
+<SPAN CLASS=i>. . . . 5</SPAN>
+&#8866; erase[&#928;[3, 4], &#8608;[&#969;,
+&#969;]]</TD></TR>
+<TR ALIGN=LEFT><TD>32</TD><TD><A HREF="#26">26</A>, <A
+HREF="#31">31</A></TD><TD><A HREF="ax-ar_name.html"
+TITLE="Rule ar_name of the paper.">ax-ar_name</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#009138">110</SPAN></TD><TD><A NAME="32"></A>
+<SPAN CLASS=i>. . . 4</SPAN>
+&#8866; ar[;[2, ;[&#928;[1, 2], ;[&#8658;[0, &#8727;],
+;[&#8727;, &#8709;]]]], 1, &#8608;[&#969;, &#969;]]</TD></TR>
+<TR ALIGN=LEFT><TD>33</TD><TD>&nbsp;</TD><TD><A HREF="ax-index_zero.html"
+TITLE="Rule index_zero of the paper.">ax-index_zero</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#059311">101</SPAN></TD><TD><A NAME="33"></A>
+<SPAN CLASS=i>. . . . . . 7</SPAN>
+&#8866; index[;[2, ;[&#928;[1, 2], ;[&#8658;[0, &#8727;],
+;[&#8727;, &#8709;]]]], 0, 2]</TD></TR>
+<TR ALIGN=LEFT><TD>34</TD><TD><A HREF="#11">11</A></TD><TD><A
+HREF="ax-geq_zero.html"
+TITLE="Rule geq_zero of the paper.">ax-geq_zero</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#8F7D00">55</SPAN></TD><TD><A NAME="34"></A>
+<SPAN CLASS=i>. . . . . . . 8</SPAN>
+&#8866; &#8805;[2, 0]</TD></TR>
+<TR ALIGN=LEFT><TD>35</TD><TD><A HREF="#11">11</A>, <A HREF="#34">34</A>, <A
+HREF="#22">22</A></TD><TD><A HREF="ax-shift_geq.html"
+TITLE="Rule shift_geq of the paper.">ax-shift_geq</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#4D8E00">80</SPAN></TD><TD><A NAME="35"></A>
+<SPAN CLASS=i>. . . . . . 7</SPAN>
+&#8866; &#8593;[0, 1, 2, 3]</TD></TR>
+<TR ALIGN=LEFT><TD>36</TD><TD><A HREF="#33">33</A>, <A
+HREF="#35">35</A></TD><TD><A HREF="ax-at_index.html"
+TITLE="Rule at_index of the paper.">ax-at_index</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#009317">103</SPAN></TD><TD><A NAME="36"></A>
+<SPAN CLASS=i>. . . . . 6</SPAN>
+&#8866; at[;[2, ;[&#928;[1, 2], ;[&#8658;[0, &#8727;],
+;[&#8727;, &#8709;]]]], 0, 3]</TD></TR>
+<TR ALIGN=LEFT><TD>37</TD><TD><A HREF="#36">36</A>, <A
+HREF="#28">28</A></TD><TD><A HREF="ax-ar_name.html"
+TITLE="Rule ar_name of the paper.">ax-ar_name</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#009138">110</SPAN></TD><TD><A NAME="37"></A>
+<SPAN CLASS=i>. . . . 5</SPAN>
+&#8866; ar[;[2, ;[&#928;[1, 2], ;[&#8658;[0, &#8727;],
+;[&#8727;, &#8709;]]]], 0, &#969;]</TD></TR>
+<TR ALIGN=LEFT><TD>38</TD><TD><A HREF="#32">32</A>, <A
+HREF="#37">37</A></TD><TD><A HREF="ax-ar_app.html"
+TITLE="Rule ar_app of the paper.">ax-ar_app</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#00913C">111</SPAN></TD><TD><A NAME="38"></A>
+<SPAN CLASS=i>. . . 4</SPAN>
+&#8866; ar[;[2, ;[&#928;[1, 2], ;[&#8658;[0, &#8727;],
+;[&#8727;, &#8709;]]]], &#183;[1, 0], &#969;]</TD></TR>
+<TR ALIGN=LEFT><TD>39</TD><TD><A HREF="#32">32</A>, <A
+HREF="#38">38</A></TD><TD><A HREF="ax-ar_app.html"
+TITLE="Rule ar_app of the paper.">ax-ar_app</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#00913C">111</SPAN></TD><TD><A NAME="39"></A>
+<SPAN CLASS=i>. . 3</SPAN>
+&#8866; ar[;[2, ;[&#928;[1, 2], ;[&#8658;[0, &#8727;],
+;[&#8727;, &#8709;]]]], &#183;[1, &#183;[1, 0]], &#969;]</TD></TR>
+<TR ALIGN=LEFT><TD>40</TD><TD><A HREF="#8">8</A>, <A HREF="#12">12</A>, <A
+HREF="#39">39</A></TD><TD><A HREF="ax-ar_lam.html"
+TITLE="Rule ar_lam of the paper.">ax-ar_lam</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#009140">112</SPAN></TD><TD><A NAME="40"></A>
+<SPAN CLASS=i>. 2</SPAN>
+&#8866; ar[;[&#928;[1, 2], ;[&#8658;[0, &#8727;], ;[&#8727;,
+&#8709;]]], &#955;[2, &#183;[1, &#183;[1, 0]]], &#8608;[&#969;,
+&#969;]]</TD></TR>
+<TR ALIGN=LEFT><TD>41</TD><TD><A HREF="#34">34</A></TD><TD><A
+HREF="ax-sub_geq.html"
+TITLE="Rule sub_geq of the paper.">ax-sub_geq</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#2C9100">90</SPAN></TD><TD><A NAME="41"></A>
+<SPAN CLASS=i>. . 3</SPAN>
+&#8866; sub[0, &#955;[2, &#183;[1, &#183;[1, 0]]], 3,
+2]</TD></TR>
+<TR ALIGN=LEFT><TD>42</TD><TD><A HREF="#20">20</A></TD><TD><A
+HREF="ax-sub_geq.html"
+TITLE="Rule sub_geq of the paper.">ax-sub_geq</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#2C9100">90</SPAN></TD><TD><A NAME="42"></A>
+<SPAN CLASS=i>. . . 4</SPAN>
+&#8866; sub[1, &#955;[2, &#183;[1, &#183;[1, 0]]], 3,
+2]</TD></TR>
+<TR ALIGN=LEFT><TD>43</TD><TD>&nbsp;</TD><TD><A HREF="ax-eq_name_zero.html"
+TITLE="Rule eq_name_zero of the paper.">ax-eq_name_zero</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#828100">59</SPAN></TD><TD><A NAME="43"></A>
+<SPAN CLASS=i>. . . . . . 7</SPAN>
+&#8866; =<sub>name</sub>[0, 0]</TD></TR>
+<TR ALIGN=LEFT><TD>44</TD><TD><A HREF="#43">43</A></TD><TD><A
+HREF="ax-eq_name_succ.html"
+TITLE="Rule eq_name_succ of the paper.">ax-eq_name_succ</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#7F8200">60</SPAN></TD><TD><A NAME="44"></A>
+<SPAN CLASS=i>. . . . . 6</SPAN>
+&#8866; =<sub>name</sub>[1, 1]</TD></TR>
+<TR ALIGN=LEFT><TD>45</TD><TD><A HREF="#9">9</A></TD><TD><A
+HREF="ax-geq_zero.html"
+TITLE="Rule geq_zero of the paper.">ax-geq_zero</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#8F7D00">55</SPAN></TD><TD><A NAME="45"></A>
+<SPAN CLASS=i>. . . . . . . . . 10</SPAN>
+&#8866; &#8805;[0, 0]</TD></TR>
+<TR ALIGN=LEFT><TD>46</TD><TD><A HREF="#45">45</A></TD><TD><A
+HREF="ax-geq_succ.html"
+TITLE="Rule geq_succ of the paper.">ax-geq_succ</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#8C7E00">56</SPAN></TD><TD><A NAME="46"></A>
+<SPAN CLASS=i>. . . . . . . . 9</SPAN>
+&#8866; &#8805;[1, 1]</TD></TR>
+<TR ALIGN=LEFT><TD>47</TD><TD><A HREF="#10">10</A>, <A HREF="#46">46</A>, <A
+HREF="#17">17</A></TD><TD><A HREF="ax-shift_geq.html"
+TITLE="Rule shift_geq of the paper.">ax-shift_geq</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#4D8E00">80</SPAN></TD><TD><A NAME="47"></A>
+<SPAN CLASS=i>. . . . . . . 8</SPAN>
+&#8866; &#8593;[1, 1, 1, 2]</TD></TR>
+<TR ALIGN=LEFT><TD>48</TD><TD><A HREF="#9">9</A></TD><TD><A
+HREF="ax-lt_zero.html"
+TITLE="Rule lt_zero of the paper.">ax-lt_zero</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#897F00">57</SPAN></TD><TD><A NAME="48"></A>
+<SPAN CLASS=i>. . . . . . . . . 10</SPAN>
+&#8866; &lt;[0, 1]</TD></TR>
+<TR ALIGN=LEFT><TD>49</TD><TD><A HREF="#9">9</A>, <A
+HREF="#48">48</A></TD><TD><A HREF="ax-shift_lt.html"
+TITLE="Rule shift_lt of the paper.">ax-shift_lt</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#4A8E00">81</SPAN></TD><TD><A NAME="49"></A>
+<SPAN CLASS=i>. . . . . . . . 9</SPAN>
+&#8866; &#8593;[1, 1, 0, 0]</TD></TR>
+<TR ALIGN=LEFT><TD>50</TD><TD><A HREF="#47">47</A>, <A
+HREF="#49">49</A></TD><TD><A HREF="ax-shift_app.html"
+TITLE="Rule shift_app of the paper.">ax-shift_app</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#478E00">82</SPAN></TD><TD><A NAME="50"></A>
+<SPAN CLASS=i>. . . . . . . 8</SPAN>
+&#8866; &#8593;[1, 1, &#183;[1, 0], &#183;[2, 0]]</TD></TR>
+<TR ALIGN=LEFT><TD>51</TD><TD><A HREF="#47">47</A>, <A
+HREF="#50">50</A></TD><TD><A HREF="ax-shift_app.html"
+TITLE="Rule shift_app of the paper.">ax-shift_app</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#478E00">82</SPAN></TD><TD><A NAME="51"></A>
+<SPAN CLASS=i>. . . . . . 7</SPAN>
+&#8866; &#8593;[1, 1, &#183;[1, &#183;[1, 0]], &#183;[2,
+&#183;[2, 0]]]</TD></TR>
+<TR ALIGN=LEFT><TD>52</TD><TD><A HREF="#35">35</A>, <A
+HREF="#51">51</A></TD><TD><A HREF="ax-shift_lam.html"
+TITLE="Rule shift_lam of the paper.">ax-shift_lam</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#448F00">83</SPAN></TD><TD><A NAME="52"></A>
+<SPAN CLASS=i>. . . . . 6</SPAN>
+&#8866; &#8593;[0, 1, &#955;[2, &#183;[1, &#183;[1, 0]]],
+&#955;[3, &#183;[2, &#183;[2, 0]]]]</TD></TR>
+<TR ALIGN=LEFT><TD>53</TD><TD><A HREF="#44">44</A>, <A
+HREF="#52">52</A></TD><TD><A HREF="ax-sub_eq.html"
+TITLE="Rule sub_eq of the paper.">ax-sub_eq</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#309100">89</SPAN></TD><TD><A NAME="53"></A>
+<SPAN CLASS=i>. . . . 5</SPAN>
+&#8866; sub[1, &#955;[2, &#183;[1, &#183;[1, 0]]], 1,
+&#955;[3, &#183;[2, &#183;[2, 0]]]]</TD></TR>
+<TR ALIGN=LEFT><TD>54</TD><TD><A HREF="#48">48</A></TD><TD><A
+HREF="ax-sub_lt.html"
+TITLE="Rule sub_lt of the paper.">ax-sub_lt</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#299100">91</SPAN></TD><TD><A NAME="54"></A>
+<SPAN CLASS=i>. . . . 5</SPAN>
+&#8866; sub[1, &#955;[2, &#183;[1, &#183;[1, 0]]], 0,
+0]</TD></TR>
+<TR ALIGN=LEFT><TD>55</TD><TD><A HREF="#53">53</A>, <A
+HREF="#54">54</A></TD><TD><A HREF="ax-sub_app.html"
+TITLE="Rule sub_app of the paper.">ax-sub_app</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#259200">92</SPAN></TD><TD><A NAME="55"></A>
+<SPAN CLASS=i>. . . 4</SPAN>
+&#8866; sub[1, &#955;[2, &#183;[1, &#183;[1, 0]]], &#183;[1,
+0], &#183;[&#955;[3, &#183;[2, &#183;[2, 0]]],
+0]]</TD></TR>
+<TR ALIGN=LEFT><TD>56</TD><TD><A HREF="#42">42</A>, <A
+HREF="#55">55</A></TD><TD><A HREF="ax-sub_app.html"
+TITLE="Rule sub_app of the paper.">ax-sub_app</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#259200">92</SPAN></TD><TD><A NAME="56"></A>
+<SPAN CLASS=i>. . 3</SPAN>
+&#8866; sub[1, &#955;[2, &#183;[1, &#183;[1, 0]]],
+&#183;[3, &#183;[1, 0]], &#183;[2, &#183;[&#955;[3,
+&#183;[2, &#183;[2, 0]]], 0]]]</TD></TR>
+<TR ALIGN=LEFT><TD>57</TD><TD><A HREF="#41">41</A>, <A
+HREF="#56">56</A></TD><TD><A HREF="ax-sub_pi.html"
+TITLE="Rule sub_pi of the paper.">ax-sub_pi</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#1A9302">95</SPAN></TD><TD><A NAME="57"></A>
+<SPAN CLASS=i>. 2</SPAN>
+&#8866; sub[0, &#955;[2, &#183;[1, &#183;[1, 0]]],
+&#928;[3, &#183;[3, &#183;[1, 0]]], &#928;[2,
+&#183;[2, &#183;[&#955;[3, &#183;[2, &#183;[2, 0]]],
+0]]]]</TD></TR>
+<TR ALIGN=LEFT><TD>58</TD><TD><A HREF="#11">11</A></TD><TD><A
+HREF="ax-beta_prime_name.html"
+TITLE="Rule beta_prime_name of the paper.">ax-beta_prime_name</A>&nbsp;<SPAN
+CLASS=r STYLE="color:#009154">117</SPAN></TD><TD><A NAME="58"></A>
+<SPAN CLASS=i>. . 3</SPAN>
+&#8866; &#946;&#8242;[2, 2]</TD></TR>
+<TR ALIGN=LEFT><TD>59</TD><TD><A HREF="#11">11</A></TD><TD><A
+HREF="ax-family_name.html"
+TITLE="Rule family_name of the paper.">ax-family_name</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#5C8B00">75</SPAN></TD><TD><A NAME="59"></A>
+<SPAN CLASS=i>. . . 4</SPAN>
+&#8866; family[2]</TD></TR>
+<TR ALIGN=LEFT><TD>60</TD><TD><A HREF="#27">27</A></TD><TD><A
+HREF="ax-beta_prime_name.html"
+TITLE="Rule beta_prime_name of the paper.">ax-beta_prime_name</A>&nbsp;<SPAN
+CLASS=r STYLE="color:#009154">117</SPAN></TD><TD><A NAME="60"></A>
+<SPAN CLASS=i>. . . . . 6</SPAN>
+&#8866; &#946;&#8242;[3, 3]</TD></TR>
+<TR ALIGN=LEFT><TD>61</TD><TD><A HREF="#9">9</A></TD><TD><A
+HREF="ax-beta_prime_name.html"
+TITLE="Rule beta_prime_name of the paper.">ax-beta_prime_name</A>&nbsp;<SPAN
+CLASS=r STYLE="color:#009154">117</SPAN></TD><TD><A NAME="61"></A>
+<SPAN CLASS=i>. . . . . . . 8</SPAN>
+&#8866; &#946;&#8242;[0, 0]</TD></TR>
+<TR ALIGN=LEFT><TD>62</TD><TD><A HREF="#58">58</A>, <A HREF="#59">59</A>, <A
+HREF="#61">61</A></TD><TD><A HREF="ax-beta_prime_app_family.html"
+TITLE="Rule beta_prime_app_family of the paper.">ax-beta_prime_app_family</A>&nbsp;<SPAN
+CLASS=r STYLE="color:#00915C">119</SPAN></TD><TD><A NAME="62"></A>
+<SPAN CLASS=i>. . . . . . 7</SPAN>
+&#8866; &#946;&#8242;[&#183;[2, 0], &#183;[2, 0]]</TD></TR>
+<TR ALIGN=LEFT><TD>63</TD><TD><A HREF="#58">58</A>, <A HREF="#59">59</A>, <A
+HREF="#62">62</A></TD><TD><A HREF="ax-beta_prime_app_family.html"
+TITLE="Rule beta_prime_app_family of the paper.">ax-beta_prime_app_family</A>&nbsp;<SPAN
+CLASS=r STYLE="color:#00915C">119</SPAN></TD><TD><A NAME="63"></A>
+<SPAN CLASS=i>. . . . . 6</SPAN>
+&#8866; &#946;&#8242;[&#183;[2, &#183;[2, 0]], &#183;[2,
+&#183;[2, 0]]]</TD></TR>
+<TR ALIGN=LEFT><TD>64</TD><TD><A HREF="#60">60</A>, <A
+HREF="#63">63</A></TD><TD><A HREF="ax-beta_prime_lam.html"
+TITLE="Rule beta_prime_lam of the paper.">ax-beta_prime_lam</A>&nbsp;<SPAN
+CLASS=r STYLE="color:#00905F">120</SPAN></TD><TD><A NAME="64"></A>
+<SPAN CLASS=i>. . . . 5</SPAN>
+&#8866; &#946;&#8242;[&#955;[3, &#183;[2, &#183;[2, 0]]],
+&#955;[3, &#183;[2, &#183;[2, 0]]]]</TD></TR>
+<TR ALIGN=LEFT><TD>65</TD><TD><A HREF="#15">15</A></TD><TD><A
+HREF="ax-sub_geq.html"
+TITLE="Rule sub_geq of the paper.">ax-sub_geq</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#2C9100">90</SPAN></TD><TD><A NAME="65"></A>
+<SPAN CLASS=i>. . . . . 6</SPAN>
+&#8866; sub[0, 0, 2, 1]</TD></TR>
+<TR ALIGN=LEFT><TD>66</TD><TD><A HREF="#9">9</A></TD><TD><A
+HREF="ax-add_zero.html"
+TITLE="Rule add_zero of the paper.">ax-add_zero</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#967B00">53</SPAN></TD><TD><A NAME="66"></A>
+<SPAN CLASS=i>. . . . . . . . 9</SPAN>
+&#8866; +[0, 0, 0]</TD></TR>
+<TR ALIGN=LEFT><TD>67</TD><TD><A HREF="#9">9</A>, <A HREF="#45">45</A>, <A
+HREF="#66">66</A></TD><TD><A HREF="ax-shift_geq.html"
+TITLE="Rule shift_geq of the paper.">ax-shift_geq</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#4D8E00">80</SPAN></TD><TD><A NAME="67"></A>
+<SPAN CLASS=i>. . . . . . . 8</SPAN>
+&#8866; &#8593;[0, 0, 0, 0]</TD></TR>
+<TR ALIGN=LEFT><TD>68</TD><TD><A HREF="#43">43</A>, <A
+HREF="#67">67</A></TD><TD><A HREF="ax-sub_eq.html"
+TITLE="Rule sub_eq of the paper.">ax-sub_eq</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#309100">89</SPAN></TD><TD><A NAME="68"></A>
+<SPAN CLASS=i>. . . . . . 7</SPAN>
+&#8866; sub[0, 0, 0, 0]</TD></TR>
+<TR ALIGN=LEFT><TD>69</TD><TD><A HREF="#65">65</A>, <A
+HREF="#68">68</A></TD><TD><A HREF="ax-sub_app.html"
+TITLE="Rule sub_app of the paper.">ax-sub_app</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#259200">92</SPAN></TD><TD><A NAME="69"></A>
+<SPAN CLASS=i>. . . . . 6</SPAN>
+&#8866; sub[0, 0, &#183;[2, 0], &#183;[1, 0]]</TD></TR>
+<TR ALIGN=LEFT><TD>70</TD><TD><A HREF="#65">65</A>, <A
+HREF="#69">69</A></TD><TD><A HREF="ax-sub_app.html"
+TITLE="Rule sub_app of the paper.">ax-sub_app</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#259200">92</SPAN></TD><TD><A NAME="70"></A>
+<SPAN CLASS=i>. . . . 5</SPAN>
+&#8866; sub[0, 0, &#183;[2, &#183;[2, 0]], &#183;[1,
+&#183;[1, 0]]]</TD></TR>
+<TR ALIGN=LEFT><TD>71</TD><TD><A HREF="#10">10</A></TD><TD><A
+HREF="ax-beta_prime_name.html"
+TITLE="Rule beta_prime_name of the paper.">ax-beta_prime_name</A>&nbsp;<SPAN
+CLASS=r STYLE="color:#009154">117</SPAN></TD><TD><A NAME="71"></A>
+<SPAN CLASS=i>. . . . . 6</SPAN>
+&#8866; &#946;&#8242;[1, 1]</TD></TR>
+<TR ALIGN=LEFT><TD>72</TD><TD><A HREF="#10">10</A></TD><TD><A
+HREF="ax-family_name.html"
+TITLE="Rule family_name of the paper.">ax-family_name</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#5C8B00">75</SPAN></TD><TD><A NAME="72"></A>
+<SPAN CLASS=i>. . . . . 6</SPAN>
+&#8866; family[1]</TD></TR>
+<TR ALIGN=LEFT><TD>73</TD><TD><A HREF="#71">71</A>, <A HREF="#72">72</A>, <A
+HREF="#61">61</A></TD><TD><A HREF="ax-beta_prime_app_family.html"
+TITLE="Rule beta_prime_app_family of the paper.">ax-beta_prime_app_family</A>&nbsp;<SPAN
+CLASS=r STYLE="color:#00915C">119</SPAN></TD><TD><A NAME="73"></A>
+<SPAN CLASS=i>. . . . . 6</SPAN>
+&#8866; &#946;&#8242;[&#183;[1, 0], &#183;[1, 0]]</TD></TR>
+<TR ALIGN=LEFT><TD>74</TD><TD><A HREF="#71">71</A>, <A HREF="#72">72</A>, <A
+HREF="#73">73</A></TD><TD><A HREF="ax-beta_prime_app_family.html"
+TITLE="Rule beta_prime_app_family of the paper.">ax-beta_prime_app_family</A>&nbsp;<SPAN
+CLASS=r STYLE="color:#00915C">119</SPAN></TD><TD><A NAME="74"></A>
+<SPAN CLASS=i>. . . . 5</SPAN>
+&#8866; &#946;&#8242;[&#183;[1, &#183;[1, 0]], &#183;[1, &#183;[1,
+0]]]</TD></TR>
+<TR ALIGN=LEFT><TD>75</TD><TD><A HREF="#64">64</A>, <A HREF="#61">61</A>, <A
+HREF="#70">70</A>, <A HREF="#74">74</A></TD><TD><A
+HREF="ax-beta_prime_app_lam.html"
+TITLE="Rule beta_prime_app_lam of the paper.">ax-beta_prime_app_lam</A>&nbsp;<SPAN
+CLASS=r STYLE="color:#009158">118</SPAN></TD><TD><A NAME="75"></A>
+<SPAN CLASS=i>. . . 4</SPAN>
+&#8866; &#946;&#8242;[&#183;[&#955;[3, &#183;[2, &#183;[2,
+0]]], 0], &#183;[1, &#183;[1, 0]]]</TD></TR>
+<TR ALIGN=LEFT><TD>76</TD><TD><A HREF="#58">58</A>, <A HREF="#59">59</A>, <A
+HREF="#75">75</A></TD><TD><A HREF="ax-beta_prime_app_family.html"
+TITLE="Rule beta_prime_app_family of the paper.">ax-beta_prime_app_family</A>&nbsp;<SPAN
+CLASS=r STYLE="color:#00915C">119</SPAN></TD><TD><A NAME="76"></A>
+<SPAN CLASS=i>. . 3</SPAN>
+&#8866; &#946;&#8242;[&#183;[2, &#183;[&#955;[3, &#183;[2,
+&#183;[2, 0]]], 0]], &#183;[2, &#183;[1, &#183;[1,
+0]]]]</TD></TR>
+<TR ALIGN=LEFT><TD>77</TD><TD><A HREF="#58">58</A>, <A
+HREF="#76">76</A></TD><TD><A HREF="ax-beta_prime_pi.html"
+TITLE="Rule beta_prime_pi of the paper.">ax-beta_prime_pi</A>&nbsp;<SPAN
+CLASS=r STYLE="color:#00906B">123</SPAN></TD><TD><A NAME="77"></A>
+<SPAN CLASS=i>. 2</SPAN>
+&#8866; &#946;&#8242;[&#928;[2, &#183;[2, &#183;[&#955;[3,
+&#183;[2, &#183;[2, 0]]], 0]]], &#928;[2, &#183;[2,
+&#183;[1, &#183;[1, 0]]]]]</TD></TR>
+<TR ALIGN=LEFT><TD>78</TD><TD><A HREF="#40">40</A>, <A HREF="#57">57</A>, <A
+HREF="#77">77</A></TD><TD><A HREF="ax-subst.html"
+TITLE="Rule subst of the paper.">ax-subst</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#008E7F">128</SPAN></TD><TD><A NAME="78"></A>
+<SPAN CLASS=i>1</SPAN>
+&#8866; subst[;[&#928;[1, 2], ;[&#8658;[0, &#8727;], ;[&#8727;,
+&#8709;]]], &#955;[2, &#183;[1, &#183;[1, 0]]], &#928;[3,
+&#183;[3, &#183;[1, 0]]], &#928;[2, &#183;[2,
+&#183;[1, &#183;[1, 0]]]]]</TD></TR>
+</TABLE></CENTER>
+<CENTER><TABLE CELLSPACING=5><TR><TD ALIGN=LEFT><FONT SIZE=-1><B>Colors of
+variables:</B> &nbsp; &nbsp;<span
+style="font-style: italic">variable</span></FONT></TD></TR>
+<TR><TD ALIGN=LEFT><FONT SIZE=-1><B>This proof depends on syntax axioms:</B> 
+&nbsp;&#8608;<A HREF="s.aarr.2.html">s.aarr.2</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#FB0000">1</SPAN> &nbsp;&#183;<A
+HREF="s.app.2.html">s.app.2</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#F90400">4</SPAN> &nbsp;;<A
+HREF="s.cons.2.html">s.cons.2</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#F21D00">14</SPAN> &nbsp;&#8709;<A
+HREF="s.empty.0.html">s.empty.0</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#F02400">16</SPAN> &nbsp;&#8658;<A
+HREF="s.karr.2.html">s.karr.2</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#E04200">25</SPAN> &nbsp;&#955;<A
+HREF="s.lam.2.html">s.lam.2</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#DC4800">27</SPAN> &nbsp;&#969;<A
+HREF="s.omega.0.html">s.omega.0</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#C75B00">36</SPAN> &nbsp;&#928;<A
+HREF="s.pi.2.html">s.pi.2</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#C45D00">37</SPAN> &nbsp;&#8727;<A
+HREF="s.star.0.html">s.star.0</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#B86600">41</SPAN> &nbsp;s<A
+HREF="s.succ.1.html">s.succ.1</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#B06D00">44</SPAN> &nbsp;0<A
+HREF="s.zero.0.html">s.zero.0</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#9F7700">50</SPAN></FONT></TD></TR>
+<TR><TD ALIGN=LEFT><FONT SIZE=-1><B>This proof depends on axioms:</B> &nbsp;<A
+HREF="ax-name_zero.html">ax-name_zero</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#9C7800">51</SPAN> &nbsp;<A
+HREF="ax-name_succ.html">ax-name_succ</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#997A00">52</SPAN> &nbsp;<A
+HREF="ax-add_zero.html">ax-add_zero</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#967B00">53</SPAN> &nbsp;<A
+HREF="ax-add_succ.html">ax-add_succ</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#927C00">54</SPAN> &nbsp;<A
+HREF="ax-geq_zero.html">ax-geq_zero</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#8F7D00">55</SPAN> &nbsp;<A
+HREF="ax-geq_succ.html">ax-geq_succ</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#8C7E00">56</SPAN> &nbsp;<A
+HREF="ax-lt_zero.html">ax-lt_zero</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#897F00">57</SPAN> &nbsp;<A
+HREF="ax-eq_name_zero.html">ax-eq_name_zero</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#828100">59</SPAN> &nbsp;<A
+HREF="ax-eq_name_succ.html">ax-eq_name_succ</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#7F8200">60</SPAN> &nbsp;<A
+HREF="ax-kind_star.html">ax-kind_star</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#678900">71</SPAN> &nbsp;<A
+HREF="ax-family_name.html">ax-family_name</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#5C8B00">75</SPAN> &nbsp;<A
+HREF="ax-shift_geq.html">ax-shift_geq</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#4D8E00">80</SPAN> &nbsp;<A
+HREF="ax-shift_lt.html">ax-shift_lt</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#4A8E00">81</SPAN> &nbsp;<A
+HREF="ax-shift_app.html">ax-shift_app</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#478E00">82</SPAN> &nbsp;<A
+HREF="ax-shift_lam.html">ax-shift_lam</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#448F00">83</SPAN> &nbsp;<A
+HREF="ax-shift_pi.html">ax-shift_pi</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#3D8F00">85</SPAN> &nbsp;<A
+HREF="ax-shift_star.html">ax-shift_star</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#379000">87</SPAN> &nbsp;<A
+HREF="ax-sub_eq.html">ax-sub_eq</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#309100">89</SPAN> &nbsp;<A
+HREF="ax-sub_geq.html">ax-sub_geq</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#2C9100">90</SPAN> &nbsp;<A
+HREF="ax-sub_lt.html">ax-sub_lt</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#299100">91</SPAN> &nbsp;<A
+HREF="ax-sub_app.html">ax-sub_app</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#259200">92</SPAN> &nbsp;<A
+HREF="ax-sub_pi.html">ax-sub_pi</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#1A9302">95</SPAN> &nbsp;<A
+HREF="ax-index_zero.html">ax-index_zero</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#059311">101</SPAN> &nbsp;<A
+HREF="ax-index_succ.html">ax-index_succ</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#029314">102</SPAN> &nbsp;<A
+HREF="ax-at_index.html">ax-at_index</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#009317">103</SPAN> &nbsp;<A
+HREF="ax-erase_name.html">ax-erase_name</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#009225">106</SPAN> &nbsp;<A
+HREF="ax-erase_pi.html">ax-erase_pi</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#00922F">108</SPAN> &nbsp;<A
+HREF="ax-ar_name.html">ax-ar_name</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#009138">110</SPAN> &nbsp;<A
+HREF="ax-ar_app.html">ax-ar_app</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#00913C">111</SPAN> &nbsp;<A
+HREF="ax-ar_lam.html">ax-ar_lam</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#009140">112</SPAN> &nbsp;<A
+HREF="ax-far_name.html">ax-far_name</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#009144">113</SPAN> &nbsp;<A
+HREF="ax-tar_family.html">ax-tar_family</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#00914C">115</SPAN> &nbsp;<A
+HREF="ax-beta_prime_name.html">ax-beta_prime_name</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#009154">117</SPAN> &nbsp;<A
+HREF="ax-beta_prime_app_lam.html">ax-beta_prime_app_lam</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#009158">118</SPAN> &nbsp;<A
+HREF="ax-beta_prime_app_family.html">ax-beta_prime_app_family</A>&nbsp;<SPAN
+CLASS=r STYLE="color:#00915C">119</SPAN> &nbsp;<A
+HREF="ax-beta_prime_lam.html">ax-beta_prime_lam</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#00905F">120</SPAN> &nbsp;<A
+HREF="ax-beta_prime_pi.html">ax-beta_prime_pi</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#00906B">123</SPAN> &nbsp;<A
+HREF="ax-subst.html">ax-subst</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#008E7F">128</SPAN></FONT></TD></TR>
+<TR><TD ALIGN=LEFT><FONT SIZE=-1><B>This theorem is used by:</B>
+(None)</FONT></TD></TR>
+</TABLE></CENTER>
+<TABLE BORDER=0 WIDTH="100%">
+<TR><TD WIDTH="25%">&nbsp;</TD>
+<TD ALIGN=CENTER VALIGN=BOTTOM>
+<FONT SIZE=-2 FACE=sans-serif>
+Copyright terms:
+<A HREF="index.html">Public domain</A>
+</FONT></TD><TD ALIGN=RIGHT VALIGN=BOTTOM WIDTH="25%">
+<FONT SIZE=-2 FACE=sans-serif>
+<A HREF="http://validator.w3.org/check?uri=referer">
+W3C validator</A>
+</FONT></TD></TR></TABLE>
+</BODY></HTML>

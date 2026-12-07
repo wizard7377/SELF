@@ -1,9 +1,9 @@
 // TODO: Add more theorems (even if proofs by induction) to this about the properties of the various judgements
 
 #import "../code/macros.typ": *
-= Axioms
+= Axioms <sec:axioms>
 
-All the most basic forms of the metalogic define what it means to be a member of a certain class.
+The most basic judgements of SELF each define membership in a syntactic class.
 
 #include "axioms/names.typ"
 #include "axioms/syntax.typ"

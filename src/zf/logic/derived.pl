@@ -58,7 +58,7 @@ lemma('any-elim',
       (Q : o) in (F : (i => o)) in
       (Hp : ok(any((Y : i) ? F @ Y))) in (Hf : ((X : i) => (F @ X ⊢ ok(Q)))) in
           apply(all(G), Q,
-                apply(any((Y : i) ? F @ Y), all(G) ⇒ Q, 'ok/alle'(Q, (Y : i) ? F @ Y), Hp),
+                apply(any((Y : i) ? F @ Y), all(G) ⇒ Q, 'ok/any2'(Q, (Y : i) ? F @ Y), Hp),
                 'intro*'(G, X, intro(F @ X, Q, H, Hf @ X @ H)))
       :? ok(Q)) :-
     G = ((X : i) ? F @ X ⇒ Q).
