@@ -8,7 +8,7 @@ Decidable proof checking is consistent with Gödel's incompleteness theorems @go
 We only claim that a given proof can be _checked_.
 Whether a type is inhabited at all is a different question, and it is not one we claim to decide (@rem:inhabit).
 
-Each result below is also proved in a formalization of SELF in the Rocq prover @rocq, distributed with this paper.
+Except where noted, each result below is also proved in a formalization of SELF in the Rocq prover @rocq (@sec:code).
 The proofs here follow the structure of that formalization.
 The formalization's typing rules carry three side conditions that the rules of @sec:typing state more loosely: $<:_Lambda$ and $isIn_tname$ require a simple kind rather than any kind, $<:_"family"$ requires a family whose arguments have monotype and simple-kind annotations, and $:>_tname$ requires a type built from families, $Pi$ and $forall$ in which the arguments of every family have monotype and simple-kind annotations, every $Pi$ has a monotype domain and every $forall$ binds a simple kind.
 Where the difference matters, the statements below carry it as a hypothesis.

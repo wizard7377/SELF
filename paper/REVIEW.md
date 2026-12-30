@@ -25,14 +25,16 @@ The pass covered:
 
 ### 1.1 Before publishing
 
-- **The ZF suite has not been rerun in full.** `zfc.typ`'s Status section says every lemma checks, which the author asked for ahead of a full rerun.
-  - **The cause of the failures is fixed.** `zf_derived`'s `any-elim`, in `src/zf/logic/derived.pl`, applied `ok/alle` (∀-elimination) where `ok/any2` (∃-elimination) was meant. Before the fix, 126 of 265 lemmas failed.
-  - **Confirmed since.** A run on 2026-12-01 passed 267 lemmas with 0 failures before it was stopped for memory. It covered every module up to `zf_ordinals`, including `zf_cardinality`, which the Cantor check reran on its own (§4).
-  - **Not yet reached:** the last 5 lemmas of `zf_ordinals` and all of `zf_omegaorder`. Run this from `src/`, and qualify the Status section if anything fails:
-
-    ```bash
-    swipl -Dassert_proofs=true -g "run_tests([zf_ordinals, zf_omegaorder])" -t halt zf.pl
-    ```
+- **Decisions for the arXiv submission** (2026-12-28). The LaTeX is in `latex/`: upload `self.tex` and `self.bib`, and choose XeLaTeX.
+  - *Code Availability* (`conclusion.typ`) links two GitHub repositories, SELF and `selfish`. Both are public but behind the local copies (checked 2026-12-29), so **push both before submitting**:
+    - SELF: the public `master` is `7f22c2b`, which has no Rocq or ZF sources, only an early `paper/`, and not the Maude commit the paper links.
+    - `selfish`: the public `master` is `172639a`, which lacks `hott.self`, the type-theory example `conclusion.typ` describes.
+  - Maude is cited at commit `a61e409`, because `d71a924` removed all but `maude/syntax.maude`. In that version no `Bool` row is false, but the last search in `test/search.maude` had not finished after 100 s. The two later versions, `f5e4d1a` and `cc506b0`, each have 17 false rows.
+  - `../LICENSE` is BSD-3-Clause, matching `selfish`; the author confirmed it on 2026-12-30.
+- **Every ZF lemma has now been checked**, as `zfc.typ`'s Status section says, though not in one run.
+  - A run on 2026-12-01 passed 267 lemmas with 0 failures before it was stopped for memory.
+  - On 2026-12-28 the 15 it had not reached passed: the last 5 of `zf_ordinals` and the 10 of `zf_omegaorder`. Each was checked in its own process, with the lemmas before it declared by type, as `assert_proofs` does. A control, `ord-trans`'s proof offered for `ord-lin`'s type, was rejected.
+  - `run_tests([zf_ordinals, zf_omegaorder])` rechecks every earlier module first, and used 12.8 GB before it was stopped.
 - **Check the edits to the sections you added after the pass** (§3, *Sections added after the pass*). Two of them go beyond copy-editing:
   - `discuss.typ`'s *Future Work* stopped mid-sentence ("Firstly, we need to formalize an"). The three items now there are a guess, drawn from what the paper leaves open; replace them with what you meant.
   - The consistency lemma is proved on paper only. The formalization proves the weaker `yes_empty`: the one term `Λ[∗] 0` is not a proof of `∀[∗] 0`.
@@ -50,19 +52,7 @@ The pass covered:
 
 ### 1.4 Not yet answered
 
-- **Goals overclaim "provably terminating".** Only `thm:dec` meets it, and only for simply annotated terms, while proof search cannot terminate in general (`rem:inhabit`). A suggested wording is "decidable proof checking (for simply annotated terms)". The new *Conclusion* states the qualified version, so the intro's list is now the only overclaim.
-- **Which artifact backs which claim.** Four artifacts back results:
-  - the Maude implementation, which the intro calls the current one, though `maude/` now holds only `syntax.maude` in the working tree;
-  - the SWI-Prolog elaborator, for ZF;
-  - the Prolog transcription, for Cantor;
-  - Rocq, for @sec:dec.
-
-  One paragraph mapping each to its claims would help.
-- **Structure.** *Usage of SELF* (close, δ, object induction, naming) proves no theorems but sits under *Results*. It could be a section of its own before *Results*.
-- **β with a context (`β_ar`, `β_tar`) has no use.** Typing uses `subst`, and δ-unfolding uses `β'`. Either give it a use or drop it.
-- **`Onto` in the Cantor section** is the source's name for a formula, not the δ-definition `Onto` of @tab:zf-defs. The text now says so. Renaming it means regenerating `cantor.typ`.
-- **Remarks are unnumbered**, so `@rem:inhabit` is cited by its title. Numbering remarks in `style.typ` would give numeric references.
-- **A shared λ macro.** `tlam` renders a capital Λ (kind abstraction), and `zfc.typ` defines a local `lam` for a term-level λ.
+- **β with a context (`β_ar`, `β_tar`) has no use.** Typing uses `subst`, and δ-unfolding and the termination proof use `β'`. Either give it a use or drop it.
 
 ---
 
@@ -104,6 +94,15 @@ The pass covered:
 - **ω for λf.ff** (Barendregt), with ωω glossed as Ω, in `intro.typ` and `arities.typ`. Since ω is also the base arity, `arities.typ` says at its first use that the two are unrelated. Δ is the alternative if that reads badly.
 - **Η is written out as *close* in prose**, as β is "function application": "closing X over Γ gives Y". The symbol and the rule names `Η_expr` and `Η_type` remain.
 - **"Sequent calculus"** no longer describes SELF's own rules; they are a "system of inference rules" or a "deductive system". It is kept only for Gentzen's LK in the intro.
+
+### 2.4 Answers to the former §1.4
+
+- **"Provably terminating" (Goals).** Scoped: "provably terminating in proof checking: whether a simply annotated term proves a given type is decidable, although whether a type has any proof is not".
+- **Which artifact backs which claim.** Not added, by the author's decision. The intro and Pre-Logic name the three implementations, `selfish` as the most recent, and no longer call Maude the current one.
+- **Structure.** *Usage of SELF* stays under *Results*, as intended.
+- **`Onto` in the Cantor section** is now `Surj`. The rename is of the local variable in `src/zf/theorems/cardinality.pl`'s `cantor_raw` and `cantor`, and of `cantor_walk.pl`'s list of formula-valued names. Rerunning `cantor_walk.pl` gave a byte-identical `cantor_core.pl` and a `cantor_labels.jsonl` identical up to the rename, so `cantor_check.pl` and `cantor_types.pl` were not rerun. `cantor.py` regenerated `cantor.typ`, which differs from the old one only by the rename and the dropped local `lam`. The δ-definition `Onto` of @tab:zf-defs keeps its name.
+- **Remarks are numbered.** `macros.typ` redefines `remark` without the preset's `number: none`, so remarks share the theorems' counter and `@rem:inhabit` reads "Remark 4.25".
+- **A shared λ macro.** `macros.typ` defines `lam(..X, T)` beside `tfun` and `tlam`. The local copies in `zfc.typ` and in `cantor.py`'s output are gone.
 
 ---
 
@@ -400,9 +399,9 @@ The pass covered:
    - changing one symbol of `zf-sub-antisym`'s statement breaks it, and only it;
    - changing the conclusion of `ax-add_succ` breaks the trees.
 
-   `mm_html` writes `html/`, 18 MB in all:
-   - one page per statement, with its symbols in the paper's prefix notation and each chain s[s[0]] printed as the numeral 2, the pages only: `self.mm`, which Metamath checks, still spells it out;
+   `mm_html` writes `html/`, 16 MB in all:
+   - one page per statement. Each statement is printed in the conventional notation of the note in `axioms/shifting.typ`, with s[s[0]] as the numeral 2 and s[s[N]] as N + 2. `self.mm`, which Metamath checks, keeps the prefix form. Metamath prints each token as itself; `export.pro` parses the result and prints it again. Η, which the paper writes only in prefix form, is printed Η^{Γ}_expr X = Y. Every expression is typeset with MathJax 4.0.0 from jsDelivr: those near the viewport first, then the rest of the page in chunks while the browser is idle. MathJax breaks long ones across lines; its accessibility enrichment is off, since it makes typesetting about 15 times slower, and screen readers get hidden MathML instead. Offline, the TeX shows as text;
    - Metamath's theorem list;
    - `index.html`, which lists the ZF lemmas, the trees, the claims and the rules, and links to `main.pdf` and `self.mm`. It is written twice: in `html/`, where the pages link back to it, and as `paper/index.html`, with its links into `src/metamath/html/`. All 186 links of each resolve.
 
-   It points Metamath's own header links, which assume a mirror of the Metamath site, at `index.html`. The largest page, `zf-sub-antisym.html`, is 4.1 MB.
+   It points Metamath's own header links, which assume a mirror of the Metamath site, at `index.html`. The largest page, `zf-sub-antisym.html`, is 3.3 MB.

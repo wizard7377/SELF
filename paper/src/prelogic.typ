@@ -25,8 +25,8 @@ Formally, we describe the metasyntax as follows:
   That is, a $formcls$ consists of an $atomcls$ followed by a (possibly empty) list of structures in brackets.
   Although the grammar has no separate case for atomic names, we write the structure $a[]$ as $a$ for brevity.#footnote[SWI-Prolog distinguishes between compounds of arity zero and atoms. We do not.]
 
-  This syntax is modelled on that of Prolog.
-  SELF has been implemented both in SWI-Prolog @wielemaker:2011:tplp and, currently, in Maude @Clavel2015.
+  This syntax is modeled on that of Prolog.
+  SELF has been implemented in SWI-Prolog @wielemaker:2011:tplp, in Maude @Clavel2015 and in Haskell (@sec:selfish).
   Its rules have also been transcribed into Metamath @megill2019metamath, one axiom per rule, and Metamath's verifier checks the derivations this paper gives against them.
 ]
 
@@ -78,7 +78,7 @@ These two restrictions might appear to exclude even basic type theory (in which 
 ]
 
 Rules containing variables are therefore not single axioms but axiom schemata.
-For instance, the instance of the rule $+_0$, $tname[A] / (+[A, 0, A])$, with $A := s[0]$ is $tname[s[0]] / (+[s[0], 0, s[0]])$.
+For instance, the instance of the rule $+_0$, $(tname[A]) / (+[A, 0, A])$, with $A := s[0]$ is $(tname[s[0]]) / (+[s[0], 0, s[0]])$.
 
 Rules with no premises are permitted, and indeed necessary for anything to be derivable: these are the ground truths of the system.
 
@@ -132,6 +132,8 @@ It remains to state how the rules of SELF act on this judgement:
 #axiom(<ax:rule>)[Rule application][
   If $Gamma slash Delta$ is a rule, then $Gamma' |- Delta$ whenever $Gamma' |- Gamma$.
 ]
+
+/*
 #import "@preview/commute:0.3.0": commutative-diagram, node, arr
 #figure([
 #commutative-diagram(
@@ -177,6 +179,7 @@ It remains to state how the rules of SELF act on this judgement:
   ]
 )
 
+*/
 
 One judgement must be defined by its own rule: the conjunction $Delta , Delta'$ of two judgements, which corresponds to the additive conjunction & ("with") of linear logic @girard1987linear.
 
@@ -278,7 +281,7 @@ In this form the schematic derivation above is
 === Adequacy of the Clause Encoding
 
 #theorem(<thm:adequacy>)[Adequacy of the clause encoding][
-  Encode each rule $(jcls_1, ..., jcls_n) / jcls_0$ of SELF as the definite (Horn @horn1951) clause $jcls_0 #raw(":-") jcls_1, ..., jcls_n$, and each rule $epsilon / jcls_0$ with no premises as the fact $jcls_0 #raw(":- true")$.
+  Encode each rule $(jcls_1, ..., jcls_n) / jcls_0$ of SELF as the definite (Horn @horn1951) clause $jcls_0 mono(":-") jcls_1, ..., jcls_n$, and each rule $epsilon / jcls_0$ with no premises as the fact $jcls_0 mono(":- true")$.
   The resulting program uses only clauses at the top level, the conjunction `,` (in particular, no cut, negation or if-then-else), `true` for $epsilon$, and several clauses for the same predicate.
   For every ground judgement $jcls$, $epsilon |- jcls$ holds exactly when $jcls$ belongs to the least Herbrand model of this program, that is, exactly when the goal $jcls$ has an SLD refutation from it @vanemden1976.
 ]
@@ -331,5 +334,3 @@ We use this principle in two forms throughout.
 
 Since a derivation is itself a finite structure, the second is a special case of the first, applied to derivations rather than to the judgements they derive.
 When neither the structure nor the derivation shrinks, we instead measure the argument by a natural number, as described in @sec:metrics.
-
-== The Metalogic as a Category

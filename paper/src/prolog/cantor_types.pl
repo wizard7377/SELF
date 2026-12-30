@@ -6,7 +6,7 @@
 %     -t halt zf.pl
 %
 % cantor.py prints each bar from the walk's surface terms, where a formula is
-% the source's own and a name such as Onto or Fd stands for its value. Here
+% the source's own and a name such as Surj or Fd stands for its value. Here
 % each of those surface terms, closed over the bar's local hypotheses, is
 % elaborated again by src/'s elab and compared, as a core term, with the
 % judgement self.pro derived at the same position: its type, the types of its

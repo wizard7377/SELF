@@ -1,5 +1,4 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
-    "http://www.w3.org/TR/html4/loose.dtd">
+<!DOCTYPE html>
 <HTML LANG="EN-US">
 <HEAD>
 <META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
@@ -20,6 +19,8 @@ img { margin-bottom: -4px }
 img { margin-bottom: -4px }
 -->
 </STYLE>
+<SCRIPT DEFER SRC="tex.js"></SCRIPT>
+<SCRIPT DEFER SRC="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js"></SCRIPT>
 </HEAD>
 <BODY BGCOLOR="#FFFFFF">
 <TABLE BORDER=0 WIDTH="100%"><TR>
@@ -77,8 +78,7 @@ SUMMARY="Theorem List for SELF in Metamath">
  NAME="ax-index_zero"></A>
 Rule index<SUB><FONT SIZE="-1">zero</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; index[;[<i>S</i>,
- <i>&#915;</i>], 0, <i>S</i>]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \{S ;\, \Gamma \} \mathbin{@} 0  = S </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -87,10 +87,8 @@ Rule index<SUB><FONT SIZE="-1">zero</FONT></SUB> of the paper.
  NAME="ax-index_succ"></A>
 Rule index<SUB><FONT SIZE="-1">succ</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; index[<i>&#915;</i>, <i>N</i>,
- <i>S</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
- ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; index[;[<i>T</i>, <i>&#915;</i>],
- s[<i>N</i>], <i>S</i>]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \{\Gamma \} \mathbin{@} N  = S </SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \{T ;\, \Gamma \} \mathbin{@} (N  + 1) = S </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -98,12 +96,9 @@ Rule index<SUB><FONT SIZE="-1">succ</FONT></SUB> of the paper.
  STYLE="color:#009317">103</SPAN></TD><TD ALIGN=LEFT><A NAME="ax-at_index"></A>
 Rule at<SUB><FONT SIZE="-1">index</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; index[<i>&#915;</i>, <i>N</i>,
- <i>S</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
- ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; &#8593;[0, s[<i>N</i>], <i>S</i>,
- <i>Y</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
- ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; at[<i>&#915;</i>, <i>N</i>,
- <i>Y</i>]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \{\Gamma \} \mathbin{@} N  = S </SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash {\uparrow}^{N  + 1}_{0 }\, S  = Y </SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \{\Gamma \}_{N } = Y </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -112,7 +107,7 @@ Rule at<SUB><FONT SIZE="-1">index</FONT></SUB> of the paper.
  NAME="ax-arity_omega"></A>
 Rule arity<SUB><FONT SIZE="-1">omega</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; arity[&#969;]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \omega \ \mathrm{arity}</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -121,12 +116,10 @@ Rule arity<SUB><FONT SIZE="-1">omega</FONT></SUB> of the paper.
  NAME="ax-arity_aarr"></A>
 Rule arity<SUB><FONT SIZE="-1">aarr</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866;
- arity[<i>A</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19
- ALT='&amp;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866;
- arity[<i>B</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19
- ALT='=&gt;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; arity[&#8608;[<i>A</i>,
- <i>B</i>]]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash A \ \mathrm{arity}</SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash B \ \mathrm{arity}</SPAN>&nbsp;&nbsp;&nbsp;<IMG
+ SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash (A  \twoheadrightarrow B )\ \mathrm{arity}</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -135,10 +128,8 @@ Rule arity<SUB><FONT SIZE="-1">aarr</FONT></SUB> of the paper.
  NAME="ax-erase_name"></A>
 Rule erase<SUB><FONT SIZE="-1">name</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866;
- name[<i>N</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19
- ALT='=&gt;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; erase[<i>N</i>,
- &#969;]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash N \ \mathrm{name}</SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \lvert N \rvert = \omega </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -147,10 +138,8 @@ Rule erase<SUB><FONT SIZE="-1">name</FONT></SUB> of the paper.
  NAME="ax-erase_app"></A>
 Rule erase<SUB><FONT SIZE="-1">app</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; erase[<i>T</i>,
- <i>A</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
- ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; erase[&#183;[<i>T</i>, <i>U</i>],
- <i>A</i>]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \lvert T \rvert = A </SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \lvert T \, U \rvert = A </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -158,12 +147,10 @@ Rule erase<SUB><FONT SIZE="-1">app</FONT></SUB> of the paper.
  STYLE="color:#00922F">108</SPAN></TD><TD ALIGN=LEFT><A NAME="ax-erase_pi"></A>
 Rule erase<SUB><FONT SIZE="-1">pi</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; erase[<i>T</i>,
- <i>A</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
- ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; erase[<i>U</i>,
- <i>B</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
- ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; erase[&#928;[<i>T</i>, <i>U</i>],
- &#8608;[<i>A</i>, <i>B</i>]]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \lvert T \rvert = A </SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \lvert U \rvert = B </SPAN>&nbsp;&nbsp;&nbsp;<IMG
+ SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \lvert \Pi T .\, U \rvert = A  \twoheadrightarrow B </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -172,10 +159,8 @@ Rule erase<SUB><FONT SIZE="-1">pi</FONT></SUB> of the paper.
  NAME="ax-erase_all"></A>
 Rule erase<SUB><FONT SIZE="-1">all</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; erase[<i>T</i>,
- <i>A</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
- ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; erase[&#8704;[<i>K</i>, <i>T</i>],
- <i>A</i>]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \lvert T \rvert = A </SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \lvert \forall K .\, T \rvert = A </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -183,12 +168,10 @@ Rule erase<SUB><FONT SIZE="-1">all</FONT></SUB> of the paper.
  STYLE="color:#009138">110</SPAN></TD><TD ALIGN=LEFT><A NAME="ax-ar_name"></A>
 Rule ar<SUB><FONT SIZE="-1">name</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; at[<i>&#915;</i>, <i>N</i>,
- <i>T</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
- ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; erase[<i>T</i>,
- <i>A</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
- ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; ar[<i>&#915;</i>, <i>N</i>,
- <i>A</i>]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \{\Gamma \}_{N } = T </SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \lvert T \rvert = A </SPAN>&nbsp;&nbsp;&nbsp;<IMG
+ SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \{\Gamma \}\, N  \mathrel{::} A </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -196,12 +179,10 @@ Rule ar<SUB><FONT SIZE="-1">name</FONT></SUB> of the paper.
  STYLE="color:#00913C">111</SPAN></TD><TD ALIGN=LEFT><A NAME="ax-ar_app"></A>
 Rule ar<SUB><FONT SIZE="-1">app</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; ar[<i>&#915;</i>, <i>F</i>,
- &#8608;[<i>A</i>, <i>B</i>]]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12
- HEIGHT=19 ALT='&amp;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; ar[<i>&#915;</i>,
- <i>X</i>, <i>A</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19
- ALT='=&gt;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; ar[<i>&#915;</i>,
- &#183;[<i>F</i>, <i>X</i>], <i>B</i>]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \{\Gamma \}\, F  \mathrel{::} A  \twoheadrightarrow B </SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \{\Gamma \}\, X  \mathrel{::} A </SPAN>&nbsp;&nbsp;&nbsp;<IMG
+ SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \{\Gamma \}\, F \, X  \mathrel{::} B </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -209,14 +190,11 @@ Rule ar<SUB><FONT SIZE="-1">app</FONT></SUB> of the paper.
  STYLE="color:#009140">112</SPAN></TD><TD ALIGN=LEFT><A NAME="ax-ar_lam"></A>
 Rule ar<SUB><FONT SIZE="-1">lam</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; tar[<i>&#915;</i>,
- <i>T</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
- ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; erase[<i>T</i>,
- <i>A</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
- ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; ar[;[<i>T</i>, <i>&#915;</i>], <i>Y</i>,
- <i>B</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
- ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; ar[<i>&#915;</i>, &#955;[<i>T</i>,
- <i>Y</i>], &#8608;[<i>A</i>, <i>B</i>]]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \{\Gamma \}\, T \ \mathrm{valid}</SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \lvert T \rvert = A </SPAN>&nbsp;&nbsp;&nbsp;<IMG
+ SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \{T ;\, \Gamma \}\, Y  \mathrel{::} B </SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \{\Gamma \}\, (\lambda T .\, Y ) \mathrel{::} A  \twoheadrightarrow B </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -224,12 +202,10 @@ Rule ar<SUB><FONT SIZE="-1">lam</FONT></SUB> of the paper.
  STYLE="color:#009144">113</SPAN></TD><TD ALIGN=LEFT><A NAME="ax-far_name"></A>
 Rule far<SUB><FONT SIZE="-1">name</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; at[<i>&#915;</i>, <i>N</i>,
- <i>K</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
- ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; kind[<i>K</i>]&nbsp;&nbsp;&nbsp;<IMG
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \{\Gamma \}_{N } = K </SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash K \ \mathrm{kind}</SPAN>&nbsp;&nbsp;&nbsp;<IMG
  SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
- ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; far[<i>&#915;</i>, <i>N</i>,
- <i>C</i>]</TD></TR>
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \{\Gamma \}\, N  \mathrel{::_{\mathrm{fam}}} C </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -237,12 +213,10 @@ Rule far<SUB><FONT SIZE="-1">name</FONT></SUB> of the paper.
  STYLE="color:#009148">114</SPAN></TD><TD ALIGN=LEFT><A NAME="ax-far_app"></A>
 Rule far<SUB><FONT SIZE="-1">app</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; far[<i>&#915;</i>, <i>P</i>,
- &#8608;[<i>A</i>, <i>C</i>]]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12
- HEIGHT=19 ALT='&amp;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; ar[<i>&#915;</i>,
- <i>X</i>, <i>A</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19
- ALT='=&gt;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; far[<i>&#915;</i>,
- &#183;[<i>P</i>, <i>X</i>], <i>C</i>]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \{\Gamma \}\, P  \mathrel{::_{\mathrm{fam}}} A  \twoheadrightarrow C </SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \{\Gamma \}\, X  \mathrel{::} A </SPAN>&nbsp;&nbsp;&nbsp;<IMG
+ SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \{\Gamma \}\, P \, X  \mathrel{::_{\mathrm{fam}}} C </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -251,9 +225,8 @@ Rule far<SUB><FONT SIZE="-1">app</FONT></SUB> of the paper.
  NAME="ax-tar_family"></A>
 Rule tar<SUB><FONT SIZE="-1">family</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; far[<i>&#915;</i>, <i>P</i>,
- &#969;]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
- ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; tar[<i>&#915;</i>, <i>P</i>]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \{\Gamma \}\, P  \mathrel{::_{\mathrm{fam}}} \omega </SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \{\Gamma \}\, P \ \mathrm{valid}</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -261,14 +234,11 @@ Rule tar<SUB><FONT SIZE="-1">family</FONT></SUB> of the paper.
  STYLE="color:#009150">116</SPAN></TD><TD ALIGN=LEFT><A NAME="ax-tar_pi"></A>
 Rule tar<SUB><FONT SIZE="-1">pi</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; tar[<i>&#915;</i>,
- <i>T</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
- ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; erase[<i>T</i>,
- <i>A</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
- ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; tar[;[<i>T</i>, <i>&#915;</i>],
- <i>U</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
- ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; tar[<i>&#915;</i>, &#928;[<i>T</i>,
- <i>U</i>]]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \{\Gamma \}\, T \ \mathrm{valid}</SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \lvert T \rvert = A </SPAN>&nbsp;&nbsp;&nbsp;<IMG
+ SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \{T ;\, \Gamma \}\, U \ \mathrm{valid}</SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \{\Gamma \}\, (\Pi T .\, U )\ \mathrm{valid}</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -277,10 +247,8 @@ Rule tar<SUB><FONT SIZE="-1">pi</FONT></SUB> of the paper.
  NAME="ax-beta_prime_name"></A>
 Rule beta<SUB><FONT SIZE="-1">prime</FONT></SUB>_name of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866;
- name[<i>N</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19
- ALT='=&gt;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; &#946;&#8242;[<i>N</i>,
- <i>N</i>]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash N \ \mathrm{name}</SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash N  \Downarrow N </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -290,17 +258,13 @@ Rule beta<SUB><FONT SIZE="-1">prime</FONT></SUB>_name of the paper.
 Rule beta<SUB><FONT SIZE="-1">prime</FONT></SUB>_app<SUB><FONT
 SIZE="-1">lam</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; &#946;&#8242;[<i>F</i>,
- &#955;[<i>T</i>, <i>Y</i>]]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12
- HEIGHT=19 ALT='&amp;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866;
- &#946;&#8242;[<i>X</i>, <i>X&#8242;</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif'
- WIDTH=12 HEIGHT=19 ALT='&amp;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; sub[0,
- <i>X&#8242;</i>, <i>Y</i>, <i>Z&#8242;</i>]&nbsp;&nbsp;&nbsp;<IMG
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash F  \Downarrow \lambda T .\, Y </SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash X  \Downarrow X' </SPAN>&nbsp;&nbsp;&nbsp;<IMG
  SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
- ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; &#946;&#8242;[<i>Z&#8242;</i>,
- <i>Z</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
- ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; &#946;&#8242;[&#183;[<i>F</i>, <i>X</i>],
- <i>Z</i>]</TD></TR>
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash [X'  / 0 ]\, Y  = Z' </SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash Z'  \Downarrow Z </SPAN>&nbsp;&nbsp;&nbsp;<IMG
+ SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash F \, X  \Downarrow Z </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -310,14 +274,12 @@ SIZE="-1">lam</FONT></SUB> of the paper.
 Rule beta<SUB><FONT SIZE="-1">prime</FONT></SUB>_app<SUB><FONT
 SIZE="-1">family</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; &#946;&#8242;[<i>F</i>,
- <i>F&#8242;</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19
- ALT='&amp;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866;
- family[<i>F&#8242;</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19
- ALT='&amp;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; &#946;&#8242;[<i>X</i>,
- <i>X&#8242;</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19
- ALT='=&gt;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; &#946;&#8242;[&#183;[<i>F</i>,
- <i>X</i>], &#183;[<i>F&#8242;</i>, <i>X&#8242;</i>]]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash F  \Downarrow F' </SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash F' \ \mathrm{family}</SPAN>&nbsp;&nbsp;&nbsp;<IMG
+ SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash X  \Downarrow X' </SPAN>&nbsp;&nbsp;&nbsp;<IMG
+ SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash F \, X  \Downarrow F' \, X' </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -326,12 +288,10 @@ SIZE="-1">family</FONT></SUB> of the paper.
  NAME="ax-beta_prime_lam"></A>
 Rule beta<SUB><FONT SIZE="-1">prime</FONT></SUB>_lam of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; &#946;&#8242;[<i>T</i>,
- <i>T&#8242;</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19
- ALT='&amp;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; &#946;&#8242;[<i>Y</i>,
- <i>Y&#8242;</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19
- ALT='=&gt;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; &#946;&#8242;[&#955;[<i>T</i>,
- <i>Y</i>], &#955;[<i>T&#8242;</i>, <i>Y&#8242;</i>]]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash T  \Downarrow T' </SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash Y  \Downarrow Y' </SPAN>&nbsp;&nbsp;&nbsp;<IMG
+ SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash (\lambda T .\, Y ) \Downarrow \lambda T' .\, Y' </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -340,12 +300,10 @@ Rule beta<SUB><FONT SIZE="-1">prime</FONT></SUB>_lam of the paper.
  NAME="ax-beta_prime_tlam"></A>
 Rule beta<SUB><FONT SIZE="-1">prime</FONT></SUB>_tlam of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; &#946;&#8242;[<i>K</i>,
- <i>K&#8242;</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19
- ALT='&amp;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; &#946;&#8242;[<i>Y</i>,
- <i>Y&#8242;</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19
- ALT='=&gt;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; &#946;&#8242;[&#923;[<i>K</i>,
- <i>Y</i>], &#923;[<i>K&#8242;</i>, <i>Y&#8242;</i>]]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash K  \Downarrow K' </SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash Y  \Downarrow Y' </SPAN>&nbsp;&nbsp;&nbsp;<IMG
+ SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash (\Lambda K .\, Y ) \Downarrow \Lambda K' .\, Y' </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -354,8 +312,7 @@ Rule beta<SUB><FONT SIZE="-1">prime</FONT></SUB>_tlam of the paper.
  NAME="ax-beta_prime_star"></A>
 Rule beta<SUB><FONT SIZE="-1">prime</FONT></SUB>_star of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; &#946;&#8242;[&#8727;,
- &#8727;]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash {\ast}  \Downarrow {\ast} </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -364,12 +321,10 @@ Rule beta<SUB><FONT SIZE="-1">prime</FONT></SUB>_star of the paper.
  NAME="ax-beta_prime_pi"></A>
 Rule beta<SUB><FONT SIZE="-1">prime</FONT></SUB>_pi of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; &#946;&#8242;[<i>T</i>,
- <i>T&#8242;</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19
- ALT='&amp;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; &#946;&#8242;[<i>U</i>,
- <i>U&#8242;</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19
- ALT='=&gt;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; &#946;&#8242;[&#928;[<i>T</i>,
- <i>U</i>], &#928;[<i>T&#8242;</i>, <i>U&#8242;</i>]]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash T  \Downarrow T' </SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash U  \Downarrow U' </SPAN>&nbsp;&nbsp;&nbsp;<IMG
+ SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash (\Pi T .\, U ) \Downarrow \Pi T' .\, U' </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -378,13 +333,10 @@ Rule beta<SUB><FONT SIZE="-1">prime</FONT></SUB>_pi of the paper.
  NAME="ax-beta_prime_all"></A>
 Rule beta<SUB><FONT SIZE="-1">prime</FONT></SUB>_all of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; &#946;&#8242;[<i>K</i>,
- <i>K&#8242;</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19
- ALT='&amp;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; &#946;&#8242;[<i>T</i>,
- <i>T&#8242;</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19
- ALT='=&gt;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866;
- &#946;&#8242;[&#8704;[<i>K</i>, <i>T</i>], &#8704;[<i>K&#8242;</i>,
- <i>T&#8242;</i>]]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash K  \Downarrow K' </SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash T  \Downarrow T' </SPAN>&nbsp;&nbsp;&nbsp;<IMG
+ SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash (\forall K .\, T ) \Downarrow \forall K' .\, T' </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -393,13 +345,10 @@ Rule beta<SUB><FONT SIZE="-1">prime</FONT></SUB>_all of the paper.
  NAME="ax-beta_prime_karr"></A>
 Rule beta<SUB><FONT SIZE="-1">prime</FONT></SUB>_karr of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; &#946;&#8242;[<i>T</i>,
- <i>T&#8242;</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19
- ALT='&amp;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; &#946;&#8242;[<i>K</i>,
- <i>K&#8242;</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19
- ALT='=&gt;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866;
- &#946;&#8242;[&#8658;[<i>T</i>, <i>K</i>], &#8658;[<i>T&#8242;</i>,
- <i>K&#8242;</i>]]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash T  \Downarrow T' </SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash K  \Downarrow K' </SPAN>&nbsp;&nbsp;&nbsp;<IMG
+ SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash (T  \Rightarrow K ) \Downarrow T'  \Rightarrow K' </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -407,12 +356,10 @@ Rule beta<SUB><FONT SIZE="-1">prime</FONT></SUB>_karr of the paper.
  STYLE="color:#008F77">126</SPAN></TD><TD ALIGN=LEFT><A NAME="ax-beta_ar"></A>
 Rule beta<SUB><FONT SIZE="-1">ar</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; ar[<i>&#915;</i>, <i>X</i>,
- <i>A</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
- ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; &#946;&#8242;[<i>X</i>,
- <i>Y</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
- ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; &#946;[<i>&#915;</i>, <i>X</i>,
- <i>Y</i>]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \{\Gamma \}\, X  \mathrel{::} A </SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash X  \Downarrow Y </SPAN>&nbsp;&nbsp;&nbsp;<IMG
+ SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \{\Gamma \}\, X  \Downarrow Y </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -420,12 +367,10 @@ Rule beta<SUB><FONT SIZE="-1">ar</FONT></SUB> of the paper.
  STYLE="color:#008F7B">127</SPAN></TD><TD ALIGN=LEFT><A NAME="ax-beta_tar"></A>
 Rule beta<SUB><FONT SIZE="-1">tar</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; tar[<i>&#915;</i>,
- <i>T</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
- ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; &#946;&#8242;[<i>T</i>,
- <i>U</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
- ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; &#946;[<i>&#915;</i>, <i>T</i>,
- <i>U</i>]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \{\Gamma \}\, T \ \mathrm{valid}</SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash T  \Downarrow U </SPAN>&nbsp;&nbsp;&nbsp;<IMG
+ SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \{\Gamma \}\, T  \Downarrow U </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -433,14 +378,11 @@ Rule beta<SUB><FONT SIZE="-1">tar</FONT></SUB> of the paper.
  STYLE="color:#008E7F">128</SPAN></TD><TD ALIGN=LEFT><A NAME="ax-subst"></A>
 Rule subst of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; ar[<i>&#915;</i>, <i>X</i>,
- <i>A</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
- ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; sub[0, <i>X</i>, <i>U</i>,
- <i>Z</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
- ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; &#946;&#8242;[<i>Z</i>,
- <i>V</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
- ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; subst[<i>&#915;</i>, <i>X</i>, <i>U</i>,
- <i>V</i>]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \{\Gamma \}\, X  \mathrel{::} A </SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash [X  / 0 ]\, U  = Z </SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash Z  \Downarrow V </SPAN>&nbsp;&nbsp;&nbsp;<IMG
+ SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \{\Gamma \}\, [X  / 0]\, U  \rightsquigarrow V </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -449,12 +391,10 @@ Rule subst of the paper.
  NAME="ax-synth_name"></A>
 Rule synth<SUB><FONT SIZE="-1">name</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; at[<i>&#915;</i>, <i>N</i>,
- <i>T</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
- ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; type[<i>T</i>]&nbsp;&nbsp;&nbsp;<IMG
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \{\Gamma \}_{N } = T </SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash T \ \mathrm{type}</SPAN>&nbsp;&nbsp;&nbsp;<IMG
  SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
- ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; :&gt;[<i>&#915;</i>, <i>N</i>,
- <i>T</i>]</TD></TR>
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \{\Gamma \}\, N  \mathrel{\overset{\rightarrow}{:}} T </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -463,14 +403,10 @@ Rule synth<SUB><FONT SIZE="-1">name</FONT></SUB> of the paper.
  NAME="ax-synth_app"></A>
 Rule synth<SUB><FONT SIZE="-1">app</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; :&gt;[<i>&#915;</i>, <i>F</i>,
- &#928;[<i>T</i>, <i>U</i>]]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12
- HEIGHT=19 ALT='&amp;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; &lt;:[<i>&#915;</i>,
- <i>X</i>, <i>T</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19
- ALT='&amp;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; subst[<i>&#915;</i>, <i>X</i>,
- <i>U</i>, <i>V</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19
- ALT='=&gt;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; :&gt;[<i>&#915;</i>,
- &#183;[<i>F</i>, <i>X</i>], <i>V</i>]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \{\Gamma \}\, F  \mathrel{\overset{\rightarrow}{:}} \Pi T .\, U </SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \{\Gamma \}\, X  \mathrel{\overset{\leftarrow}{:}} T </SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \{\Gamma \}\, [X  / 0]\, U  \rightsquigarrow V </SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \{\Gamma \}\, F \, X  \mathrel{\overset{\rightarrow}{:}} V </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -479,12 +415,9 @@ Rule synth<SUB><FONT SIZE="-1">app</FONT></SUB> of the paper.
  NAME="ax-check_family"></A>
 Rule check<SUB><FONT SIZE="-1">family</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866;
- family[<i>T</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19
- ALT='&amp;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; :&gt;[<i>&#915;</i>, <i>X</i>,
- <i>T</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
- ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; &lt;:[<i>&#915;</i>, <i>X</i>,
- <i>T</i>]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash T \ \mathrm{family}</SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \{\Gamma \}\, X  \mathrel{\overset{\rightarrow}{:}} T </SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \{\Gamma \}\, X  \mathrel{\overset{\leftarrow}{:}} T </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -493,13 +426,9 @@ Rule check<SUB><FONT SIZE="-1">family</FONT></SUB> of the paper.
  NAME="ax-check_lam"></A>
 Rule check<SUB><FONT SIZE="-1">lam</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; &#8712;[<i>&#915;</i>,
- <i>T</i>, &#8727;]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19
- ALT='&amp;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; &lt;:[;[<i>T</i>,
- <i>&#915;</i>], <i>Y</i>, <i>U</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif'
- WIDTH=15 HEIGHT=19 ALT='=&gt;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866;
- &lt;:[<i>&#915;</i>, &#955;[<i>T</i>, <i>Y</i>], &#928;[<i>T</i>,
- <i>U</i>]]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \{\Gamma \}\, T  \in {\ast} </SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \{T ;\, \Gamma \}\, Y  \mathrel{\overset{\leftarrow}{:}} U </SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \{\Gamma \}\, (\lambda T .\, Y ) \mathrel{\overset{\leftarrow}{:}} \Pi T .\, U </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -508,13 +437,9 @@ Rule check<SUB><FONT SIZE="-1">lam</FONT></SUB> of the paper.
  NAME="ax-check_tlam"></A>
 Rule check<SUB><FONT SIZE="-1">tlam</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866;
- kind[<i>K</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19
- ALT='&amp;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; &lt;:[;[<i>K</i>,
- <i>&#915;</i>], <i>Y</i>, <i>U</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif'
- WIDTH=15 HEIGHT=19 ALT='=&gt;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866;
- &lt;:[<i>&#915;</i>, &#923;[<i>K</i>, <i>Y</i>], &#8704;[<i>K</i>,
- <i>U</i>]]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash K \ \mathrm{kind}</SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \{K ;\, \Gamma \}\, Y  \mathrel{\overset{\leftarrow}{:}} U </SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \{\Gamma \}\, (\Lambda K .\, Y ) \mathrel{\overset{\leftarrow}{:}} \forall K .\, U </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -523,12 +448,10 @@ Rule check<SUB><FONT SIZE="-1">tlam</FONT></SUB> of the paper.
  NAME="ax-memb_name"></A>
 Rule memb<SUB><FONT SIZE="-1">name</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; at[<i>&#915;</i>, <i>N</i>,
- <i>K</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
- ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; kind[<i>K</i>]&nbsp;&nbsp;&nbsp;<IMG
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \{\Gamma \}_{N } = K </SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash K \ \mathrm{kind}</SPAN>&nbsp;&nbsp;&nbsp;<IMG
  SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
- ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; &#8712;[<i>&#915;</i>, <i>N</i>,
- <i>K</i>]</TD></TR>
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \{\Gamma \}\, N  \in K </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -536,12 +459,9 @@ Rule memb<SUB><FONT SIZE="-1">name</FONT></SUB> of the paper.
  STYLE="color:#008C9D">135</SPAN></TD><TD ALIGN=LEFT><A NAME="ax-memb_app"></A>
 Rule memb<SUB><FONT SIZE="-1">app</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; &#8712;[<i>&#915;</i>,
- <i>P</i>, &#8658;[<i>T</i>, <i>K</i>]]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif'
- WIDTH=12 HEIGHT=19 ALT='&amp;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866;
- &lt;:[<i>&#915;</i>, <i>X</i>, <i>T</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif'
- WIDTH=15 HEIGHT=19 ALT='=&gt;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866;
- &#8712;[<i>&#915;</i>, &#183;[<i>P</i>, <i>X</i>], <i>K</i>]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \{\Gamma \}\, P  \in T  \Rightarrow K </SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \{\Gamma \}\, X  \mathrel{\overset{\leftarrow}{:}} T </SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \{\Gamma \}\, P \, X  \in K </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -549,12 +469,9 @@ Rule memb<SUB><FONT SIZE="-1">app</FONT></SUB> of the paper.
  STYLE="color:#008CA2">136</SPAN></TD><TD ALIGN=LEFT><A NAME="ax-memb_pi"></A>
 Rule memb<SUB><FONT SIZE="-1">pi</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; &#8712;[<i>&#915;</i>,
- <i>T</i>, &#8727;]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19
- ALT='&amp;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; &#8712;[;[<i>T</i>,
- <i>&#915;</i>], <i>U</i>, &#8727;]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif'
- WIDTH=15 HEIGHT=19 ALT='=&gt;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866;
- &#8712;[<i>&#915;</i>, &#928;[<i>T</i>, <i>U</i>], &#8727;]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \{\Gamma \}\, T  \in {\ast} </SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \{T ;\, \Gamma \}\, U  \in {\ast} </SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \{\Gamma \}\, (\Pi T .\, U ) \in {\ast} </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -562,9 +479,8 @@ Rule memb<SUB><FONT SIZE="-1">pi</FONT></SUB> of the paper.
  STYLE="color:#008BA7">137</SPAN></TD><TD ALIGN=LEFT><A NAME="ax-proof"></A>
 Rule proof of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; &lt;:[&#8709;, <i>X</i>,
- <i>T</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
- ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; :?[<i>X</i>, <i>T</i>]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \{\emptyset \}\, X  \mathrel{\overset{\leftarrow}{:}} T </SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash X  : T </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -573,9 +489,8 @@ Rule proof of the paper.
  NAME="ax-mono_family"></A>
 Rule mono<SUB><FONT SIZE="-1">family</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866;
- family[<i>T</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19
- ALT='=&gt;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; mono[<i>T</i>]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash T \ \mathrm{family}</SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash T \ \mathrm{mono}</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -583,12 +498,10 @@ Rule mono<SUB><FONT SIZE="-1">family</FONT></SUB> of the paper.
  STYLE="color:#0089B4">139</SPAN></TD><TD ALIGN=LEFT><A NAME="ax-mono_pi"></A>
 Rule mono<SUB><FONT SIZE="-1">pi</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866;
- mono[<i>T</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19
- ALT='&amp;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866;
- mono[<i>U</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19
- ALT='=&gt;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; mono[&#928;[<i>T</i>,
- <i>U</i>]]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash T \ \mathrm{mono}</SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash U \ \mathrm{mono}</SPAN>&nbsp;&nbsp;&nbsp;<IMG
+ SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash (\Pi T .\, U )\ \mathrm{mono}</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -597,7 +510,7 @@ Rule mono<SUB><FONT SIZE="-1">pi</FONT></SUB> of the paper.
  NAME="ax-simple_star"></A>
 Rule simple<SUB><FONT SIZE="-1">star</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; simple[&#8727;]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash {\ast} \ \mathrm{simple}</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -606,12 +519,10 @@ Rule simple<SUB><FONT SIZE="-1">star</FONT></SUB> of the paper.
  NAME="ax-simple_karr"></A>
 Rule simple<SUB><FONT SIZE="-1">karr</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866;
- mono[<i>T</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19
- ALT='&amp;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866;
- simple[<i>K</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19
- ALT='=&gt;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; simple[&#8658;[<i>T</i>,
- <i>K</i>]]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash T \ \mathrm{mono}</SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash K \ \mathrm{simple}</SPAN>&nbsp;&nbsp;&nbsp;<IMG
+ SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash (T  \Rightarrow K )\ \mathrm{simple}</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -620,8 +531,7 @@ Rule simple<SUB><FONT SIZE="-1">karr</FONT></SUB> of the paper.
  NAME="ax-karity_star"></A>
 Rule karity<SUB><FONT SIZE="-1">star</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; karity[&#8727;,
- &#969;]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \lvert {\ast} \rvert = \omega </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -630,12 +540,10 @@ Rule karity<SUB><FONT SIZE="-1">star</FONT></SUB> of the paper.
  NAME="ax-karity_karr"></A>
 Rule karity<SUB><FONT SIZE="-1">karr</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; erase[<i>T</i>,
- <i>A</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
- ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; karity[<i>K</i>,
- <i>C</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
- ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; karity[&#8658;[<i>T</i>, <i>K</i>],
- &#8608;[<i>A</i>, <i>C</i>]]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \lvert T \rvert = A </SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \lvert K \rvert = C </SPAN>&nbsp;&nbsp;&nbsp;<IMG
+ SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \lvert T  \Rightarrow K \rvert = A  \twoheadrightarrow C </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -643,7 +551,7 @@ Rule karity<SUB><FONT SIZE="-1">karr</FONT></SUB> of the paper.
  STYLE="color:#0085D4">144</SPAN></TD><TD ALIGN=LEFT><A NAME="ax-wf_empty"></A>
 Rule wf<SUB><FONT SIZE="-1">empty</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; wf[&#8709;]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \{\emptyset \}\ \mathrm{wf}</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -651,13 +559,12 @@ Rule wf<SUB><FONT SIZE="-1">empty</FONT></SUB> of the paper.
  STYLE="color:#0084DA">145</SPAN></TD><TD ALIGN=LEFT><A NAME="ax-wf_type"></A>
 Rule wf<SUB><FONT SIZE="-1">type</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866;
- wf[<i>&#915;</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19
- ALT='&amp;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; tar[<i>&#915;</i>,
- <i>T</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
- ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; normal[<i>T</i>]&nbsp;&nbsp;&nbsp;<IMG
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \{\Gamma \}\ \mathrm{wf}</SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \{\Gamma \}\, T \ \mathrm{valid}</SPAN>&nbsp;&nbsp;&nbsp;<IMG
+ SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash T \ \mathrm{normal}</SPAN>&nbsp;&nbsp;&nbsp;<IMG
  SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
- ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; wf[;[<i>T</i>, <i>&#915;</i>]]</TD></TR>
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \{T ;\, \Gamma \}\ \mathrm{wf}</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -665,14 +572,12 @@ Rule wf<SUB><FONT SIZE="-1">type</FONT></SUB> of the paper.
  STYLE="color:#0084DE">146</SPAN></TD><TD ALIGN=LEFT><A NAME="ax-wf_kind"></A>
 Rule wf<SUB><FONT SIZE="-1">kind</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866;
- wf[<i>&#915;</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19
- ALT='&amp;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866;
- kind[<i>K</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19
- ALT='&amp;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866;
- simple[<i>K</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19
- ALT='=&gt;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; wf[;[<i>K</i>,
- <i>&#915;</i>]]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \{\Gamma \}\ \mathrm{wf}</SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash K \ \mathrm{kind}</SPAN>&nbsp;&nbsp;&nbsp;<IMG
+ SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash K \ \mathrm{simple}</SPAN>&nbsp;&nbsp;&nbsp;<IMG
+ SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \{K ;\, \Gamma \}\ \mathrm{wf}</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -681,8 +586,7 @@ Rule wf<SUB><FONT SIZE="-1">kind</FONT></SUB> of the paper.
  NAME="ax-close_expr_empty"></A>
 Rule close<SUB><FONT SIZE="-1">expr</FONT></SUB>_empty of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; &#919;<sub>expr</sub>[&#8709;,
- <i>X</i>, <i>X</i>]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \mathrm{H}^{\{\emptyset \}}_{\mathrm{expr}}\, X  = X </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -691,13 +595,9 @@ Rule close<SUB><FONT SIZE="-1">expr</FONT></SUB>_empty of the paper.
  NAME="ax-close_expr_type"></A>
 Rule close<SUB><FONT SIZE="-1">expr</FONT></SUB>_type of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866;
- type[<i>T</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19
- ALT='&amp;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866;
- &#919;<sub>expr</sub>[<i>&#915;</i>, &#955;[<i>T</i>, <i>X</i>],
- <i>Y</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
- ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; &#919;<sub>expr</sub>[;[<i>T</i>,
- <i>&#915;</i>], <i>X</i>, <i>Y</i>]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash T \ \mathrm{type}</SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \mathrm{H}^{\{\Gamma \}}_{\mathrm{expr}}\, (\lambda T .\, X ) = Y </SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \mathrm{H}^{\{T ;\, \Gamma \}}_{\mathrm{expr}}\, X  = Y </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -706,13 +606,9 @@ Rule close<SUB><FONT SIZE="-1">expr</FONT></SUB>_type of the paper.
  NAME="ax-close_expr_kind"></A>
 Rule close<SUB><FONT SIZE="-1">expr</FONT></SUB>_kind of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866;
- kind[<i>K</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19
- ALT='&amp;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866;
- &#919;<sub>expr</sub>[<i>&#915;</i>, &#923;[<i>K</i>, <i>X</i>],
- <i>Y</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
- ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; &#919;<sub>expr</sub>[;[<i>K</i>,
- <i>&#915;</i>], <i>X</i>, <i>Y</i>]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash K \ \mathrm{kind}</SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \mathrm{H}^{\{\Gamma \}}_{\mathrm{expr}}\, (\Lambda K .\, X ) = Y </SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \mathrm{H}^{\{K ;\, \Gamma \}}_{\mathrm{expr}}\, X  = Y </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -721,8 +617,7 @@ Rule close<SUB><FONT SIZE="-1">expr</FONT></SUB>_kind of the paper.
  NAME="ax-close_type_empty"></A>
 Rule close<SUB><FONT SIZE="-1">type</FONT></SUB>_empty of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; &#919;<sub>type</sub>[&#8709;,
- <i>T</i>, <i>T</i>]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \mathrm{H}^{\{\emptyset \}}_{\mathrm{type}}\, T  = T </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -731,13 +626,9 @@ Rule close<SUB><FONT SIZE="-1">type</FONT></SUB>_empty of the paper.
  NAME="ax-close_type_type"></A>
 Rule close<SUB><FONT SIZE="-1">type</FONT></SUB>_type of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866;
- type[<i>T</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19
- ALT='&amp;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866;
- &#919;<sub>type</sub>[<i>&#915;</i>, &#928;[<i>T</i>, <i>U</i>],
- <i>V</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
- ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; &#919;<sub>type</sub>[;[<i>T</i>,
- <i>&#915;</i>], <i>U</i>, <i>V</i>]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash T \ \mathrm{type}</SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \mathrm{H}^{\{\Gamma \}}_{\mathrm{type}}\, (\Pi T .\, U ) = V </SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \mathrm{H}^{\{T ;\, \Gamma \}}_{\mathrm{type}}\, U  = V </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -746,13 +637,9 @@ Rule close<SUB><FONT SIZE="-1">type</FONT></SUB>_type of the paper.
  NAME="ax-close_type_kind"></A>
 Rule close<SUB><FONT SIZE="-1">type</FONT></SUB>_kind of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866;
- kind[<i>K</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19
- ALT='&amp;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866;
- &#919;<sub>type</sub>[<i>&#915;</i>, &#8704;[<i>K</i>, <i>U</i>],
- <i>V</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
- ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; &#919;<sub>type</sub>[;[<i>K</i>,
- <i>&#915;</i>], <i>U</i>, <i>V</i>]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash K \ \mathrm{kind}</SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \mathrm{H}^{\{\Gamma \}}_{\mathrm{type}}\, (\forall K .\, U ) = V </SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash \mathrm{H}^{\{K ;\, \Gamma \}}_{\mathrm{type}}\, U  = V </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -761,9 +648,8 @@ Rule close<SUB><FONT SIZE="-1">type</FONT></SUB>_kind of the paper.
  NAME="ax-neutral_name"></A>
 Rule neutral<SUB><FONT SIZE="-1">name</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866;
- name[<i>N</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19
- ALT='=&gt;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; neutral[<i>N</i>]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash N \ \mathrm{name}</SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash N \ \mathrm{neutral}</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -772,12 +658,10 @@ Rule neutral<SUB><FONT SIZE="-1">name</FONT></SUB> of the paper.
  NAME="ax-neutral_app"></A>
 Rule neutral<SUB><FONT SIZE="-1">app</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866;
- neutral[<i>F</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19
- ALT='&amp;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866;
- normal[<i>X</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19
- ALT='=&gt;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; neutral[&#183;[<i>F</i>,
- <i>X</i>]]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash F \ \mathrm{neutral}</SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash X \ \mathrm{normal}</SPAN>&nbsp;&nbsp;&nbsp;<IMG
+ SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash F \, X \ \mathrm{neutral}</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -786,9 +670,8 @@ Rule neutral<SUB><FONT SIZE="-1">app</FONT></SUB> of the paper.
  NAME="ax-normal_neutral"></A>
 Rule normal<SUB><FONT SIZE="-1">neutral</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866;
- neutral[<i>X</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19
- ALT='=&gt;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; normal[<i>X</i>]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash X \ \mathrm{neutral}</SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash X \ \mathrm{normal}</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -797,12 +680,10 @@ Rule normal<SUB><FONT SIZE="-1">neutral</FONT></SUB> of the paper.
  NAME="ax-normal_lam"></A>
 Rule normal<SUB><FONT SIZE="-1">lam</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866;
- normal[<i>T</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19
- ALT='&amp;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866;
- normal[<i>Y</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19
- ALT='=&gt;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; normal[&#955;[<i>T</i>,
- <i>Y</i>]]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash T \ \mathrm{normal}</SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash Y \ \mathrm{normal}</SPAN>&nbsp;&nbsp;&nbsp;<IMG
+ SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash (\lambda T .\, Y )\ \mathrm{normal}</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -811,12 +692,10 @@ Rule normal<SUB><FONT SIZE="-1">lam</FONT></SUB> of the paper.
  NAME="ax-normal_tlam"></A>
 Rule normal<SUB><FONT SIZE="-1">tlam</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866;
- normal[<i>K</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19
- ALT='&amp;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866;
- normal[<i>Y</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19
- ALT='=&gt;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; normal[&#923;[<i>K</i>,
- <i>Y</i>]]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash K \ \mathrm{normal}</SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash Y \ \mathrm{normal}</SPAN>&nbsp;&nbsp;&nbsp;<IMG
+ SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash (\Lambda K .\, Y )\ \mathrm{normal}</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -825,12 +704,10 @@ Rule normal<SUB><FONT SIZE="-1">tlam</FONT></SUB> of the paper.
  NAME="ax-normal_pi"></A>
 Rule normal<SUB><FONT SIZE="-1">pi</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866;
- normal[<i>T</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19
- ALT='&amp;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866;
- normal[<i>U</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19
- ALT='=&gt;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; normal[&#928;[<i>T</i>,
- <i>U</i>]]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash T \ \mathrm{normal}</SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash U \ \mathrm{normal}</SPAN>&nbsp;&nbsp;&nbsp;<IMG
+ SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash (\Pi T .\, U )\ \mathrm{normal}</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -839,12 +716,10 @@ Rule normal<SUB><FONT SIZE="-1">pi</FONT></SUB> of the paper.
  NAME="ax-normal_all"></A>
 Rule normal<SUB><FONT SIZE="-1">all</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866;
- normal[<i>K</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19
- ALT='&amp;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866;
- normal[<i>U</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19
- ALT='=&gt;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; normal[&#8704;[<i>K</i>,
- <i>U</i>]]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash K \ \mathrm{normal}</SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash U \ \mathrm{normal}</SPAN>&nbsp;&nbsp;&nbsp;<IMG
+ SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash (\forall K .\, U )\ \mathrm{normal}</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -853,12 +728,10 @@ Rule normal<SUB><FONT SIZE="-1">all</FONT></SUB> of the paper.
  NAME="ax-normal_karr"></A>
 Rule normal<SUB><FONT SIZE="-1">karr</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866;
- normal[<i>T</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19
- ALT='&amp;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866;
- normal[<i>K</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19
- ALT='=&gt;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; normal[&#8658;[<i>T</i>,
- <i>K</i>]]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash T \ \mathrm{normal}</SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='amp.gif' WIDTH=12 HEIGHT=19 ALT='&amp;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash K \ \mathrm{normal}</SPAN>&nbsp;&nbsp;&nbsp;<IMG
+ SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash (T  \Rightarrow K )\ \mathrm{normal}</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP><B><FONT COLOR=red>Axiom</FONT></B></TD><TD ALIGN=CENTER><A
@@ -867,7 +740,7 @@ Rule normal<SUB><FONT SIZE="-1">karr</FONT></SUB> of the paper.
  NAME="ax-normal_star"></A>
 Rule normal<SUB><FONT SIZE="-1">star</FONT></SUB> of the paper.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; normal[&#8727;]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash {\ast} \ \mathrm{normal}</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR BGCOLOR="#FFFFF2"><TD COLSPAN=3><CENTER><FONT SIZE="+1"><B><A
@@ -883,8 +756,7 @@ derivable.
  STYLE="color:#4776FF">162</SPAN></TD><TD ALIGN=LEFT><A NAME="tree1"></A>
 From prelogic.typ, &quot;A derivation in the metalogic&quot;.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; &#8593;[0, 1, 0,
- 1]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash {\uparrow}^{1}_{0 }\, 0  = 1</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP>Theorem</TD><TD ALIGN=CENTER><A
@@ -892,8 +764,7 @@ From prelogic.typ, &quot;A derivation in the metalogic&quot;.
  STYLE="color:#4C75FF">163</SPAN></TD><TD ALIGN=LEFT><A NAME="tree2"></A>
 From axioms/names.typ, &quot;Computing a sum&quot;.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; +[1, 2,
- 3]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash 1 + 2 = 3</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP>Theorem</TD><TD ALIGN=CENTER><A
@@ -901,10 +772,8 @@ From axioms/names.typ, &quot;Computing a sum&quot;.
  STYLE="color:#5174FF">164</SPAN></TD><TD ALIGN=LEFT><A NAME="tree3"></A>
 From axioms/shifting.typ, &quot;Shifting under a binder&quot;.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; &#8593;[0, 1, <i>T</i>,
- <i>T&#8242;</i>]&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19
- ALT='=&gt;' ALIGN=TOP>&nbsp;&nbsp;&nbsp;&#8866; &#8593;[0, 1,
- &#955;[<i>T</i>, 1], &#955;[<i>T&#8242;</i>, 2]]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash {\uparrow}^{1}_{0 }\, T  = T' </SPAN>&nbsp;&nbsp;&nbsp;<IMG SRC='bigto.gif' WIDTH=15 HEIGHT=19 ALT='=&gt;'
+ ALIGN=TOP>&nbsp;&nbsp;&nbsp;<SPAN CLASS=tex>\vdash {\uparrow}^{1}_{0 }\, (\lambda T .\, 1) = \lambda T' .\, 2</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP>Theorem</TD><TD ALIGN=CENTER><A
@@ -912,8 +781,7 @@ From axioms/shifting.typ, &quot;Shifting under a binder&quot;.
  STYLE="color:#5573FF">165</SPAN></TD><TD ALIGN=LEFT><A NAME="tree4"></A>
 From axioms/arities.typ, &quot;Arity consistency&quot;.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; ar[;[&#928;[1, 2],
- ;[0, ;[&#8727;, &#8709;]]], &#183;[0, 1], &#969;]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \{(\Pi 1.\, 2);\, 0 ;\, {\ast} ;\, \emptyset \}\, 0 \, 1 \mathrel{::} \omega </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP>Theorem</TD><TD ALIGN=CENTER><A
@@ -921,8 +789,7 @@ From axioms/arities.typ, &quot;Arity consistency&quot;.
  STYLE="color:#5A72FF">166</SPAN></TD><TD ALIGN=LEFT><A NAME="tree5"></A>
 From axioms/typing.typ, &quot;Synthesis and checking&quot;.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; :&gt;[;[&#928;[1, 2],
- ;[0, ;[&#8727;, &#8709;]]], 0, &#928;[2, 3]]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \{(\Pi 1.\, 2);\, 0 ;\, {\ast} ;\, \emptyset \}\, 0  \mathrel{\overset{\rightarrow}{:}} \Pi 2.\, 3</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP>Theorem</TD><TD ALIGN=CENTER><A
@@ -930,8 +797,7 @@ From axioms/typing.typ, &quot;Synthesis and checking&quot;.
  STYLE="color:#5E70FF">167</SPAN></TD><TD ALIGN=LEFT><A NAME="tree6"></A>
 From axioms/typing.typ, &quot;Synthesis and checking&quot;.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; &lt;:[;[&#928;[1, 2],
- ;[0, ;[&#8727;, &#8709;]]], 1, 2]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \{(\Pi 1.\, 2);\, 0 ;\, {\ast} ;\, \emptyset \}\, 1 \mathrel{\overset{\leftarrow}{:}} 2</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP>Theorem</TD><TD ALIGN=CENTER><A
@@ -939,8 +805,7 @@ From axioms/typing.typ, &quot;Synthesis and checking&quot;.
  STYLE="color:#636FFF">168</SPAN></TD><TD ALIGN=LEFT><A NAME="tree7"></A>
 From axioms/typing.typ, &quot;Synthesis and checking&quot;.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; &lt;:[;[&#928;[1, 2],
- ;[0, ;[&#8727;, &#8709;]]], &#183;[0, 1], 2]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \{(\Pi 1.\, 2);\, 0 ;\, {\ast} ;\, \emptyset \}\, 0 \, 1 \mathrel{\overset{\leftarrow}{:}} 2</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP>Theorem</TD><TD ALIGN=CENTER><A
@@ -948,7 +813,7 @@ From axioms/typing.typ, &quot;Synthesis and checking&quot;.
  STYLE="color:#686EFF">169</SPAN></TD><TD ALIGN=LEFT><A NAME="claim1"></A>
 From prelogic.typ, &quot;Rules&quot;.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; +[1, 0, 1]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash 1 + 0  = 1</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP>Theorem</TD><TD ALIGN=CENTER><A
@@ -956,8 +821,7 @@ From prelogic.typ, &quot;Rules&quot;.
  STYLE="color:#6C6DFF">170</SPAN></TD><TD ALIGN=LEFT><A NAME="claim2"></A>
 From axioms/names.typ, &quot;Comparing names&quot;.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; &#8805;[3,
- 1]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash 3 \geq 1</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP>Theorem</TD><TD ALIGN=CENTER><A
@@ -965,8 +829,7 @@ From axioms/names.typ, &quot;Comparing names&quot;.
  STYLE="color:#706CFF">171</SPAN></TD><TD ALIGN=LEFT><A NAME="claim3"></A>
 From axioms/names.typ, &quot;Comparing names&quot;.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; &lt;[1,
- 3]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash 1 &lt; 3</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP>Theorem</TD><TD ALIGN=CENTER><A
@@ -974,8 +837,7 @@ From axioms/names.typ, &quot;Comparing names&quot;.
  STYLE="color:#736AFF">172</SPAN></TD><TD ALIGN=LEFT><A NAME="claim4"></A>
 From axioms/names.typ, &quot;Comparing names&quot;.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; &#8800;<sub>name</sub>[1,
- 2]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash 1 \neq 2</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP>Theorem</TD><TD ALIGN=CENTER><A
@@ -983,8 +845,7 @@ From axioms/names.typ, &quot;Comparing names&quot;.
  STYLE="color:#7669FF">173</SPAN></TD><TD ALIGN=LEFT><A NAME="claim8"></A>
 From axioms/syntax.typ, &quot;Types, kinds and families&quot;.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; kind[&#8658;[0,
- &#8727;]]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash (0  \Rightarrow {\ast} )\ \mathrm{kind}</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP>Theorem</TD><TD ALIGN=CENTER><A
@@ -992,8 +853,7 @@ From axioms/syntax.typ, &quot;Types, kinds and families&quot;.
  STYLE="color:#7968FF">174</SPAN></TD><TD ALIGN=LEFT><A NAME="claim9"></A>
 From axioms/syntax.typ, &quot;Types, kinds and families&quot;.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; type[&#183;[1,
- 0]]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash 1\, 0 \ \mathrm{type}</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP>Theorem</TD><TD ALIGN=CENTER><A
@@ -1001,7 +861,7 @@ From axioms/syntax.typ, &quot;Types, kinds and families&quot;.
  STYLE="color:#7D67FF">175</SPAN></TD><TD ALIGN=LEFT><A NAME="claim10"></A>
 From axioms/syntax.typ, &quot;Types, kinds and families&quot;.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; type[&#928;[0, 0]]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash (\Pi 0 .\, 0 )\ \mathrm{type}</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP>Theorem</TD><TD ALIGN=CENTER><A
@@ -1009,8 +869,7 @@ From axioms/syntax.typ, &quot;Types, kinds and families&quot;.
  STYLE="color:#8066FF">176</SPAN></TD><TD ALIGN=LEFT><A NAME="claim16"></A>
 From axioms/syntax.typ, &quot;Types, kinds and families&quot;.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; expr[&#183;[0,
- &#183;[&#955;[0, 0], 1]]]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash 0 \, ((\lambda 0 .\, 0 )\, 1)\ \mathrm{expr}</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP>Theorem</TD><TD ALIGN=CENTER><A
@@ -1018,7 +877,7 @@ From axioms/syntax.typ, &quot;Types, kinds and families&quot;.
  STYLE="color:#8365FF">177</SPAN></TD><TD ALIGN=LEFT><A NAME="claim20"></A>
 From axioms/syntax.typ, &quot;Types, kinds and families&quot;.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; type[0]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash 0 \ \mathrm{type}</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP>Theorem</TD><TD ALIGN=CENTER><A
@@ -1026,7 +885,7 @@ From axioms/syntax.typ, &quot;Types, kinds and families&quot;.
  STYLE="color:#8663FF">178</SPAN></TD><TD ALIGN=LEFT><A NAME="claim21"></A>
 From axioms/syntax.typ, &quot;Types, kinds and families&quot;.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; expr[2]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash 2\ \mathrm{expr}</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP>Theorem</TD><TD ALIGN=CENTER><A
@@ -1034,8 +893,7 @@ From axioms/syntax.typ, &quot;Types, kinds and families&quot;.
  STYLE="color:#8962FF">179</SPAN></TD><TD ALIGN=LEFT><A NAME="claim22"></A>
 From axioms/shifting.typ, &quot;Shifting under a binder&quot;.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; &#8593;[1, 1, 0,
- 0]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash {\uparrow}^{1}_{1}\, 0  = 0 </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP>Theorem</TD><TD ALIGN=CENTER><A
@@ -1043,9 +901,7 @@ From axioms/shifting.typ, &quot;Shifting under a binder&quot;.
  STYLE="color:#8D5FFF">180</SPAN></TD><TD ALIGN=LEFT><A NAME="claim24"></A>
 From axioms/shifting.typ, &quot;Simple substitution&quot;.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; sub[0, &#183;[2, 0],
- &#955;[1, &#183;[&#183;[0, 1], 2]], &#955;[0, &#183;[&#183;[0,
- &#183;[3, 1]], 1]]]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash [2\, 0  / 0 ]\, (\lambda 1.\, 0 \, 1\, 2) = \lambda 0 .\, 0 \, (3\, 1)\, 1</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP>Theorem</TD><TD ALIGN=CENTER><A
@@ -1053,8 +909,7 @@ From axioms/shifting.typ, &quot;Simple substitution&quot;.
  STYLE="color:#915DFF">181</SPAN></TD><TD ALIGN=LEFT><A NAME="claim25"></A>
 From axioms/contexts.typ, &quot;Looking up a context&quot;.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; ctx[;[&#928;[1, 2],
- ;[0, ;[&#8727;, &#8709;]]]]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \{(\Pi 1.\, 2);\, 0 ;\, {\ast} ;\, \emptyset \}\ \mathrm{ctx}</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP>Theorem</TD><TD ALIGN=CENTER><A
@@ -1062,7 +917,7 @@ From axioms/contexts.typ, &quot;Looking up a context&quot;.
  STYLE="color:#955AFF">182</SPAN></TD><TD ALIGN=LEFT><A NAME="claim26"></A>
 From axioms/contexts.typ, &quot;Looking up a context&quot;.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; kind[&#8727;]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash {\ast} \ \mathrm{kind}</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP>Theorem</TD><TD ALIGN=CENTER><A
@@ -1070,7 +925,7 @@ From axioms/contexts.typ, &quot;Looking up a context&quot;.
  STYLE="color:#9958FF">183</SPAN></TD><TD ALIGN=LEFT><A NAME="claim27"></A>
 From axioms/contexts.typ, &quot;Looking up a context&quot;.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; type[0]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash 0 \ \mathrm{type}</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP>Theorem</TD><TD ALIGN=CENTER><A
@@ -1078,8 +933,7 @@ From axioms/contexts.typ, &quot;Looking up a context&quot;.
  STYLE="color:#9C55FF">184</SPAN></TD><TD ALIGN=LEFT><A NAME="claim28"></A>
 From axioms/contexts.typ, &quot;Looking up a context&quot;.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; type[&#928;[1,
- 2]]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash (\Pi 1.\, 2)\ \mathrm{type}</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP>Theorem</TD><TD ALIGN=CENTER><A
@@ -1087,8 +941,7 @@ From axioms/contexts.typ, &quot;Looking up a context&quot;.
  STYLE="color:#A053FF">185</SPAN></TD><TD ALIGN=LEFT><A NAME="claim29"></A>
 From axioms/contexts.typ, &quot;Looking up a context&quot;.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; index[;[&#928;[1, 2],
- ;[0, ;[&#8727;, &#8709;]]], 0, &#928;[1, 2]]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \{(\Pi 1.\, 2);\, 0 ;\, {\ast} ;\, \emptyset \} \mathbin{@} 0  = \Pi 1.\, 2</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP>Theorem</TD><TD ALIGN=CENTER><A
@@ -1096,8 +949,7 @@ From axioms/contexts.typ, &quot;Looking up a context&quot;.
  STYLE="color:#A451FF">186</SPAN></TD><TD ALIGN=LEFT><A NAME="claim30"></A>
 From axioms/contexts.typ, &quot;Looking up a context&quot;.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; index[;[&#928;[1, 2],
- ;[0, ;[&#8727;, &#8709;]]], 1, 0]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \{(\Pi 1.\, 2);\, 0 ;\, {\ast} ;\, \emptyset \} \mathbin{@} 1 = 0 </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP>Theorem</TD><TD ALIGN=CENTER><A
@@ -1105,8 +957,7 @@ From axioms/contexts.typ, &quot;Looking up a context&quot;.
  STYLE="color:#A84EFF">187</SPAN></TD><TD ALIGN=LEFT><A NAME="claim31"></A>
 From axioms/contexts.typ, &quot;Looking up a context&quot;.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; index[;[&#928;[1, 2],
- ;[0, ;[&#8727;, &#8709;]]], 2, &#8727;]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \{(\Pi 1.\, 2);\, 0 ;\, {\ast} ;\, \emptyset \} \mathbin{@} 2 = {\ast} </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP>Theorem</TD><TD ALIGN=CENTER><A
@@ -1114,8 +965,7 @@ From axioms/contexts.typ, &quot;Looking up a context&quot;.
  STYLE="color:#AA4CFF">188</SPAN></TD><TD ALIGN=LEFT><A NAME="claim32"></A>
 From axioms/contexts.typ, &quot;Looking up a context&quot;.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; at[;[&#928;[1, 2],
- ;[0, ;[&#8727;, &#8709;]]], 0, &#928;[2, 3]]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \{(\Pi 1.\, 2);\, 0 ;\, {\ast} ;\, \emptyset \}_{0 } = \Pi 2.\, 3</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP>Theorem</TD><TD ALIGN=CENTER><A
@@ -1123,8 +973,7 @@ From axioms/contexts.typ, &quot;Looking up a context&quot;.
  STYLE="color:#AC49FF">189</SPAN></TD><TD ALIGN=LEFT><A NAME="claim33"></A>
 From axioms/contexts.typ, &quot;Looking up a context&quot;.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; at[;[&#928;[1, 2],
- ;[0, ;[&#8727;, &#8709;]]], 1, 2]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \{(\Pi 1.\, 2);\, 0 ;\, {\ast} ;\, \emptyset \}_{1} = 2</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP>Theorem</TD><TD ALIGN=CENTER><A
@@ -1132,8 +981,7 @@ From axioms/contexts.typ, &quot;Looking up a context&quot;.
  STYLE="color:#AE47FF">190</SPAN></TD><TD ALIGN=LEFT><A NAME="claim34"></A>
 From axioms/contexts.typ, &quot;Looking up a context&quot;.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; at[;[&#928;[1, 2],
- ;[0, ;[&#8727;, &#8709;]]], 2, &#8727;]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \{(\Pi 1.\, 2);\, 0 ;\, {\ast} ;\, \emptyset \}_{2} = {\ast} </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP>Theorem</TD><TD ALIGN=CENTER><A
@@ -1141,8 +989,7 @@ From axioms/contexts.typ, &quot;Looking up a context&quot;.
  STYLE="color:#B044FF">191</SPAN></TD><TD ALIGN=LEFT><A NAME="claim35"></A>
 From axioms/contexts.typ, &quot;Looking up a context&quot;.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; at[;[&#928;[1, 2],
- ;[0, ;[&#8727;, &#8709;]]], 1, 2]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \{(\Pi 1.\, 2);\, 0 ;\, {\ast} ;\, \emptyset \}_{1} = 2</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP>Theorem</TD><TD ALIGN=CENTER><A
@@ -1150,8 +997,7 @@ From axioms/contexts.typ, &quot;Looking up a context&quot;.
  STYLE="color:#B242FF">192</SPAN></TD><TD ALIGN=LEFT><A NAME="claim36"></A>
 From axioms/contexts.typ, &quot;Looking up a context&quot;.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; &#8593;[0, 1, &#928;[1,
- 2], &#928;[2, 3]]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash {\uparrow}^{1}_{0 }\, (\Pi 1.\, 2) = \Pi 2.\, 3</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP>Theorem</TD><TD ALIGN=CENTER><A
@@ -1159,8 +1005,7 @@ From axioms/contexts.typ, &quot;Looking up a context&quot;.
  STYLE="color:#B43FFF">193</SPAN></TD><TD ALIGN=LEFT><A NAME="claim37"></A>
 From axioms/arities.typ, &quot;Arity consistency&quot;.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; erase[&#928;[2,
- 3], &#8608;[&#969;, &#969;]]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \lvert \Pi 2.\, 3\rvert = \omega  \twoheadrightarrow \omega </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP>Theorem</TD><TD ALIGN=CENTER><A
@@ -1168,8 +1013,7 @@ From axioms/arities.typ, &quot;Arity consistency&quot;.
  STYLE="color:#B63DFF">194</SPAN></TD><TD ALIGN=LEFT><A NAME="claim38"></A>
 From axioms/arities.typ, &quot;Arity consistency&quot;.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; erase[2,
- &#969;]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \lvert 2\rvert = \omega </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP>Theorem</TD><TD ALIGN=CENTER><A
@@ -1177,9 +1021,7 @@ From axioms/arities.typ, &quot;Arity consistency&quot;.
  STYLE="color:#B83AFF">195</SPAN></TD><TD ALIGN=LEFT><A NAME="claim39"></A>
 From axioms/arities.typ, &quot;Arity consistency&quot;.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; ar[;[&#928;[1, 2],
- ;[0, ;[&#8727;, &#8709;]]], &#955;[2, &#183;[1, 0]], &#8608;[&#969;,
- &#969;]]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \{(\Pi 1.\, 2);\, 0 ;\, {\ast} ;\, \emptyset \}\, (\lambda 2.\, 1\, 0 ) \mathrel{::} \omega  \twoheadrightarrow \omega </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP>Theorem</TD><TD ALIGN=CENTER><A
@@ -1187,8 +1029,7 @@ From axioms/arities.typ, &quot;Arity consistency&quot;.
  STYLE="color:#BA38FE">196</SPAN></TD><TD ALIGN=LEFT><A NAME="claim41"></A>
 From axioms/arities.typ, &quot;Arity consistency&quot;.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; tar[;[&#928;[1, 2],
- ;[0, ;[&#8727;, &#8709;]]], 2]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \{(\Pi 1.\, 2);\, 0 ;\, {\ast} ;\, \emptyset \}\, 2\ \mathrm{valid}</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP>Theorem</TD><TD ALIGN=CENTER><A
@@ -1196,8 +1037,7 @@ From axioms/arities.typ, &quot;Arity consistency&quot;.
  STYLE="color:#BC35FE">197</SPAN></TD><TD ALIGN=LEFT><A NAME="claim45"></A>
 From axioms/arities.typ, &quot;An arity-consistent type&quot;.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; tar[;[&#8658;[0, &#8727;],
- ;[&#8727;, &#8709;]], &#928;[1, &#183;[1, 0]]]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash \{0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, (\Pi 1.\, 1\, 0 )\ \mathrm{valid}</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP>Theorem</TD><TD ALIGN=CENTER><A
@@ -1205,8 +1045,7 @@ From axioms/arities.typ, &quot;An arity-consistent type&quot;.
  STYLE="color:#BE32FD">198</SPAN></TD><TD ALIGN=LEFT><A NAME="claim50"></A>
 From axioms/arities.typ, &quot;beta' and the redexes it creates&quot;.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866;
- &#946;&#8242;[&#183;[&#955;[1, 0], 0], 0]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash (\lambda 1.\, 0 )\, 0  \Downarrow 0 </SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP>Theorem</TD><TD ALIGN=CENTER><A
@@ -1214,9 +1053,7 @@ From axioms/arities.typ, &quot;beta' and the redexes it creates&quot;.
  STYLE="color:#C12FFC">199</SPAN></TD><TD ALIGN=LEFT><A NAME="claim51"></A>
 From axioms/arities.typ, &quot;beta' and the redexes it creates&quot;.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866;
- &#946;&#8242;[&#955;[&#928;[1, 2], &#183;[0, 1]],
- &#955;[&#928;[1, 2], &#183;[0, 1]]]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash (\lambda (\Pi 1.\, 2).\, 0 \, 1) \Downarrow \lambda (\Pi 1.\, 2).\, 0 \, 1</SPAN></TD></TR>
 <TR BGCOLOR=white><TD COLSPAN=3><FONT SIZE=-3>&nbsp;</FONT></TD></TR>
 
 <TR><TD NOWRAP>Theorem</TD><TD ALIGN=CENTER><A
@@ -1224,8 +1061,7 @@ From axioms/arities.typ, &quot;beta' and the redexes it creates&quot;.
  STYLE="color:#C32CFB">200</SPAN></TD><TD ALIGN=LEFT><A NAME="claim52"></A>
 From axioms/arities.typ, &quot;beta' and the redexes it creates&quot;.
 
-</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER>&#8866; &#946;&#8242;[&#955;[1, 0],
- &#955;[1, 0]]</TD></TR>
+</TD></TR><TR><TD COLSPAN=3 ALIGN=CENTER><SPAN CLASS=tex>\vdash (\lambda 1.\, 0 ) \Downarrow \lambda 1.\, 0 </SPAN></TD></TR>
 </TABLE></CENTER>
 
 <TABLE BORDER=0 WIDTH="100%">

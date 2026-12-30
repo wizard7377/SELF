@@ -17,14 +17,14 @@ onto(A, S, F, 'Π'(Y, Y ∈ S ⇒ 'Σ'(X, X ∈ A ∧ 'Ap'(F, X, Y)))).
 lemma('cantor_raw',
       (A : i) in (S : i) in (F : i) in
       (Hs : ok('IsPow'(A, S))) in (Hf : ok('IsFun'(F))) in
-          intro(Onto, ⊥, Ho,
+          intro(Surj, ⊥, Ho,
               'with-sep'(⊥, Fd, A, (D : i) ? (Hd : ok(Sep)) ? Body))
-      :? ok(¬ Onto)) :-
-    onto(A, S, F, Onto),
+      :? ok(¬ Surj)) :-
+    onto(A, S, F, Surj),
     Fd = ((X1 : i) ? 'Π'(T1, 'Ap'(F, X1, T1) ⇒ X1 ∉ T1)),
     Sep = 'IsSep'(Fd, A, D),
     DX = 'Π'(T2, 'Ap'(F, X, T2) ⇒ X ∉ T2),
-    elims(Onto, Ho, [D, 'pow-intro'(A, D, S, Hs, 'sep⊆'(A, D, Fd, Hd))], Hex, SigD),
+    elims(Surj, Ho, [D, 'pow-intro'(A, D, S, Hs, 'sep⊆'(A, D, Fd, Hd))], Hex, SigD),
     some(SigD, ⊥, Hex, X, Hh, apply(X ∈ D, ⊥, XnotD, XinD), Body),
     FXD = 'π₂'(X ∈ A, 'Ap'(F, X, D), Hh),
     % X ∉ D: D's own condition, at T = D
@@ -40,6 +40,6 @@ lemma('cantor_raw',
 
 lemma(cantor,
       Proof :? ok(St)) :-
-    onto(A, S, F, Onto),
-    St = 'Π'(A, 'Π'(S, 'Π'(F, 'IsPow'(A, S) ⇒ 'IsFun'(F) ⇒ ¬ Onto))),
+    onto(A, S, F, Surj),
+    St = 'Π'(A, 'Π'(S, 'Π'(F, 'IsPow'(A, S) ⇒ 'IsFun'(F) ⇒ ¬ Surj))),
     intros(St, [A, S, F, Hs, Hf], _, 'cantor_raw'(A, S, F, Hs, Hf), Proof).

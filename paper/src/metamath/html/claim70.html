@@ -1,5 +1,4 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
-    "http://www.w3.org/TR/html4/loose.dtd">
+<!DOCTYPE html>
 <HTML LANG="EN-US">
 <HEAD>
 <META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
@@ -19,6 +18,8 @@ img { margin-bottom: -4px }
 
 <TITLE>claim70 - SELF in Metamath</TITLE>
 <LINK REL="shortcut icon" HREF="favicon.ico" TYPE="image/x-icon">
+<SCRIPT DEFER SRC="tex.js"></SCRIPT>
+<SCRIPT DEFER SRC="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js"></SCRIPT>
 </HEAD>
 <BODY BGCOLOR="#FFFFFF">
 <TABLE BORDER=0 CELLSPACING=0 CELLPADDING=0 WIDTH="100%">
@@ -74,7 +75,7 @@ SUMMARY="Assertion">
 <TR><TH>Ref
 </TH><TH>Expression</TH></TR>
 <TR ALIGN=LEFT><TD><FONT COLOR="#006633"><B>claim70</B></FONT></TD><TD>
-&#8866; ctx[;[&#8658;[&#183;[0, 0], &#8727;], ;[&#8727;, &#8709;]]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{0 \, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\ \mathrm{ctx}</SPAN></TD></TR>
 </TABLE></CENTER>
 
 
@@ -89,86 +90,86 @@ SUMMARY="Proof of theorem">
 TITLE="Rule ctx_empty of the paper.">ax-ctx_empty</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#0C930C">99</SPAN></TD><TD><A NAME="1"></A>
 <SPAN CLASS=i>. . 3</SPAN>
-&#8866; ctx[&#8709;]</TD></TR>
+<SPAN CLASS=tex>\vdash \{\emptyset \}\ \mathrm{ctx}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>2</TD><TD>&nbsp;</TD><TD><A HREF="ax-kind_star.html"
 TITLE="Rule kind_star of the paper.">ax-kind_star</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#678900">71</SPAN></TD><TD><A NAME="2"></A>
 <SPAN CLASS=i>. . . 4</SPAN>
-&#8866; kind[&#8727;]</TD></TR>
+<SPAN CLASS=tex>\vdash {\ast} \ \mathrm{kind}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>3</TD><TD><A HREF="#2">2</A></TD><TD><A
 HREF="ax-sort_kind.html"
 TITLE="Rule sort_kind of the paper.">ax-sort_kind</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#5F8B00">74</SPAN></TD><TD><A NAME="3"></A>
 <SPAN CLASS=i>. . 3</SPAN>
-&#8866; sort[&#8727;]</TD></TR>
+<SPAN CLASS=tex>\vdash {\ast} \ \mathrm{sort}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>4</TD><TD><A HREF="#1">1</A>, <A HREF="#3">3</A></TD><TD><A
 HREF="ax-ctx_cons.html"
 TITLE="Rule ctx_cons of the paper.">ax-ctx_cons</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#09930F">100</SPAN></TD><TD><A NAME="4"></A>
 <SPAN CLASS=i>. 2</SPAN>
-&#8866; ctx[;[&#8727;, &#8709;]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{{\ast} ;\, \emptyset \}\ \mathrm{ctx}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>5</TD><TD>&nbsp;</TD><TD><A HREF="ax-name_zero.html"
 TITLE="Rule name_zero of the paper.">ax-name_zero</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#9C7800">51</SPAN></TD><TD><A NAME="5"></A>
 <SPAN CLASS=i>. . . . . . 7</SPAN>
-&#8866; name[0]</TD></TR>
+<SPAN CLASS=tex>\vdash 0 \ \mathrm{name}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>6</TD><TD><A HREF="#5">5</A></TD><TD><A
 HREF="ax-family_name.html"
 TITLE="Rule family_name of the paper.">ax-family_name</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#5C8B00">75</SPAN></TD><TD><A NAME="6"></A>
 <SPAN CLASS=i>. . . . . 6</SPAN>
-&#8866; family[0]</TD></TR>
+<SPAN CLASS=tex>\vdash 0 \ \mathrm{family}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>7</TD><TD><A HREF="#6">6</A></TD><TD><A
 HREF="ax-canonical_family.html"
 TITLE="Rule canonical_family of the paper.">ax-canonical_family</A>&nbsp;<SPAN
 CLASS=r STYLE="color:#568C00">77</SPAN></TD><TD><A NAME="7"></A>
 <SPAN CLASS=i>. . . . . 6</SPAN>
-&#8866; canonical[0]</TD></TR>
+<SPAN CLASS=tex>\vdash 0 \ \mathrm{canonical}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>8</TD><TD><A HREF="#6">6</A>, <A HREF="#7">7</A></TD><TD><A
 HREF="ax-family_app.html"
 TITLE="Rule family_app of the paper.">ax-family_app</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#598C00">76</SPAN></TD><TD><A NAME="8"></A>
 <SPAN CLASS=i>. . . . 5</SPAN>
-&#8866; family[&#183;[0, 0]]</TD></TR>
+<SPAN CLASS=tex>\vdash 0 \, 0 \ \mathrm{family}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>9</TD><TD><A HREF="#8">8</A></TD><TD><A
 HREF="ax-type_family.html"
 TITLE="Rule type_family of the paper.">ax-type_family</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#6F8700">68</SPAN></TD><TD><A NAME="9"></A>
 <SPAN CLASS=i>. . . 4</SPAN>
-&#8866; type[&#183;[0, 0]]</TD></TR>
+<SPAN CLASS=tex>\vdash 0 \, 0 \ \mathrm{type}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>10</TD><TD><A HREF="#9">9</A>, <A HREF="#2">2</A></TD><TD><A
 HREF="ax-kind_karr.html"
 TITLE="Rule kind_karr of the paper.">ax-kind_karr</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#648900">72</SPAN></TD><TD><A NAME="10"></A>
 <SPAN CLASS=i>. . 3</SPAN>
-&#8866; kind[&#8658;[&#183;[0, 0], &#8727;]]</TD></TR>
+<SPAN CLASS=tex>\vdash (0 \, 0  \Rightarrow {\ast} )\ \mathrm{kind}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>11</TD><TD><A HREF="#10">10</A></TD><TD><A
 HREF="ax-sort_kind.html"
 TITLE="Rule sort_kind of the paper.">ax-sort_kind</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#5F8B00">74</SPAN></TD><TD><A NAME="11"></A>
 <SPAN CLASS=i>. 2</SPAN>
-&#8866; sort[&#8658;[&#183;[0, 0], &#8727;]]</TD></TR>
+<SPAN CLASS=tex>\vdash (0 \, 0  \Rightarrow {\ast} )\ \mathrm{sort}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>12</TD><TD><A HREF="#4">4</A>, <A
 HREF="#11">11</A></TD><TD><A HREF="ax-ctx_cons.html"
 TITLE="Rule ctx_cons of the paper.">ax-ctx_cons</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#09930F">100</SPAN></TD><TD><A NAME="12"></A>
 <SPAN CLASS=i>1</SPAN>
-&#8866; ctx[;[&#8658;[&#183;[0, 0], &#8727;], ;[&#8727;, &#8709;]]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{0 \, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\ \mathrm{ctx}</SPAN></TD></TR>
 </TABLE></CENTER>
 <CENTER><TABLE CELLSPACING=5><TR><TD ALIGN=LEFT><FONT SIZE=-1><B>Colors of
 variables:</B> &nbsp; &nbsp;<span
 style="font-style: italic">variable</span></FONT></TD></TR>
 <TR><TD ALIGN=LEFT><FONT SIZE=-1><B>This proof depends on syntax axioms:</B> 
-&nbsp;&#183;<A HREF="s.app.2.html">s.app.2</A>&nbsp;<SPAN CLASS=r
-STYLE="color:#F90400">4</SPAN> &nbsp;;<A
+&nbsp;<SPAN CLASS=tex>{\cdot}</SPAN> <A HREF="s.app.2.html">s.app.2</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#F90400">4</SPAN> &nbsp;<SPAN CLASS=tex>{;}</SPAN> <A
 HREF="s.cons.2.html">s.cons.2</A>&nbsp;<SPAN CLASS=r
-STYLE="color:#F21D00">14</SPAN> &nbsp;&#8709;<A
+STYLE="color:#F21D00">14</SPAN> &nbsp;<SPAN CLASS=tex>\emptyset</SPAN> <A
 HREF="s.empty.0.html">s.empty.0</A>&nbsp;<SPAN CLASS=r
-STYLE="color:#F02400">16</SPAN> &nbsp;&#8658;<A
+STYLE="color:#F02400">16</SPAN> &nbsp;<SPAN CLASS=tex>{\Rightarrow}</SPAN> <A
 HREF="s.karr.2.html">s.karr.2</A>&nbsp;<SPAN CLASS=r
-STYLE="color:#E04200">25</SPAN> &nbsp;&#8727;<A
+STYLE="color:#E04200">25</SPAN> &nbsp;<SPAN CLASS=tex>{\ast}</SPAN> <A
 HREF="s.star.0.html">s.star.0</A>&nbsp;<SPAN CLASS=r
-STYLE="color:#B86600">41</SPAN> &nbsp;0<A
+STYLE="color:#B86600">41</SPAN> &nbsp;<SPAN CLASS=tex>0</SPAN> <A
 HREF="s.zero.0.html">s.zero.0</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#9F7700">50</SPAN></FONT></TD></TR>
 <TR><TD ALIGN=LEFT><FONT SIZE=-1><B>This proof depends on axioms:</B> &nbsp;<A

@@ -351,56 +351,165 @@ write_labels(S, [L|Ls], Col) :-
 
 % --- Typesetting ------------------------------------------------------------
 
-% The $t comment metamath's HTML output reads: each token as the paper's
-% prefix form prints it, so ↑[0, s[0], X, Y] rather than the conventional
-% form, which would need its arguments reordered.
+% The $t comment metamath's output reads. Each token's latexdef is its TeX in
+% the paper's prefix form, so ↑[0, s[0], X, Y]. A constructor's head is
+% braced, so that TeX sets it as a symbol rather than as a relation or
+% operator spaced against its brackets. The htmldef is the token itself
+% (html_def/2), for relink/1 to parse and print in conventional notation.
 write_typesetting(S, Consts, Vars) :-
     format(S, "$( $t~n", []),
     format(S, "  htmltitle \"SELF in Metamath\";~n", []),
     format(S, "  htmlhome '<A HREF=\"mmtheorems.html\"><IMG SRC=\"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7\" ALT=\"\" WIDTH=1 HEIGHT=1>SELF</A>';~n", []),
     format(S, "  htmlvarcolor '<span style=\"font-style: italic\">variable</span>';~n", []),
     format(S, "  htmldir \"./\"; althtmldir \"./\";~n", []),
-    forall(member(C, Consts), (
-        html_const(C, H), latex_tok(C, L),
-        format(S, "  htmldef \"~w\" as '~w'; althtmldef \"~w\" as '~w'; latexdef \"~w\" as \"~w\";~n",
-               [C, H, C, H, C, L]) )),
-    forall(member(V, Vars), (
-        html_var(V, H), latex_tok(V, L),
-        format(S, "  htmldef \"~w\" as '~w'; althtmldef \"~w\" as '~w'; latexdef \"~w\" as \"~w\";~n",
-               [V, H, V, H, V, L]) )),
+    forall(( member(C, Consts) ; member(C, Vars) ), (
+        tex(C, T), html_def(C, H),
+        format(S, "  htmldef \"~w\" as \"~w \"; althtmldef \"~w\" as \"~w \"; latexdef \"~w\" as \"~w \";~n",
+               [C, H, C, H, C, T]) )),
     format(S, "$)~n~n", []).
 
-% Bare text, no wrapper: a ZF lemma's proof page prints its context in every
-% step, and a span per token multiplies the page several times over.
-html_const(C, H) :- sym(C, H), !.
-html_const(C, H) :- format(atom(H), "<span style=\"font-variant:small-caps\">~w</span>", [C]).
+% Each def is followed by a space: relink/1 splits on it, a control word in a
+% latexdef cannot run into the next token, and metamath, which breaks its
+% HTML lines only at spaces, slows several times over on a long run without
+% one. A typecode's htmldef is TeX, and marks where an expression starts.
+html_def('|-', '\\vdash') :- !.
+html_def(term, '\\mathsf{term}') :- !.
+html_def(C, C).
 
-sym('|-', '&#8866; ').   sym(term, 'term ').
-sym('[', '[').           sym(']', ']').           sym(',', ', ').
-sym(zero, '0').          sym(succ, 's').          sym(add, '+').
-sym(geq, '&#8805;').     sym(lt, '&lt;').
-sym(eq_name, '=<sub>name</sub>').                 sym(neq_name, '&#8800;<sub>name</sub>').
-sym(shift, '&#8593;').   sym(app, '&#183;').      sym(lam, '&#955;').
-sym(tlam, '&#923;').     sym(pi, '&#928;').       sym(all, '&#8704;').
-sym(star, '&#8727;').    sym(karr, '&#8658;').    sym(cons, ';').
-sym(empty, '&#8709;').   sym(omega, '&#969;').    sym(aarr, '&#8608;').
-sym(beta_prime, '&#946;&#8242;').                 sym(beta, '&#946;').
-sym(synth, ':&gt;').     sym(check, '&lt;:').     sym(memb, '&#8712;').
-sym(of, ':?').
-sym(close_expr, '&#919;<sub>expr</sub>').         sym(close_type, '&#919;<sub>type</sub>').
-sym(C, C) :- memberchk(C, [name, expr, type, kind, family, canonical, sort, sub,
-                          ctx, index, at, arity, erase, ar, far, tar, subst,
-                          mono, simple, karity, wf, normal, neutral]).
+tex(T, X) :- sym(T, X), !.
+tex(V, X) :- tex_var(V, X), !.
+tex(C, X) :- atomic_list_concat(Ps, '_', C), atomic_list_concat(Ps, '\\_', C1),
+             format(atom(X), "\\mathsf{~w}", [C1]).
 
-% Variables in italic: Gamma as Γ, a trailing p as a prime, x1 as x₁.
-html_var(V, H) :- var_text(V, T), format(atom(H), "<i>~w</i>", [T]).
-var_text('Gamma', '&#915;') :- !.
-var_text(V, T) :- atom_concat(B, p, V), B \== '', !, format(atom(T), "~w&#8242;", [B]).
-var_text(V, T) :- atom_concat(x, D, V), atom_number(D, _), !, format(atom(T), "x<sub>~w</sub>", [D]).
-var_text(V, V).
+sym('|-', '\\vdash').    sym(term, '\\mathsf{term}\\;').
+sym('[', '[').           sym(']', ']').           sym(',', ',').
+sym(zero, '0').          sym(succ, '\\mathrm{s}').
+sym(add, '{+}').         sym(geq, '{\\geq}').     sym(lt, '{<}').
+sym(eq_name, '{=}_{\\mathsf{name}}').             sym(neq_name, '{\\neq}_{\\mathsf{name}}').
+sym(shift, '{\\uparrow}').                        sym(app, '{\\cdot}').
+sym(lam, '\\lambda').    sym(tlam, '\\Lambda').   sym(pi, '\\Pi').
+sym(all, '\\forall').    sym(star, '{\\ast}').    sym(karr, '{\\Rightarrow}').
+sym(cons, '{;}').        sym(empty, '\\emptyset').                 sym(omega, '\\omega').
+sym(aarr, '{\\twoheadrightarrow}').               sym(beta_prime, '\\beta\'').
+sym(beta, '\\beta').     sym(synth, '{:>}').      sym(check, '{<:}').
+sym(memb, '{\\in}').     sym(of, '{:?}').
+sym(close_expr, '\\mathrm{H}_{\\mathsf{expr}}').  sym(close_type, '\\mathrm{H}_{\\mathsf{type}}').
 
-latex_tok(T, L) :- atomic_list_concat(Ps, '_', T), atomic_list_concat(Ps, '\\_', L0),
-    ( T == '|-' -> L = '\\vdash' ; L = L0 ).
+% Variables: Gamma as Γ, a trailing p as a prime, x1 as x₁, and a name of
+% more than one letter in italic as one word.
+tex_var('Gamma', '\\Gamma').
+tex_var(V, X) :- atom_concat(B, p, V), B \== '', !, tex_var(B, X0), atom_concat(X0, '\'', X).
+tex_var(V, X) :- atom_concat(x, D, V), atom_number(D, _), !, format(atom(X), "x_{~w}", [D]).
+tex_var(V, V) :- atom_length(V, 1), char_type(V, alpha), !.
+tex_var(V, X) :- sub_atom(V, 0, 1, _, F), char_type(F, upper),
+    format(atom(X), "\\mathit{~w}", [V]).
+
+% --- Conventional notation --------------------------------------------------
+
+% The pages print each expression in the conventional notation of the
+% paper's axioms section, whose table is the note in axioms/shifting.typ:
+% contexts in braces, ↑ with N above and C below, [T/N], λT. Y, and so on.
+% Only Η, which the paper writes in prefix form alone, is new here:
+% Η^{Γ}_expr X = Y. self.mm, and so what metamath checks, keeps the prefix
+% form, and so does each latexdef.
+%
+% conv_tex(+Expr, -TeX): an expression as metamath prints it, its typecode's
+% marker (html_def/2) then the tokens of the prefix form.
+conv_tex(E, X) :-
+    split_string(E, " \t\r\n", " \t\r\n", Ss0), exclude(==(""), Ss0, Ss),
+    maplist([S, A]>>atom_string(A, S), Ss, [Code|Ts]),
+    with_output_to(string(X), conv(Code, Ts)).
+
+conv(Code, []) :- !, write(Code).
+conv('\\vdash', Ts) :- !, parse(Ts, J), write('\\vdash '), judgement(J).
+conv(_, Ts) :- parse(Ts, T), write('\\mathsf{term}\\; '), judgement(T).
+
+parse(Ts, T) :- phrase(prefix(T), Ts), !.
+prefix(T) --> [F], ( ['['] -> prefix_args(As), { T =.. [F|As] } ; { T = F } ).
+prefix_args([A|As]) --> prefix(A), ( [','] -> prefix_args(As) ; [']'], { As = [] } ).
+
+% Precedence: 0 for an atom, a numeral or a context, 1 for an application,
+% 2 for N + k, 3 for an arrow, 4 for a binder. t(T, Max) parenthesizes T
+% above Max. A binder's body and the right of a relation take anything;
+% the left of a relation takes 2 at most, as the paper's note says, and a
+% binder's annotation only an atom, since λ T U. Y would misread.
+level(app(_, _), 1) :- !.
+level(succ(T), L) :- !, succs(succ(T), _, B), ( B == zero -> L = 0 ; L = 2 ).
+level(T, 3) :- ( T = karr(_, _) ; T = aarr(_, _) ), !.
+level(T, 4) :- ( T = lam(_, _) ; T = tlam(_, _) ; T = pi(_, _) ; T = all(_, _) ), !.
+level(_, 0).
+
+succs(succ(T), K, B) :- !, succs(T, K0, B), K is K0 + 1.
+succs(B, 0, B).
+
+t(T, Max) :- level(T, L), ( L > Max -> write('('), t0(T), write(')') ; t0(T) ).
+
+t0(succ(T)) :- !, succs(succ(T), K, B),
+    ( B == zero -> write(K) ; t(B, 1), format(' + ~w', [K]) ).
+t0(app(F, X)) :- !, t(F, 1), write('\\, '), t(X, 0).
+t0(lam(T, Y)) :- !, binder('\\lambda', T, Y).
+t0(tlam(K, Y)) :- !, binder('\\Lambda', K, Y).
+t0(pi(T, U)) :- !, binder('\\Pi', T, U).
+t0(all(K, U)) :- !, binder('\\forall', K, U).
+t0(karr(T, K)) :- !, t(T, 2), write(' \\Rightarrow '), t(K, 3).
+t0(aarr(A, B)) :- !, t(A, 2), write(' \\twoheadrightarrow '), t(B, 3).
+t0(C) :- ( C = cons(_, _) ; C == empty ), !, ctx(C).
+t0(T) :- atom(T), !, tex(T, X), format('~w ', [X]).
+t0(T) :- T =.. [F|As], tex(F, X), format('~w[', [X]),
+    foldl([A, Sep, ', ']>>( write(Sep), t(A, 4) ), As, '', _), write(']').
+
+binder(B, T, Y) :- format('~w ', [B]), t(T, 0), write('.\\, '), t(Y, 4).
+
+% A context in braces, newest entry first: {S; Γ} is cons[S, Γ].
+ctx(C) :- write('\\{'), entries(C), write('\\}').
+entries(cons(S, R)) :- !, t(S, 3), write(';\\, '), entries(R).
+entries(empty) :- !, write('\\emptyset ').
+entries(G) :- t(G, 4).
+
+judgement(J) :- jd(J), !.
+judgement(T) :- t(T, 4).
+
+rel(L, Rel, R) :- t(L, 2), format(' ~w ', [Rel]), t(R, 4).
+class(X, C) :- t(X, 2), format('\\ \\mathrm{~w}', [C]).
+in(G) :- ctx(G), write('\\, ').
+
+jd(name(N)) :- class(N, name).
+jd(geq(M, C)) :- rel(M, '\\geq', C).
+jd(lt(M, C)) :- rel(M, '<', C).
+jd(add(M, N, O)) :- t(M, 1), write(' + '), t(N, 1), write(' = '), t(O, 4).
+jd(eq_name(N, M)) :- rel(N, '=', M).
+jd(neq_name(N, M)) :- rel(N, '\\neq', M).
+jd(shift(C, N, X, Y)) :-
+    write('{\\uparrow}^{'), t(N, 4), write('}_{'), t(C, 4), write('}\\, '),
+    rel(X, '=', Y).
+jd(sub(N, T, X, Y)) :-
+    write('['), t(T, 2), write(' / '), t(N, 1), write(']\\, '), t(X, 0), write(' = '), t(Y, 4).
+jd(index(G, N, S)) :- ctx(G), write(' \\mathbin{@} '), t(N, 1), write(' = '), t(S, 4).
+jd(at(G, N, Y)) :- ctx(G), write('_{'), t(N, 4), write('} = '), t(Y, 4).
+jd(erase(T, A)) :- write('\\lvert '), t(T, 4), write('\\rvert = '), t(A, 4).
+jd(karity(K, A)) :- write('\\lvert '), t(K, 4), write('\\rvert = '), t(A, 4).
+jd(ar(G, X, A)) :- in(G), rel(X, '\\mathrel{::}', A).
+jd(far(G, P, C)) :- in(G), rel(P, '\\mathrel{::_{\\mathrm{fam}}}', C).
+jd(tar(G, T)) :- in(G), class(T, valid).
+jd(beta_prime(T, U)) :- rel(T, '\\Downarrow', U).
+jd(beta(G, T, U)) :- in(G), rel(T, '\\Downarrow', U).
+jd(subst(G, X, U, V)) :-
+    in(G), write('['), t(X, 2), write(' / 0]\\, '), t(U, 0), write(' \\rightsquigarrow '), t(V, 4).
+jd(synth(G, X, T)) :- in(G), rel(X, '\\mathrel{\\overset{\\rightarrow}{:}}', T).
+jd(check(G, X, T)) :- in(G), rel(X, '\\mathrel{\\overset{\\leftarrow}{:}}', T).
+jd(memb(G, P, K)) :- in(G), rel(P, '\\in', K).
+jd(of(X, T)) :- rel(X, ':', T).
+jd(close_expr(G, X, Y)) :- close(expr, G, X, Y).
+jd(close_type(G, X, Y)) :- close(type, G, X, Y).
+jd(ctx(G)) :- ctx(G), write('\\ \\mathrm{ctx}').
+jd(wf(G)) :- ctx(G), write('\\ \\mathrm{wf}').
+jd(J) :- J =.. [C, X],
+    memberchk(C, [sort, type, kind, family, arity, expr, canonical, mono, simple,
+                  normal, neutral]),
+    class(X, C).
+
+close(S, G, X, Y) :-
+    write('\\mathrm{H}^{'), ctx(G), format('}_{\\mathrm{~w}}\\, ', [S]), rel(X, '=', Y).
 
 % --- HTML -------------------------------------------------------------------
 
@@ -408,10 +517,17 @@ latex_tok(T, L) :- atomic_list_concat(Ps, '_', T), atomic_list_concat(Ps, '\\_',
 % (mmtheorems*.html), and index.html, a front page of our own, written again
 % as paper/index.html with its links into html/. The header
 % links metamath writes for a mirror of its own site (../index.html,
-% ../mm.html, ../copyright.html) are pointed at index.html instead, and a
-% chain of successors s[s[0]] is printed as the numeral 2, as the paper writes
-% it. Only the pages change: self.mm, and so what metamath checks, keeps s[_].
+% ../mm.html, ../copyright.html) are pointed at index.html instead. Each
+% expression is printed in conventional notation (conv_tex/2), where a chain
+% of successors s[s[0]] is the numeral 2 as in the paper, and
+% wrapped for tex.js, which typesets it with MathJax. The occurs check that
+% self.pro turns on is off here: no search runs, and it makes every step
+% through a list of tokens rescan the rest of it.
 mm_html :-
+    current_prolog_flag(occurs_check, OC),
+    setup_call_cleanup(set_prolog_flag(occurs_check, false), mm_html_,
+                       set_prolog_flag(occurs_check, OC)).
+mm_html_ :-
     make_directory_path(html),
     forall(directory_member(html, F, [file_type(regular)]), delete_file(F)),
     process_create(path(metamath),
@@ -419,6 +535,7 @@ mm_html :-
                     'write theorem_list', exit],
                    [cwd(html), stdout(null)]),
     forall(directory_member(html, F, [extensions([html])]), relink(F)),
+    tex_js('html/tex.js'),
     read_derivations(Ds),
     index('html/index.html', '', '../../../', Ds),
     index('../../index.html', 'src/metamath/html/', '', Ds),
@@ -434,35 +551,97 @@ index(File, Pages, Paper, Ds) :-
 
 relink(F) :-
     read_file_to_string(F, S0, [encoding(iso_latin_1)]),
+    mathjax_head(Head),
     foldl([A-B, X0, X]>>( atomic_list_concat(Ps, A, X0), atomic_list_concat(Ps, B, X) ),
           [ '"../index.html"'-'"index.html"',
             '"../mm.html"'-'"index.html"',
             '"../copyright.html#pd"'-'"index.html"',
-            '"mmtheorems.html">SELF'-'"index.html">SELF' ],
-          S0, S1a),
-    numerals(0, S1a, S1),
-    (   S1 == S0 -> true
-    ;   setup_call_cleanup(open(F, write, O, [encoding(iso_latin_1)]),
-                           write(O, S1), close(O))
-    ).
+            '"mmtheorems.html">SELF'-'"index.html">SELF',
+            '<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"\n    "http://www.w3.org/TR/html4/loose.dtd">'-'<!DOCTYPE html>',
+            '</HEAD>'-Head ],
+          S0, S1),
+    rewrite("(?:\\\\vdash|\\\\mathsf\\{term\\})[^<&]*+", expr_span, S1, S3),
+    rewrite("(?<=&nbsp;|<TD>)[A-Za-z0-9_\\[\\],]++(?=\\s?<A\\s+HREF=\"s\\.|\\s?&nbsp;</TD><TD><TT>)",
+            symbol_span, S3, S4),
+    setup_call_cleanup(open(F, write, O, [encoding(iso_latin_1)]),
+                       write(O, S4), close(O)).
 
-% numerals(+N, +Page0, -Page): s[N] as N + 1, innermost first. A chain only
-% becomes s[N + 1] once s[N] has, so the first N with no s[N] ends it. The
-% lookbehind keeps a word ending in s, such as a label, from matching.
-numerals(N, P0, P) :-
-    format(atom(Re), "(?<![A-Za-z0-9_;&#])s\\s*\\[\\s*~w\\s*\\]", [N]),
-    N1 is N + 1,
-    (   re_match(Re, P0)
-    ->  re_replace(Re/g, N1, P0, P1), numerals(N1, P1, P)
-    ;   P = P0
-    ).
+% The page keeps an HTML5 doctype rather than metamath's 4.01 one. An
+% expression runs from its typecode's marker to the end of its cell or to the
+% theorem list's separator. A symbol can also stand alone: ahead of its link
+% in the list of syntax axioms a proof uses, and in mmascii.html's table,
+% where it is printed as its TeX. tex.js holds MathJax's configuration, so it
+% must run first.
+mathjax_head(H) :-
+    format(atom(H),
+           "<SCRIPT DEFER SRC=\"tex.js\"></SCRIPT>~n<SCRIPT DEFER SRC=\"https://cdn.jsdelivr.net/npm/mathjax@~w/tex-chtml.js\"></SCRIPT>~n</HEAD>",
+           ['4.0.0']).
+
+% tex.js typesets the expressions near the viewport first, as they come
+% within 1500px of it, and once those are done, the rest of the page in
+% chunks while the browser is idle; one scrolled to jumps the queue. A ZF
+% lemma's page has thousands, too many to typeset at load. MathJax 4's
+% accessibility enrichment would make each take about 15 times as long, so it
+% is off and screen readers get hidden MathML instead. MathJax 4 breaks a long
+% expression across lines itself. Without MathJax the TeX stays as text.
+tex_js(File) :-
+    setup_call_cleanup(open(File, write, S), format(S, "~w", [
+"window.MathJax = {
+  options: { menuOptions: { settings: {
+    enrich: false, speech: false, braille: false, assistiveMml: true } } },
+  startup: {
+    typeset: false,
+    ready: function () {
+      MathJax.startup.defaultReady();
+      var els = Array.prototype.slice.call(document.querySelectorAll('span.tex'));
+      var io = null, next = 0, started = false;
+      var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 50); };
+      var typeset = function (batch) {
+        batch = batch.filter(function (el) { return !el.typeset; });
+        batch.forEach(function (el) {
+          el.typeset = true;
+          if (io) io.unobserve(el);
+          el.textContent = '\\\\(' + el.textContent + '\\\\)';
+        });
+        return MathJax.startup.promise = MathJax.startup.promise
+          .then(function () { return batch.length && MathJax.typesetPromise(batch); })
+          .catch(function (e) { console.error(e); });
+      };
+      var rest = function () {
+        while (next < els.length && els[next].typeset) next++;
+        if (next < els.length) typeset(els.slice(next, next + 100)).then(function () { idle(rest); });
+      };
+      if (!('IntersectionObserver' in window)) { typeset(els); return; }
+      io = new IntersectionObserver(function (es) {
+        var p = typeset(es.filter(function (e) { return e.isIntersecting; })
+                          .map(function (e) { return e.target; }));
+        if (!started) { started = true; p.then(function () { idle(rest); }); }
+      }, { rootMargin: '1500px 0px' });
+      els.forEach(function (el) { io.observe(el); });
+    }
+  }
+};
+"]), close(S)).
+
+% rewrite(+Re, :F, +Page0, -Page): each match M of Re replaced by F(M), in
+% one pass. Re must have no capturing group, or re_split/3 returns it too.
+rewrite(Re, F, P0, P) :-
+    re_split(Re, P0, Parts),
+    rewrite_parts(Parts, F, Out),
+    atomics_to_string(Out, P).
+rewrite_parts([X], _, [X]).
+rewrite_parts([X, M|Ps], F, [X, M1|Out]) :- call(F, M, M1), rewrite_parts(Ps, F, Out).
+
+expr_span(E, S) :- conv_tex(E, X), tex_span(X, S).
+symbol_span(T0, S) :- atom_string(T, T0), tex(T, X), tex_span(X, S).
+tex_span(X, S) :- html_text(X, H), atomics_to_string(['<SPAN CLASS=tex>', H, '</SPAN>'], S).
 
 write_index(S, P, Up, Ds) :-
     format(S, "<!DOCTYPE html>~n<html lang=\"en\"><head><meta charset=\"utf-8\">~n", []),
     format(S, "<title>SELF in Metamath</title>~n", []),
     format(S, "<style>body{font-family:serif;max-width:46em;margin:2em auto;padding:0 1em;line-height:1.45}~nh1,h2{font-weight:normal}code{font-size:95%}li{margin:.15em 0}</style>~n", []),
     format(S, "</head><body>~n<h1>SELF in Metamath</h1>~n", []),
-    format(S, "<p>The rules of SELF, the Simplified Edinburgh Logical Framework, as a Metamath database: each rule is an axiom whose premises are its hypotheses, and each structure f[X<sub>1</sub>, &hellip;, X<sub>n</sub>] is built by one syntax axiom per constructor and arity. Statements are printed in the paper's prefix notation, with s[0], s[s[0]], &hellip; written as the numerals 1, 2, &hellip;, as in the paper; the database itself spells them out.</p>~n", []),
+    format(S, "<p>The rules of SELF, the Simplified Edinburgh Logical Framework, as a Metamath database: each rule is an axiom whose premises are its hypotheses, and each structure f[X<sub>1</sub>, &hellip;, X<sub>n</sub>] is built by one syntax axiom per constructor and arity. The database states everything in the paper's prefix notation, with s[0], s[s[0]], &hellip; spelled out. The pages print each statement in the conventional notation of the paper's axioms section instead, with those as the numerals 1, 2, &hellip; and s[s[N]] as N + 2, and typeset it with MathJax, which the pages load from a CDN: offline, each shows as its TeX source.</p>~n", []),
     format(S, "<p>Every proof below is checked by Metamath's own verifier against those axioms alone. The <a href=\"~wmmtheorems.html\">theorem list</a> has every statement in order.</p>~n", [P]),
     format(S, "<p>The paper: <a href=\"~wmain.pdf\">main.pdf</a>. The database: <a href=\"~wsrc/metamath/self.mm\">self.mm</a>.</p>~n", [Up, Up]),
     format(S, "<h2>Basic ZF lemmas</h2>~n<p>Each is the judgement of[<i>X</i>, <i>T</i>] in the empty context. <i>X</i> is the proof from the ZF development, with every lemma it cites unfolded, and <i>X</i> and <i>T</i> are closed over the context entries they use (&Eta;, close), so no constant is added for them.</p>~n<ul>~n", []),

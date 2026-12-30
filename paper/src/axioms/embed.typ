@@ -17,7 +17,8 @@ This may appear counterproductive; we justify it in @sec:usage.
         ),
         conv(
           {emptyset} thin X chk T,
-          X : T,
+          // embedded: a bare `X : T` parses as a named argument
+          #$X : T$,
         ),
       )
     )

@@ -18,12 +18,12 @@
 % --- The metalogic ------------------------------------------------------------
 
 % Reflexivity: Gamma |- Gamma.
-prove(A, A, refl).
+prove(A, A, refl) :- !.
 % Conjunction, at the instance Gamma = Gamma' = Gamma'': the general rule's
 % two extra hypotheses would leave Gamma and Gamma' to be guessed.
 prove(P, (A, B), conj(PA, PB)) :- prove(P, A, PA), prove(P, B, PB).
 % Rule application: if Gamma / Delta is a rule and P |- Gamma, then P |- Delta.
-prove(P, D, rule(Name, D, Prf)) :- rule(Name, G, D), prove(P, G, Prf).
+prove(P, D, rule(Name, D, Prf)) :- rule(Name, G, D) , prove(P, G, Prf).
 
 % rule(Name, Premises, Conclusion), one fact per rule of the paper, in its
 % order. Premises is true for an axiom.

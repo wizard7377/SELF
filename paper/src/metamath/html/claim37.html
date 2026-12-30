@@ -1,5 +1,4 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
-    "http://www.w3.org/TR/html4/loose.dtd">
+<!DOCTYPE html>
 <HTML LANG="EN-US">
 <HEAD>
 <META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
@@ -19,6 +18,8 @@ img { margin-bottom: -4px }
 
 <TITLE>claim37 - SELF in Metamath</TITLE>
 <LINK REL="shortcut icon" HREF="favicon.ico" TYPE="image/x-icon">
+<SCRIPT DEFER SRC="tex.js"></SCRIPT>
+<SCRIPT DEFER SRC="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js"></SCRIPT>
 </HEAD>
 <BODY BGCOLOR="#FFFFFF">
 <TABLE BORDER=0 CELLSPACING=0 CELLPADDING=0 WIDTH="100%">
@@ -74,7 +75,7 @@ SUMMARY="Assertion">
 <TR><TH>Ref
 </TH><TH>Expression</TH></TR>
 <TR ALIGN=LEFT><TD><FONT COLOR="#006633"><B>claim37</B></FONT></TD><TD>
-&#8866; erase[&#928;[2, 3], &#8608;[&#969;, &#969;]]</TD></TR>
+<SPAN CLASS=tex>\vdash \lvert \Pi 2.\, 3\rvert = \omega  \twoheadrightarrow \omega </SPAN></TD></TR>
 </TABLE></CENTER>
 
 
@@ -89,52 +90,52 @@ SUMMARY="Proof of theorem">
 TITLE="Rule name_zero of the paper.">ax-name_zero</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#9C7800">51</SPAN></TD><TD><A NAME="1"></A>
 <SPAN CLASS=i>. . . . 5</SPAN>
-&#8866; name[0]</TD></TR>
+<SPAN CLASS=tex>\vdash 0 \ \mathrm{name}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>2</TD><TD><A HREF="#1">1</A></TD><TD><A
 HREF="ax-name_succ.html"
 TITLE="Rule name_succ of the paper.">ax-name_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#997A00">52</SPAN></TD><TD><A NAME="2"></A>
 <SPAN CLASS=i>. . . 4</SPAN>
-&#8866; name[1]</TD></TR>
+<SPAN CLASS=tex>\vdash 1\ \mathrm{name}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>3</TD><TD><A HREF="#2">2</A></TD><TD><A
 HREF="ax-name_succ.html"
 TITLE="Rule name_succ of the paper.">ax-name_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#997A00">52</SPAN></TD><TD><A NAME="3"></A>
 <SPAN CLASS=i>. . 3</SPAN>
-&#8866; name[2]</TD></TR>
+<SPAN CLASS=tex>\vdash 2\ \mathrm{name}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>4</TD><TD><A HREF="#3">3</A></TD><TD><A
 HREF="ax-erase_name.html"
 TITLE="Rule erase_name of the paper.">ax-erase_name</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#009225">106</SPAN></TD><TD><A NAME="4"></A>
 <SPAN CLASS=i>. 2</SPAN>
-&#8866; erase[2, &#969;]</TD></TR>
+<SPAN CLASS=tex>\vdash \lvert 2\rvert = \omega </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>5</TD><TD><A HREF="#3">3</A></TD><TD><A
 HREF="ax-name_succ.html"
 TITLE="Rule name_succ of the paper.">ax-name_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#997A00">52</SPAN></TD><TD><A NAME="5"></A>
 <SPAN CLASS=i>. . 3</SPAN>
-&#8866; name[3]</TD></TR>
+<SPAN CLASS=tex>\vdash 3\ \mathrm{name}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>6</TD><TD><A HREF="#5">5</A></TD><TD><A
 HREF="ax-erase_name.html"
 TITLE="Rule erase_name of the paper.">ax-erase_name</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#009225">106</SPAN></TD><TD><A NAME="6"></A>
 <SPAN CLASS=i>. 2</SPAN>
-&#8866; erase[3, &#969;]</TD></TR>
+<SPAN CLASS=tex>\vdash \lvert 3\rvert = \omega </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>7</TD><TD><A HREF="#4">4</A>, <A HREF="#6">6</A></TD><TD><A
 HREF="ax-erase_pi.html"
 TITLE="Rule erase_pi of the paper.">ax-erase_pi</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#00922F">108</SPAN></TD><TD><A NAME="7"></A>
 <SPAN CLASS=i>1</SPAN>
-&#8866; erase[&#928;[2, 3], &#8608;[&#969;, &#969;]]</TD></TR>
+<SPAN CLASS=tex>\vdash \lvert \Pi 2.\, 3\rvert = \omega  \twoheadrightarrow \omega </SPAN></TD></TR>
 </TABLE></CENTER>
 <CENTER><TABLE CELLSPACING=5><TR><TD ALIGN=LEFT><FONT SIZE=-1><B>Colors of
 variables:</B> &nbsp; &nbsp;<span
 style="font-style: italic">variable</span></FONT></TD></TR>
 <TR><TD ALIGN=LEFT><FONT SIZE=-1><B>This proof depends on syntax axioms:</B> 
-&nbsp;&#969;<A HREF="s.omega.0.html">s.omega.0</A>&nbsp;<SPAN CLASS=r
-STYLE="color:#C75B00">36</SPAN> &nbsp;s<A
+&nbsp;<SPAN CLASS=tex>\omega</SPAN> <A HREF="s.omega.0.html">s.omega.0</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#C75B00">36</SPAN> &nbsp;<SPAN CLASS=tex>\mathrm{s}</SPAN> <A
 HREF="s.succ.1.html">s.succ.1</A>&nbsp;<SPAN CLASS=r
-STYLE="color:#B06D00">44</SPAN> &nbsp;0<A
+STYLE="color:#B06D00">44</SPAN> &nbsp;<SPAN CLASS=tex>0</SPAN> <A
 HREF="s.zero.0.html">s.zero.0</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#9F7700">50</SPAN></FONT></TD></TR>
 <TR><TD ALIGN=LEFT><FONT SIZE=-1><B>This proof depends on axioms:</B> &nbsp;<A

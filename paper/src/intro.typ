@@ -54,7 +54,7 @@ For instance, #box[`\+ X = 1, X = 2`] fails, whereas #box[`X = 2, \+ X = 1`] suc
 Second, its depth-first search is incomplete: it may fail to terminate on a goal that has a proof.
 
 There are also less conventional approaches, such as rewriting logic @meseguer1992, an extension of equational logic in which deduction is term rewriting modulo an equational theory.
-Rewriting logic is implemented in Maude @Clavel2015, in which the current implementation of SELF is written; an earlier implementation was written in SWI-Prolog @wielemaker:2011:tplp.
+Rewriting logic is implemented in Maude @Clavel2015, in which SELF has been implemented, as it has in SWI-Prolog @wielemaker:2011:tplp and, most recently, in the Haskell prover `selfish` (@sec:selfish).
 
 Another possible foundation is set theory together with its underlying logic.
 This is the approach of Metamath's main database, set.mm, which develops ZFC set theory on classical first-order logic; the Metamath language itself does not fix a logic @megill2019metamath.
@@ -77,7 +77,7 @@ Our goal here is not to present an alternative to the full LF calculus, nor to a
 Rather, our aim is to present an alternative to a base deductive system such as Gentzen's sequent calculus LK @gentzen1935.
 Namely, we seek to present a system that is:
 - provably consistent;
-- provably terminating;
+- provably terminating in proof checking: whether a simply annotated term proves a given type is decidable, although whether a type has any proof is not;
 - entirely syntactic: derivability is defined by the inference rules alone, with no appeal to a semantics;
 - simple enough to be stated concisely;
 - finitely presented: it has finitely many constructors and finitely many rule schemata.

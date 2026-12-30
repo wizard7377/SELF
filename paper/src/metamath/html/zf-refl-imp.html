@@ -1,5 +1,4 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
-    "http://www.w3.org/TR/html4/loose.dtd">
+<!DOCTYPE html>
 <HTML LANG="EN-US">
 <HEAD>
 <META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
@@ -19,6 +18,8 @@ img { margin-bottom: -4px }
 
 <TITLE>zf-refl-imp - SELF in Metamath</TITLE>
 <LINK REL="shortcut icon" HREF="favicon.ico" TYPE="image/x-icon">
+<SCRIPT DEFER SRC="tex.js"></SCRIPT>
+<SCRIPT DEFER SRC="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js"></SCRIPT>
 </HEAD>
 <BODY BGCOLOR="#FFFFFF">
 <TABLE BORDER=0 CELLSPACING=0 CELLPADDING=0 WIDTH="100%">
@@ -75,17 +76,7 @@ SUMMARY="Assertion">
 <TR><TH>Ref
 </TH><TH>Expression</TH></TR>
 <TR ALIGN=LEFT><TD><FONT COLOR="#006633"><B>zf-refl-imp</B></FONT></TD><TD>
-&#8866; :?[&#923;[&#8727;, &#923;[&#8658;[0, &#8727;], &#955;[&#928;[1,
-&#928;[2, 3]], &#955;[&#928;[2, &#928;[3,
-&#928;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 2], 1]]]]],
-&#955;[3, &#183;[&#183;[&#183;[1, 0], 0], &#955;[&#183;[3,
-0], 0]]]]]]], &#8704;[&#8727;, &#8704;[&#8658;[0, &#8727;], &#928;[&#928;[1,
-&#928;[2, 3]], &#928;[&#928;[2, &#928;[3,
-&#928;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 2], 1]]]]],
-&#928;[3, &#183;[3, &#183;[&#183;[2, 0],
-0]]]]]]]]</TD></TR>
+<SPAN CLASS=tex>\vdash (\Lambda {\ast} .\, \Lambda (0  \Rightarrow {\ast} ).\, \lambda (\Pi 1.\, \Pi 2.\, 3).\, \lambda (\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1)).\, \lambda 3.\, 1\, 0 \, 0 \, (\lambda (3\, 0 ).\, 0 )) : \forall {\ast} .\, \forall (0  \Rightarrow {\ast} ).\, \Pi (\Pi 1.\, \Pi 2.\, 3).\, \Pi (\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1)).\, \Pi 3.\, 3\, (2\, 0 \, 0 )</SPAN></TD></TR>
 </TABLE></CENTER>
 
 
@@ -100,2337 +91,1869 @@ SUMMARY="Proof of theorem">
 TITLE="Rule kind_star of the paper.">ax-kind_star</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#678900">71</SPAN></TD><TD><A NAME="1"></A>
 <SPAN CLASS=i>. . 3</SPAN>
-&#8866; kind[&#8727;]</TD></TR>
+<SPAN CLASS=tex>\vdash {\ast} \ \mathrm{kind}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>2</TD><TD>&nbsp;</TD><TD><A HREF="ax-name_zero.html"
 TITLE="Rule name_zero of the paper.">ax-name_zero</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#9C7800">51</SPAN></TD><TD><A NAME="2"></A>
 <SPAN CLASS=i>. . . . . . 7</SPAN>
-&#8866; name[0]</TD></TR>
+<SPAN CLASS=tex>\vdash 0 \ \mathrm{name}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>3</TD><TD><A HREF="#2">2</A></TD><TD><A
 HREF="ax-family_name.html"
 TITLE="Rule family_name of the paper.">ax-family_name</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#5C8B00">75</SPAN></TD><TD><A NAME="3"></A>
 <SPAN CLASS=i>. . . . . 6</SPAN>
-&#8866; family[0]</TD></TR>
+<SPAN CLASS=tex>\vdash 0 \ \mathrm{family}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>4</TD><TD><A HREF="#3">3</A></TD><TD><A
 HREF="ax-type_family.html"
 TITLE="Rule type_family of the paper.">ax-type_family</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#6F8700">68</SPAN></TD><TD><A NAME="4"></A>
 <SPAN CLASS=i>. . . . 5</SPAN>
-&#8866; type[0]</TD></TR>
+<SPAN CLASS=tex>\vdash 0 \ \mathrm{type}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>5</TD><TD><A HREF="#4">4</A>, <A HREF="#1">1</A></TD><TD><A
 HREF="ax-kind_karr.html"
 TITLE="Rule kind_karr of the paper.">ax-kind_karr</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#648900">72</SPAN></TD><TD><A NAME="5"></A>
 <SPAN CLASS=i>. . . 4</SPAN>
-&#8866; kind[&#8658;[0, &#8727;]]</TD></TR>
+<SPAN CLASS=tex>\vdash (0  \Rightarrow {\ast} )\ \mathrm{kind}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>6</TD><TD>&nbsp;</TD><TD><A HREF="ax-index_zero.html"
 TITLE="Rule index_zero of the paper.">ax-index_zero</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#059311">101</SPAN></TD><TD><A NAME="6"></A>
 <SPAN CLASS=i>. . . . . . . . 9</SPAN>
-&#8866; index[;[&#8727;, &#8709;], 0, &#8727;]</TD></TR>
+<SPAN CLASS=tex>\vdash \{{\ast} ;\, \emptyset \} \mathbin{@} 0  = {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>7</TD><TD><A HREF="#6">6</A></TD><TD><A
 HREF="ax-index_succ.html"
 TITLE="Rule index_succ of the paper.">ax-index_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#029314">102</SPAN></TD><TD><A NAME="7"></A>
 <SPAN CLASS=i>. . . . . . . 8</SPAN>
-&#8866; index[;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]], 1,
-&#8727;]</TD></TR>
+<SPAN CLASS=tex>\vdash \{0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \} \mathbin{@} 1 = {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>8</TD><TD>&nbsp;</TD><TD><A HREF="ax-shift_star.html"
 TITLE="Rule shift_star of the paper.">ax-shift_star</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#379000">87</SPAN></TD><TD><A NAME="8"></A>
 <SPAN CLASS=i>. . . . . . . 8</SPAN>
-&#8866; &#8593;[0, 2, &#8727;, &#8727;]</TD></TR>
+<SPAN CLASS=tex>\vdash {\uparrow}^{2}_{0 }\, {\ast}  = {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>9</TD><TD><A HREF="#7">7</A>, <A HREF="#8">8</A></TD><TD><A
 HREF="ax-at_index.html"
 TITLE="Rule at_index of the paper.">ax-at_index</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#009317">103</SPAN></TD><TD><A NAME="9"></A>
 <SPAN CLASS=i>. . . . . . 7</SPAN>
-&#8866; at[;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]], 1,
-&#8727;]</TD></TR>
+<SPAN CLASS=tex>\vdash \{0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}_{1} = {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>10</TD><TD><A HREF="#9">9</A>, <A HREF="#1">1</A></TD><TD><A
 HREF="ax-memb_name.html"
 TITLE="Rule memb_name of the paper.">ax-memb_name</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008C99">134</SPAN></TD><TD><A NAME="10"></A>
 <SPAN CLASS=i>. . . . . 6</SPAN>
-&#8866; &#8712;[;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]], 1,
-&#8727;]</TD></TR>
+<SPAN CLASS=tex>\vdash \{0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, 1 \in {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>11</TD><TD><A HREF="#7">7</A></TD><TD><A
 HREF="ax-index_succ.html"
 TITLE="Rule index_succ of the paper.">ax-index_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#029314">102</SPAN></TD><TD><A NAME="11"></A>
 <SPAN CLASS=i>. . . . . . . . 9</SPAN>
-&#8866; index[;[1, ;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]], 2,
-&#8727;]</TD></TR>
+<SPAN CLASS=tex>\vdash \{1;\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \} \mathbin{@} 2 = {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>12</TD><TD>&nbsp;</TD><TD><A HREF="ax-shift_star.html"
 TITLE="Rule shift_star of the paper.">ax-shift_star</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#379000">87</SPAN></TD><TD><A NAME="12"></A>
 <SPAN CLASS=i>. . . . . . . . 9</SPAN>
-&#8866; &#8593;[0, 3, &#8727;, &#8727;]</TD></TR>
+<SPAN CLASS=tex>\vdash {\uparrow}^{3}_{0 }\, {\ast}  = {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>13</TD><TD><A HREF="#11">11</A>, <A
 HREF="#12">12</A></TD><TD><A HREF="ax-at_index.html"
 TITLE="Rule at_index of the paper.">ax-at_index</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#009317">103</SPAN></TD><TD><A NAME="13"></A>
 <SPAN CLASS=i>. . . . . . . 8</SPAN>
-&#8866; at[;[1, ;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]], 2,
-&#8727;]</TD></TR>
+<SPAN CLASS=tex>\vdash \{1;\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}_{2} = {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>14</TD><TD><A HREF="#13">13</A>, <A
 HREF="#1">1</A></TD><TD><A HREF="ax-memb_name.html"
 TITLE="Rule memb_name of the paper.">ax-memb_name</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008C99">134</SPAN></TD><TD><A NAME="14"></A>
 <SPAN CLASS=i>. . . . . . 7</SPAN>
-&#8866; &#8712;[;[1, ;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]], 2,
-&#8727;]</TD></TR>
+<SPAN CLASS=tex>\vdash \{1;\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, 2 \in {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>15</TD><TD><A HREF="#11">11</A></TD><TD><A
 HREF="ax-index_succ.html"
 TITLE="Rule index_succ of the paper.">ax-index_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#029314">102</SPAN></TD><TD><A NAME="15"></A>
 <SPAN CLASS=i>. . . . . . . . 9</SPAN>
-&#8866; index[;[2, ;[1, ;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]]],
-3, &#8727;]</TD></TR>
+<SPAN CLASS=tex>\vdash \{2;\, 1;\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \} \mathbin{@} 3 = {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>16</TD><TD>&nbsp;</TD><TD><A HREF="ax-shift_star.html"
 TITLE="Rule shift_star of the paper.">ax-shift_star</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#379000">87</SPAN></TD><TD><A NAME="16"></A>
 <SPAN CLASS=i>. . . . . . . . 9</SPAN>
-&#8866; &#8593;[0, 4, &#8727;, &#8727;]</TD></TR>
+<SPAN CLASS=tex>\vdash {\uparrow}^{4}_{0 }\, {\ast}  = {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>17</TD><TD><A HREF="#15">15</A>, <A
 HREF="#16">16</A></TD><TD><A HREF="ax-at_index.html"
 TITLE="Rule at_index of the paper.">ax-at_index</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#009317">103</SPAN></TD><TD><A NAME="17"></A>
 <SPAN CLASS=i>. . . . . . . 8</SPAN>
-&#8866; at[;[2, ;[1, ;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]]],
-3, &#8727;]</TD></TR>
+<SPAN CLASS=tex>\vdash \{2;\, 1;\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}_{3} = {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>18</TD><TD><A HREF="#17">17</A>, <A
 HREF="#1">1</A></TD><TD><A HREF="ax-memb_name.html"
 TITLE="Rule memb_name of the paper.">ax-memb_name</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008C99">134</SPAN></TD><TD><A NAME="18"></A>
 <SPAN CLASS=i>. . . . . . 7</SPAN>
-&#8866; &#8712;[;[2, ;[1, ;[&#8658;[0, &#8727;], ;[&#8727;,
-&#8709;]]]], 3, &#8727;]</TD></TR>
+<SPAN CLASS=tex>\vdash \{2;\, 1;\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, 3 \in {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>19</TD><TD><A HREF="#14">14</A>, <A
 HREF="#18">18</A></TD><TD><A HREF="ax-memb_pi.html"
 TITLE="Rule memb_pi of the paper.">ax-memb_pi</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008CA2">136</SPAN></TD><TD><A NAME="19"></A>
 <SPAN CLASS=i>. . . . . 6</SPAN>
-&#8866; &#8712;[;[1, ;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]],
-&#928;[2, 3], &#8727;]</TD></TR>
+<SPAN CLASS=tex>\vdash \{1;\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, (\Pi 2.\, 3) \in {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>20</TD><TD><A HREF="#10">10</A>, <A
 HREF="#19">19</A></TD><TD><A HREF="ax-memb_pi.html"
 TITLE="Rule memb_pi of the paper.">ax-memb_pi</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008CA2">136</SPAN></TD><TD><A NAME="20"></A>
 <SPAN CLASS=i>. . . . 5</SPAN>
-&#8866; &#8712;[;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]], &#928;[1,
-&#928;[2, 3]], &#8727;]</TD></TR>
+<SPAN CLASS=tex>\vdash \{0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, (\Pi 1.\, \Pi 2.\, 3) \in {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>21</TD><TD><A HREF="#7">7</A></TD><TD><A
 HREF="ax-index_succ.html"
 TITLE="Rule index_succ of the paper.">ax-index_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#029314">102</SPAN></TD><TD><A NAME="21"></A>
 <SPAN CLASS=i>. . . . . . . . 9</SPAN>
-&#8866; index[;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0,
-&#8727;], ;[&#8727;, &#8709;]]], 2, &#8727;]</TD></TR>
+<SPAN CLASS=tex>\vdash \{(\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \} \mathbin{@} 2 = {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>22</TD><TD><A HREF="#21">21</A>, <A
 HREF="#12">12</A></TD><TD><A HREF="ax-at_index.html"
 TITLE="Rule at_index of the paper.">ax-at_index</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#009317">103</SPAN></TD><TD><A NAME="22"></A>
 <SPAN CLASS=i>. . . . . . . 8</SPAN>
-&#8866; at[;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0, &#8727;],
-;[&#8727;, &#8709;]]], 2, &#8727;]</TD></TR>
+<SPAN CLASS=tex>\vdash \{(\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}_{2} = {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>23</TD><TD><A HREF="#22">22</A>, <A
 HREF="#1">1</A></TD><TD><A HREF="ax-memb_name.html"
 TITLE="Rule memb_name of the paper.">ax-memb_name</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008C99">134</SPAN></TD><TD><A NAME="23"></A>
 <SPAN CLASS=i>. . . . . . 7</SPAN>
-&#8866; &#8712;[;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0,
-&#8727;], ;[&#8727;, &#8709;]]], 2, &#8727;]</TD></TR>
+<SPAN CLASS=tex>\vdash \{(\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, 2 \in {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>24</TD><TD><A HREF="#21">21</A></TD><TD><A
 HREF="ax-index_succ.html"
 TITLE="Rule index_succ of the paper.">ax-index_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#029314">102</SPAN></TD><TD><A NAME="24"></A>
 <SPAN CLASS=i>. . . . . . . . . 10</SPAN>
-&#8866; index[;[2, ;[&#928;[1, &#928;[2, 3]],
-;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]]], 3, &#8727;]</TD></TR>
+<SPAN CLASS=tex>\vdash \{2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \} \mathbin{@} 3 = {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>25</TD><TD><A HREF="#24">24</A>, <A
 HREF="#16">16</A></TD><TD><A HREF="ax-at_index.html"
 TITLE="Rule at_index of the paper.">ax-at_index</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#009317">103</SPAN></TD><TD><A NAME="25"></A>
 <SPAN CLASS=i>. . . . . . . . 9</SPAN>
-&#8866; at[;[2, ;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0,
-&#8727;], ;[&#8727;, &#8709;]]]], 3, &#8727;]</TD></TR>
+<SPAN CLASS=tex>\vdash \{2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}_{3} = {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>26</TD><TD><A HREF="#25">25</A>, <A
 HREF="#1">1</A></TD><TD><A HREF="ax-memb_name.html"
 TITLE="Rule memb_name of the paper.">ax-memb_name</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008C99">134</SPAN></TD><TD><A NAME="26"></A>
 <SPAN CLASS=i>. . . . . . . 8</SPAN>
-&#8866; &#8712;[;[2, ;[&#928;[1, &#928;[2, 3]],
-;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]]], 3, &#8727;]</TD></TR>
+<SPAN CLASS=tex>\vdash \{2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, 3 \in {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>27</TD><TD>&nbsp;</TD><TD><A HREF="ax-index_zero.html"
 TITLE="Rule index_zero of the paper.">ax-index_zero</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#059311">101</SPAN></TD><TD><A NAME="27"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . 16</SPAN>
-&#8866; index[;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]], 0, &#8658;[0,
-&#8727;]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \} \mathbin{@} 0  = 0  \Rightarrow {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>28</TD><TD><A HREF="#27">27</A></TD><TD><A
 HREF="ax-index_succ.html"
 TITLE="Rule index_succ of the paper.">ax-index_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#029314">102</SPAN></TD><TD><A NAME="28"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . 15</SPAN>
-&#8866; index[;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0,
-&#8727;], ;[&#8727;, &#8709;]]], 1, &#8658;[0, &#8727;]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{(\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \} \mathbin{@} 1 = 0  \Rightarrow {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>29</TD><TD><A HREF="#28">28</A></TD><TD><A
 HREF="ax-index_succ.html"
 TITLE="Rule index_succ of the paper.">ax-index_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#029314">102</SPAN></TD><TD><A NAME="29"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . 14</SPAN>
-&#8866; index[;[2, ;[&#928;[1, &#928;[2, 3]],
-;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]]], 2, &#8658;[0,
-&#8727;]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \} \mathbin{@} 2 = 0  \Rightarrow {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>30</TD><TD><A HREF="#29">29</A></TD><TD><A
 HREF="ax-index_succ.html"
 TITLE="Rule index_succ of the paper.">ax-index_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#029314">102</SPAN></TD><TD><A NAME="30"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . 13</SPAN>
-&#8866; index[;[3, ;[2, ;[&#928;[1, &#928;[2,
-3]], ;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]]]], 3,
-&#8658;[0, &#8727;]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3;\, 2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \} \mathbin{@} 3 = 0  \Rightarrow {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>31</TD><TD><A HREF="#2">2</A></TD><TD><A
 HREF="ax-geq_zero.html"
 TITLE="Rule geq_zero of the paper.">ax-geq_zero</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#8F7D00">55</SPAN></TD><TD><A NAME="31"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . 15</SPAN>
-&#8866; &#8805;[0, 0]</TD></TR>
+<SPAN CLASS=tex>\vdash 0  \geq 0 </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>32</TD><TD><A HREF="#2">2</A></TD><TD><A
 HREF="ax-add_zero.html"
 TITLE="Rule add_zero of the paper.">ax-add_zero</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#967B00">53</SPAN></TD><TD><A NAME="32"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . . . 19</SPAN>
-&#8866; +[0, 0, 0]</TD></TR>
+<SPAN CLASS=tex>\vdash 0  + 0  = 0 </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>33</TD><TD><A HREF="#32">32</A></TD><TD><A
 HREF="ax-add_succ.html"
 TITLE="Rule add_succ of the paper.">ax-add_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#927C00">54</SPAN></TD><TD><A NAME="33"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . . 18</SPAN>
-&#8866; +[0, 1, 1]</TD></TR>
+<SPAN CLASS=tex>\vdash 0  + 1 = 1</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>34</TD><TD><A HREF="#33">33</A></TD><TD><A
 HREF="ax-add_succ.html"
 TITLE="Rule add_succ of the paper.">ax-add_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#927C00">54</SPAN></TD><TD><A NAME="34"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . 17</SPAN>
-&#8866; +[0, 2, 2]</TD></TR>
+<SPAN CLASS=tex>\vdash 0  + 2 = 2</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>35</TD><TD><A HREF="#34">34</A></TD><TD><A
 HREF="ax-add_succ.html"
 TITLE="Rule add_succ of the paper.">ax-add_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#927C00">54</SPAN></TD><TD><A NAME="35"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . 16</SPAN>
-&#8866; +[0, 3, 3]</TD></TR>
+<SPAN CLASS=tex>\vdash 0  + 3 = 3</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>36</TD><TD><A HREF="#35">35</A></TD><TD><A
 HREF="ax-add_succ.html"
 TITLE="Rule add_succ of the paper.">ax-add_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#927C00">54</SPAN></TD><TD><A NAME="36"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . 15</SPAN>
-&#8866; +[0, 4, 4]</TD></TR>
+<SPAN CLASS=tex>\vdash 0  + 4 = 4</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>37</TD><TD><A HREF="#2">2</A>, <A HREF="#31">31</A>, <A
 HREF="#36">36</A></TD><TD><A HREF="ax-shift_geq.html"
 TITLE="Rule shift_geq of the paper.">ax-shift_geq</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#4D8E00">80</SPAN></TD><TD><A NAME="37"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . 14</SPAN>
-&#8866; &#8593;[0, 4, 0, 4]</TD></TR>
+<SPAN CLASS=tex>\vdash {\uparrow}^{4}_{0 }\, 0  = 4</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>38</TD><TD><A HREF="#37">37</A>, <A
 HREF="#16">16</A></TD><TD><A HREF="ax-shift_karr.html"
 TITLE="Rule shift_karr of the paper.">ax-shift_karr</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#339000">88</SPAN></TD><TD><A NAME="38"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . 13</SPAN>
-&#8866; &#8593;[0, 4, &#8658;[0, &#8727;], &#8658;[4,
-&#8727;]]</TD></TR>
+<SPAN CLASS=tex>\vdash {\uparrow}^{4}_{0 }\, (0  \Rightarrow {\ast} ) = 4 \Rightarrow {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>39</TD><TD><A HREF="#30">30</A>, <A
 HREF="#38">38</A></TD><TD><A HREF="ax-at_index.html"
 TITLE="Rule at_index of the paper.">ax-at_index</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#009317">103</SPAN></TD><TD><A NAME="39"></A>
 <SPAN CLASS=i>. . . . . . . . . . . 12</SPAN>
-&#8866; at[;[3, ;[2, ;[&#928;[1, &#928;[2,
-3]], ;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]]]], 3,
-&#8658;[4, &#8727;]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3;\, 2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}_{3} = 4 \Rightarrow {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>40</TD><TD><A HREF="#2">2</A></TD><TD><A
 HREF="ax-name_succ.html"
 TITLE="Rule name_succ of the paper.">ax-name_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#997A00">52</SPAN></TD><TD><A NAME="40"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . . 18</SPAN>
-&#8866; name[1]</TD></TR>
+<SPAN CLASS=tex>\vdash 1\ \mathrm{name}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>41</TD><TD><A HREF="#40">40</A></TD><TD><A
 HREF="ax-name_succ.html"
 TITLE="Rule name_succ of the paper.">ax-name_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#997A00">52</SPAN></TD><TD><A NAME="41"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . 17</SPAN>
-&#8866; name[2]</TD></TR>
+<SPAN CLASS=tex>\vdash 2\ \mathrm{name}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>42</TD><TD><A HREF="#41">41</A></TD><TD><A
 HREF="ax-name_succ.html"
 TITLE="Rule name_succ of the paper.">ax-name_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#997A00">52</SPAN></TD><TD><A NAME="42"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . 16</SPAN>
-&#8866; name[3]</TD></TR>
+<SPAN CLASS=tex>\vdash 3\ \mathrm{name}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>43</TD><TD><A HREF="#42">42</A></TD><TD><A
 HREF="ax-name_succ.html"
 TITLE="Rule name_succ of the paper.">ax-name_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#997A00">52</SPAN></TD><TD><A NAME="43"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . 15</SPAN>
-&#8866; name[4]</TD></TR>
+<SPAN CLASS=tex>\vdash 4\ \mathrm{name}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>44</TD><TD><A HREF="#43">43</A></TD><TD><A
 HREF="ax-family_name.html"
 TITLE="Rule family_name of the paper.">ax-family_name</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#5C8B00">75</SPAN></TD><TD><A NAME="44"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . 14</SPAN>
-&#8866; family[4]</TD></TR>
+<SPAN CLASS=tex>\vdash 4\ \mathrm{family}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>45</TD><TD><A HREF="#44">44</A></TD><TD><A
 HREF="ax-type_family.html"
 TITLE="Rule type_family of the paper.">ax-type_family</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#6F8700">68</SPAN></TD><TD><A NAME="45"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . 13</SPAN>
-&#8866; type[4]</TD></TR>
+<SPAN CLASS=tex>\vdash 4\ \mathrm{type}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>46</TD><TD><A HREF="#45">45</A>, <A
 HREF="#1">1</A></TD><TD><A HREF="ax-kind_karr.html"
 TITLE="Rule kind_karr of the paper.">ax-kind_karr</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#648900">72</SPAN></TD><TD><A NAME="46"></A>
 <SPAN CLASS=i>. . . . . . . . . . . 12</SPAN>
-&#8866; kind[&#8658;[4, &#8727;]]</TD></TR>
+<SPAN CLASS=tex>\vdash (4 \Rightarrow {\ast} )\ \mathrm{kind}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>47</TD><TD><A HREF="#39">39</A>, <A
 HREF="#46">46</A></TD><TD><A HREF="ax-memb_name.html"
 TITLE="Rule memb_name of the paper.">ax-memb_name</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008C99">134</SPAN></TD><TD><A NAME="47"></A>
 <SPAN CLASS=i>. . . . . . . . . . 11</SPAN>
-&#8866; &#8712;[;[3, ;[2, ;[&#928;[1, &#928;[2,
-3]], ;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]]]], 3,
-&#8658;[4, &#8727;]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3;\, 2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, 3 \in 4 \Rightarrow {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>48</TD><TD>&nbsp;</TD><TD><A HREF="ax-index_zero.html"
 TITLE="Rule index_zero of the paper.">ax-index_zero</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#059311">101</SPAN></TD><TD><A NAME="48"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . 15</SPAN>
-&#8866; index[;[2, ;[&#928;[1, &#928;[2, 3]],
-;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]]], 0, 2]</TD></TR>
+<SPAN CLASS=tex>\vdash \{2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \} \mathbin{@} 0  = 2</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>49</TD><TD><A HREF="#48">48</A></TD><TD><A
 HREF="ax-index_succ.html"
 TITLE="Rule index_succ of the paper.">ax-index_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#029314">102</SPAN></TD><TD><A NAME="49"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . 14</SPAN>
-&#8866; index[;[3, ;[2, ;[&#928;[1, &#928;[2,
-3]], ;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]]]], 1,
-2]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3;\, 2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \} \mathbin{@} 1 = 2</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>50</TD><TD><A HREF="#41">41</A></TD><TD><A
 HREF="ax-geq_zero.html"
 TITLE="Rule geq_zero of the paper.">ax-geq_zero</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#8F7D00">55</SPAN></TD><TD><A NAME="50"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . 15</SPAN>
-&#8866; &#8805;[2, 0]</TD></TR>
+<SPAN CLASS=tex>\vdash 2 \geq 0 </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>51</TD><TD><A HREF="#41">41</A></TD><TD><A
 HREF="ax-add_zero.html"
 TITLE="Rule add_zero of the paper.">ax-add_zero</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#967B00">53</SPAN></TD><TD><A NAME="51"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . 17</SPAN>
-&#8866; +[2, 0, 2]</TD></TR>
+<SPAN CLASS=tex>\vdash 2 + 0  = 2</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>52</TD><TD><A HREF="#51">51</A></TD><TD><A
 HREF="ax-add_succ.html"
 TITLE="Rule add_succ of the paper.">ax-add_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#927C00">54</SPAN></TD><TD><A NAME="52"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . 16</SPAN>
-&#8866; +[2, 1, 3]</TD></TR>
+<SPAN CLASS=tex>\vdash 2 + 1 = 3</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>53</TD><TD><A HREF="#52">52</A></TD><TD><A
 HREF="ax-add_succ.html"
 TITLE="Rule add_succ of the paper.">ax-add_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#927C00">54</SPAN></TD><TD><A NAME="53"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . 15</SPAN>
-&#8866; +[2, 2, 4]</TD></TR>
+<SPAN CLASS=tex>\vdash 2 + 2 = 4</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>54</TD><TD><A HREF="#41">41</A>, <A HREF="#50">50</A>, <A
 HREF="#53">53</A></TD><TD><A HREF="ax-shift_geq.html"
 TITLE="Rule shift_geq of the paper.">ax-shift_geq</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#4D8E00">80</SPAN></TD><TD><A NAME="54"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . 14</SPAN>
-&#8866; &#8593;[0, 2, 2, 4]</TD></TR>
+<SPAN CLASS=tex>\vdash {\uparrow}^{2}_{0 }\, 2 = 4</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>55</TD><TD><A HREF="#49">49</A>, <A
 HREF="#54">54</A></TD><TD><A HREF="ax-at_index.html"
 TITLE="Rule at_index of the paper.">ax-at_index</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#009317">103</SPAN></TD><TD><A NAME="55"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . 13</SPAN>
-&#8866; at[;[3, ;[2, ;[&#928;[1, &#928;[2,
-3]], ;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]]]], 1,
-4]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3;\, 2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}_{1} = 4</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>56</TD><TD><A HREF="#55">55</A>, <A
 HREF="#45">45</A></TD><TD><A HREF="ax-synth_name.html"
 TITLE="Rule synth_name of the paper.">ax-synth_name</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008E83">129</SPAN></TD><TD><A NAME="56"></A>
 <SPAN CLASS=i>. . . . . . . . . . . 12</SPAN>
-&#8866; :&gt;[;[3, ;[2, ;[&#928;[1, &#928;[2,
-3]], ;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]]]], 1,
-4]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3;\, 2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, 1 \mathrel{\overset{\rightarrow}{:}} 4</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>57</TD><TD><A HREF="#44">44</A>, <A
 HREF="#56">56</A></TD><TD><A HREF="ax-check_family.html"
 TITLE="Rule check_family of the paper.">ax-check_family</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008D8C">131</SPAN></TD><TD><A NAME="57"></A>
 <SPAN CLASS=i>. . . . . . . . . . 11</SPAN>
-&#8866; &lt;:[;[3, ;[2, ;[&#928;[1, &#928;[2,
-3]], ;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]]]], 1,
-4]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3;\, 2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, 1 \mathrel{\overset{\leftarrow}{:}} 4</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>58</TD><TD><A HREF="#47">47</A>, <A
 HREF="#57">57</A></TD><TD><A HREF="ax-memb_app.html"
 TITLE="Rule memb_app of the paper.">ax-memb_app</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008C9D">135</SPAN></TD><TD><A NAME="58"></A>
 <SPAN CLASS=i>. . . . . . . . . 10</SPAN>
-&#8866; &#8712;[;[3, ;[2, ;[&#928;[1, &#928;[2,
-3]], ;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]]]],
-&#183;[3, 1], &#8727;]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3;\, 2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, 3\, 1 \in {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>59</TD><TD><A HREF="#30">30</A></TD><TD><A
 HREF="ax-index_succ.html"
 TITLE="Rule index_succ of the paper.">ax-index_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#029314">102</SPAN></TD><TD><A NAME="59"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . 13</SPAN>
-&#8866; index[;[&#183;[3, 1], ;[3, ;[2,
-;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0, &#8727;], ;[&#8727;,
-&#8709;]]]]]], 4, &#8658;[0, &#8727;]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3\, 1;\, 3;\, 2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \} \mathbin{@} 4 = 0  \Rightarrow {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>60</TD><TD><A HREF="#36">36</A></TD><TD><A
 HREF="ax-add_succ.html"
 TITLE="Rule add_succ of the paper.">ax-add_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#927C00">54</SPAN></TD><TD><A NAME="60"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . 15</SPAN>
-&#8866; +[0, 5, 5]</TD></TR>
+<SPAN CLASS=tex>\vdash 0  + 5 = 5</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>61</TD><TD><A HREF="#2">2</A>, <A HREF="#31">31</A>, <A
 HREF="#60">60</A></TD><TD><A HREF="ax-shift_geq.html"
 TITLE="Rule shift_geq of the paper.">ax-shift_geq</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#4D8E00">80</SPAN></TD><TD><A NAME="61"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . 14</SPAN>
-&#8866; &#8593;[0, 5, 0, 5]</TD></TR>
+<SPAN CLASS=tex>\vdash {\uparrow}^{5}_{0 }\, 0  = 5</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>62</TD><TD>&nbsp;</TD><TD><A HREF="ax-shift_star.html"
 TITLE="Rule shift_star of the paper.">ax-shift_star</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#379000">87</SPAN></TD><TD><A NAME="62"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . 14</SPAN>
-&#8866; &#8593;[0, 5, &#8727;, &#8727;]</TD></TR>
+<SPAN CLASS=tex>\vdash {\uparrow}^{5}_{0 }\, {\ast}  = {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>63</TD><TD><A HREF="#61">61</A>, <A
 HREF="#62">62</A></TD><TD><A HREF="ax-shift_karr.html"
 TITLE="Rule shift_karr of the paper.">ax-shift_karr</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#339000">88</SPAN></TD><TD><A NAME="63"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . 13</SPAN>
-&#8866; &#8593;[0, 5, &#8658;[0, &#8727;],
-&#8658;[5, &#8727;]]</TD></TR>
+<SPAN CLASS=tex>\vdash {\uparrow}^{5}_{0 }\, (0  \Rightarrow {\ast} ) = 5 \Rightarrow {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>64</TD><TD><A HREF="#59">59</A>, <A
 HREF="#63">63</A></TD><TD><A HREF="ax-at_index.html"
 TITLE="Rule at_index of the paper.">ax-at_index</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#009317">103</SPAN></TD><TD><A NAME="64"></A>
 <SPAN CLASS=i>. . . . . . . . . . . 12</SPAN>
-&#8866; at[;[&#183;[3, 1], ;[3, ;[2, ;[&#928;[1,
-&#928;[2, 3]], ;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]]]]],
-4, &#8658;[5, &#8727;]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3\, 1;\, 3;\, 2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}_{4} = 5 \Rightarrow {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>65</TD><TD><A HREF="#43">43</A></TD><TD><A
 HREF="ax-name_succ.html"
 TITLE="Rule name_succ of the paper.">ax-name_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#997A00">52</SPAN></TD><TD><A NAME="65"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . 15</SPAN>
-&#8866; name[5]</TD></TR>
+<SPAN CLASS=tex>\vdash 5\ \mathrm{name}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>66</TD><TD><A HREF="#65">65</A></TD><TD><A
 HREF="ax-family_name.html"
 TITLE="Rule family_name of the paper.">ax-family_name</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#5C8B00">75</SPAN></TD><TD><A NAME="66"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . 14</SPAN>
-&#8866; family[5]</TD></TR>
+<SPAN CLASS=tex>\vdash 5\ \mathrm{family}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>67</TD><TD><A HREF="#66">66</A></TD><TD><A
 HREF="ax-type_family.html"
 TITLE="Rule type_family of the paper.">ax-type_family</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#6F8700">68</SPAN></TD><TD><A NAME="67"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . 13</SPAN>
-&#8866; type[5]</TD></TR>
+<SPAN CLASS=tex>\vdash 5\ \mathrm{type}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>68</TD><TD><A HREF="#67">67</A>, <A
 HREF="#1">1</A></TD><TD><A HREF="ax-kind_karr.html"
 TITLE="Rule kind_karr of the paper.">ax-kind_karr</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#648900">72</SPAN></TD><TD><A NAME="68"></A>
 <SPAN CLASS=i>. . . . . . . . . . . 12</SPAN>
-&#8866; kind[&#8658;[5, &#8727;]]</TD></TR>
+<SPAN CLASS=tex>\vdash (5 \Rightarrow {\ast} )\ \mathrm{kind}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>69</TD><TD><A HREF="#64">64</A>, <A
 HREF="#68">68</A></TD><TD><A HREF="ax-memb_name.html"
 TITLE="Rule memb_name of the paper.">ax-memb_name</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008C99">134</SPAN></TD><TD><A NAME="69"></A>
 <SPAN CLASS=i>. . . . . . . . . . 11</SPAN>
-&#8866; &#8712;[;[&#183;[3, 1], ;[3, ;[2,
-;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0, &#8727;], ;[&#8727;,
-&#8709;]]]]]], 4, &#8658;[5, &#8727;]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3\, 1;\, 3;\, 2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, 4 \in 5 \Rightarrow {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>70</TD><TD>&nbsp;</TD><TD><A HREF="ax-index_zero.html"
 TITLE="Rule index_zero of the paper.">ax-index_zero</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#059311">101</SPAN></TD><TD><A NAME="70"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . 15</SPAN>
-&#8866; index[;[3, ;[2, ;[&#928;[1, &#928;[2,
-3]], ;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]]]], 0,
-3]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3;\, 2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \} \mathbin{@} 0  = 3</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>71</TD><TD><A HREF="#70">70</A></TD><TD><A
 HREF="ax-index_succ.html"
 TITLE="Rule index_succ of the paper.">ax-index_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#029314">102</SPAN></TD><TD><A NAME="71"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . 14</SPAN>
-&#8866; index[;[&#183;[3, 1], ;[3, ;[2,
-;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0, &#8727;], ;[&#8727;,
-&#8709;]]]]]], 1, 3]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3\, 1;\, 3;\, 2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \} \mathbin{@} 1 = 3</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>72</TD><TD><A HREF="#42">42</A></TD><TD><A
 HREF="ax-geq_zero.html"
 TITLE="Rule geq_zero of the paper.">ax-geq_zero</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#8F7D00">55</SPAN></TD><TD><A NAME="72"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . 15</SPAN>
-&#8866; &#8805;[3, 0]</TD></TR>
+<SPAN CLASS=tex>\vdash 3 \geq 0 </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>73</TD><TD><A HREF="#42">42</A></TD><TD><A
 HREF="ax-add_zero.html"
 TITLE="Rule add_zero of the paper.">ax-add_zero</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#967B00">53</SPAN></TD><TD><A NAME="73"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . 17</SPAN>
-&#8866; +[3, 0, 3]</TD></TR>
+<SPAN CLASS=tex>\vdash 3 + 0  = 3</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>74</TD><TD><A HREF="#73">73</A></TD><TD><A
 HREF="ax-add_succ.html"
 TITLE="Rule add_succ of the paper.">ax-add_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#927C00">54</SPAN></TD><TD><A NAME="74"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . 16</SPAN>
-&#8866; +[3, 1, 4]</TD></TR>
+<SPAN CLASS=tex>\vdash 3 + 1 = 4</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>75</TD><TD><A HREF="#74">74</A></TD><TD><A
 HREF="ax-add_succ.html"
 TITLE="Rule add_succ of the paper.">ax-add_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#927C00">54</SPAN></TD><TD><A NAME="75"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . 15</SPAN>
-&#8866; +[3, 2, 5]</TD></TR>
+<SPAN CLASS=tex>\vdash 3 + 2 = 5</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>76</TD><TD><A HREF="#42">42</A>, <A HREF="#72">72</A>, <A
 HREF="#75">75</A></TD><TD><A HREF="ax-shift_geq.html"
 TITLE="Rule shift_geq of the paper.">ax-shift_geq</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#4D8E00">80</SPAN></TD><TD><A NAME="76"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . 14</SPAN>
-&#8866; &#8593;[0, 2, 3, 5]</TD></TR>
+<SPAN CLASS=tex>\vdash {\uparrow}^{2}_{0 }\, 3 = 5</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>77</TD><TD><A HREF="#71">71</A>, <A
 HREF="#76">76</A></TD><TD><A HREF="ax-at_index.html"
 TITLE="Rule at_index of the paper.">ax-at_index</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#009317">103</SPAN></TD><TD><A NAME="77"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . 13</SPAN>
-&#8866; at[;[&#183;[3, 1], ;[3, ;[2, ;[&#928;[1,
-&#928;[2, 3]], ;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]]]]],
-1, 5]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3\, 1;\, 3;\, 2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}_{1} = 5</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>78</TD><TD><A HREF="#77">77</A>, <A
 HREF="#67">67</A></TD><TD><A HREF="ax-synth_name.html"
 TITLE="Rule synth_name of the paper.">ax-synth_name</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008E83">129</SPAN></TD><TD><A NAME="78"></A>
 <SPAN CLASS=i>. . . . . . . . . . . 12</SPAN>
-&#8866; :&gt;[;[&#183;[3, 1], ;[3, ;[2,
-;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0, &#8727;], ;[&#8727;,
-&#8709;]]]]]], 1, 5]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3\, 1;\, 3;\, 2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, 1 \mathrel{\overset{\rightarrow}{:}} 5</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>79</TD><TD><A HREF="#66">66</A>, <A
 HREF="#78">78</A></TD><TD><A HREF="ax-check_family.html"
 TITLE="Rule check_family of the paper.">ax-check_family</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008D8C">131</SPAN></TD><TD><A NAME="79"></A>
 <SPAN CLASS=i>. . . . . . . . . . 11</SPAN>
-&#8866; &lt;:[;[&#183;[3, 1], ;[3, ;[2,
-;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0, &#8727;], ;[&#8727;,
-&#8709;]]]]]], 1, 5]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3\, 1;\, 3;\, 2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, 1 \mathrel{\overset{\leftarrow}{:}} 5</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>80</TD><TD><A HREF="#69">69</A>, <A
 HREF="#79">79</A></TD><TD><A HREF="ax-memb_app.html"
 TITLE="Rule memb_app of the paper.">ax-memb_app</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008C9D">135</SPAN></TD><TD><A NAME="80"></A>
 <SPAN CLASS=i>. . . . . . . . . 10</SPAN>
-&#8866; &#8712;[;[&#183;[3, 1], ;[3, ;[2,
-;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0, &#8727;], ;[&#8727;,
-&#8709;]]]]]], &#183;[4, 1], &#8727;]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3\, 1;\, 3;\, 2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, 4\, 1 \in {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>81</TD><TD><A HREF="#58">58</A>, <A
 HREF="#80">80</A></TD><TD><A HREF="ax-memb_pi.html"
 TITLE="Rule memb_pi of the paper.">ax-memb_pi</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008CA2">136</SPAN></TD><TD><A NAME="81"></A>
 <SPAN CLASS=i>. . . . . . . . 9</SPAN>
-&#8866; &#8712;[;[3, ;[2, ;[&#928;[1, &#928;[2,
-3]], ;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]]]],
-&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#8727;]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3;\, 2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, (\Pi (3\, 1).\, 4\, 1) \in {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>82</TD><TD><A HREF="#30">30</A></TD><TD><A
 HREF="ax-index_succ.html"
 TITLE="Rule index_succ of the paper.">ax-index_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#029314">102</SPAN></TD><TD><A NAME="82"></A>
 <SPAN CLASS=i>. . . . . . . . . . . 12</SPAN>
-&#8866; index[;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-;[3, ;[2, ;[&#928;[1, &#928;[2, 3]],
-;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]]]]], 4, &#8658;[0,
-&#8727;]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{(\Pi (3\, 1).\, 4\, 1);\, 3;\, 2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \} \mathbin{@} 4 = 0  \Rightarrow {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>83</TD><TD><A HREF="#82">82</A>, <A
 HREF="#63">63</A></TD><TD><A HREF="ax-at_index.html"
 TITLE="Rule at_index of the paper.">ax-at_index</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#009317">103</SPAN></TD><TD><A NAME="83"></A>
 <SPAN CLASS=i>. . . . . . . . . . 11</SPAN>
-&#8866; at[;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-;[3, ;[2, ;[&#928;[1, &#928;[2, 3]],
-;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]]]]], 4,
-&#8658;[5, &#8727;]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{(\Pi (3\, 1).\, 4\, 1);\, 3;\, 2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}_{4} = 5 \Rightarrow {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>84</TD><TD><A HREF="#83">83</A>, <A
 HREF="#68">68</A></TD><TD><A HREF="ax-memb_name.html"
 TITLE="Rule memb_name of the paper.">ax-memb_name</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008C99">134</SPAN></TD><TD><A NAME="84"></A>
 <SPAN CLASS=i>. . . . . . . . . 10</SPAN>
-&#8866; &#8712;[;[&#928;[&#183;[3, 1], &#183;[4,
-1]], ;[3, ;[2, ;[&#928;[1, &#928;[2, 3]],
-;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]]]]], 4,
-&#8658;[5, &#8727;]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{(\Pi (3\, 1).\, 4\, 1);\, 3;\, 2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, 4 \in 5 \Rightarrow {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>85</TD><TD>&nbsp;</TD><TD><A HREF="ax-index_zero.html"
 TITLE="Rule index_zero of the paper.">ax-index_zero</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#059311">101</SPAN></TD><TD><A NAME="85"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . . 18</SPAN>
-&#8866; index[;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0,
-&#8727;], ;[&#8727;, &#8709;]]], 0, &#928;[1, &#928;[2,
-3]]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{(\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \} \mathbin{@} 0  = \Pi 1.\, \Pi 2.\, 3</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>86</TD><TD><A HREF="#85">85</A></TD><TD><A
 HREF="ax-index_succ.html"
 TITLE="Rule index_succ of the paper.">ax-index_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#029314">102</SPAN></TD><TD><A NAME="86"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . 17</SPAN>
-&#8866; index[;[2, ;[&#928;[1, &#928;[2, 3]],
-;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]]], 1, &#928;[1,
-&#928;[2, 3]]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \} \mathbin{@} 1 = \Pi 1.\, \Pi 2.\, 3</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>87</TD><TD><A HREF="#86">86</A></TD><TD><A
 HREF="ax-index_succ.html"
 TITLE="Rule index_succ of the paper.">ax-index_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#029314">102</SPAN></TD><TD><A NAME="87"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . 16</SPAN>
-&#8866; index[;[3, ;[2, ;[&#928;[1, &#928;[2,
-3]], ;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]]]], 2,
-&#928;[1, &#928;[2, 3]]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3;\, 2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \} \mathbin{@} 2 = \Pi 1.\, \Pi 2.\, 3</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>88</TD><TD><A HREF="#87">87</A></TD><TD><A
 HREF="ax-index_succ.html"
 TITLE="Rule index_succ of the paper.">ax-index_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#029314">102</SPAN></TD><TD><A NAME="88"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . 15</SPAN>
-&#8866; index[;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-;[3, ;[2, ;[&#928;[1, &#928;[2, 3]],
-;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]]]]], 3, &#928;[1,
-&#928;[2, 3]]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{(\Pi (3\, 1).\, 4\, 1);\, 3;\, 2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \} \mathbin{@} 3 = \Pi 1.\, \Pi 2.\, 3</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>89</TD><TD><A HREF="#40">40</A></TD><TD><A
 HREF="ax-geq_zero.html"
 TITLE="Rule geq_zero of the paper.">ax-geq_zero</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#8F7D00">55</SPAN></TD><TD><A NAME="89"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . 17</SPAN>
-&#8866; &#8805;[1, 0]</TD></TR>
+<SPAN CLASS=tex>\vdash 1 \geq 0 </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>90</TD><TD><A HREF="#40">40</A></TD><TD><A
 HREF="ax-add_zero.html"
 TITLE="Rule add_zero of the paper.">ax-add_zero</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#967B00">53</SPAN></TD><TD><A NAME="90"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . . . . . 21</SPAN>
-&#8866; +[1, 0, 1]</TD></TR>
+<SPAN CLASS=tex>\vdash 1 + 0  = 1</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>91</TD><TD><A HREF="#90">90</A></TD><TD><A
 HREF="ax-add_succ.html"
 TITLE="Rule add_succ of the paper.">ax-add_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#927C00">54</SPAN></TD><TD><A NAME="91"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . . . . 20</SPAN>
-&#8866; +[1, 1, 2]</TD></TR>
+<SPAN CLASS=tex>\vdash 1 + 1 = 2</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>92</TD><TD><A HREF="#91">91</A></TD><TD><A
 HREF="ax-add_succ.html"
 TITLE="Rule add_succ of the paper.">ax-add_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#927C00">54</SPAN></TD><TD><A NAME="92"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . . . 19</SPAN>
-&#8866; +[1, 2, 3]</TD></TR>
+<SPAN CLASS=tex>\vdash 1 + 2 = 3</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>93</TD><TD><A HREF="#92">92</A></TD><TD><A
 HREF="ax-add_succ.html"
 TITLE="Rule add_succ of the paper.">ax-add_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#927C00">54</SPAN></TD><TD><A NAME="93"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . . 18</SPAN>
-&#8866; +[1, 3, 4]</TD></TR>
+<SPAN CLASS=tex>\vdash 1 + 3 = 4</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>94</TD><TD><A HREF="#93">93</A></TD><TD><A
 HREF="ax-add_succ.html"
 TITLE="Rule add_succ of the paper.">ax-add_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#927C00">54</SPAN></TD><TD><A NAME="94"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . 17</SPAN>
-&#8866; +[1, 4, 5]</TD></TR>
+<SPAN CLASS=tex>\vdash 1 + 4 = 5</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>95</TD><TD><A HREF="#40">40</A>, <A HREF="#89">89</A>, <A
 HREF="#94">94</A></TD><TD><A HREF="ax-shift_geq.html"
 TITLE="Rule shift_geq of the paper.">ax-shift_geq</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#4D8E00">80</SPAN></TD><TD><A NAME="95"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . 16</SPAN>
-&#8866; &#8593;[0, 4, 1, 5]</TD></TR>
+<SPAN CLASS=tex>\vdash {\uparrow}^{4}_{0 }\, 1 = 5</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>96</TD><TD><A HREF="#89">89</A></TD><TD><A
 HREF="ax-geq_succ.html"
 TITLE="Rule geq_succ of the paper.">ax-geq_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#8C7E00">56</SPAN></TD><TD><A NAME="96"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . . 18</SPAN>
-&#8866; &#8805;[2, 1]</TD></TR>
+<SPAN CLASS=tex>\vdash 2 \geq 1</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>97</TD><TD><A HREF="#53">53</A></TD><TD><A
 HREF="ax-add_succ.html"
 TITLE="Rule add_succ of the paper.">ax-add_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#927C00">54</SPAN></TD><TD><A NAME="97"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . . . 19</SPAN>
-&#8866; +[2, 3, 5]</TD></TR>
+<SPAN CLASS=tex>\vdash 2 + 3 = 5</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>98</TD><TD><A HREF="#97">97</A></TD><TD><A
 HREF="ax-add_succ.html"
 TITLE="Rule add_succ of the paper.">ax-add_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#927C00">54</SPAN></TD><TD><A NAME="98"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . . 18</SPAN>
-&#8866; +[2, 4, 6]</TD></TR>
+<SPAN CLASS=tex>\vdash 2 + 4 = 6</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>99</TD><TD><A HREF="#41">41</A>, <A HREF="#96">96</A>, <A
 HREF="#98">98</A></TD><TD><A HREF="ax-shift_geq.html"
 TITLE="Rule shift_geq of the paper.">ax-shift_geq</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#4D8E00">80</SPAN></TD><TD><A NAME="99"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . 17</SPAN>
-&#8866; &#8593;[1, 4, 2, 6]</TD></TR>
+<SPAN CLASS=tex>\vdash {\uparrow}^{4}_{1}\, 2 = 6</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>100</TD><TD><A HREF="#96">96</A></TD><TD><A
 HREF="ax-geq_succ.html"
 TITLE="Rule geq_succ of the paper.">ax-geq_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#8C7E00">56</SPAN></TD><TD><A NAME="100"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . . 18</SPAN>
-&#8866; &#8805;[3, 2]</TD></TR>
+<SPAN CLASS=tex>\vdash 3 \geq 2</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>101</TD><TD><A HREF="#75">75</A></TD><TD><A
 HREF="ax-add_succ.html"
 TITLE="Rule add_succ of the paper.">ax-add_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#927C00">54</SPAN></TD><TD><A NAME="101"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . . . 19</SPAN>
-&#8866; +[3, 3, 6]</TD></TR>
+<SPAN CLASS=tex>\vdash 3 + 3 = 6</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>102</TD><TD><A HREF="#101">101</A></TD><TD><A
 HREF="ax-add_succ.html"
 TITLE="Rule add_succ of the paper.">ax-add_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#927C00">54</SPAN></TD><TD><A NAME="102"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . . 18</SPAN>
-&#8866; +[3, 4, 7]</TD></TR>
+<SPAN CLASS=tex>\vdash 3 + 4 = 7</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>103</TD><TD><A HREF="#42">42</A>, <A HREF="#100">100</A>, <A
 HREF="#102">102</A></TD><TD><A HREF="ax-shift_geq.html"
 TITLE="Rule shift_geq of the paper.">ax-shift_geq</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#4D8E00">80</SPAN></TD><TD><A NAME="103"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . 17</SPAN>
-&#8866; &#8593;[2, 4, 3,
-7]</TD></TR>
+<SPAN CLASS=tex>\vdash {\uparrow}^{4}_{2}\, 3 = 7</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>104</TD><TD><A HREF="#99">99</A>, <A
 HREF="#103">103</A></TD><TD><A HREF="ax-shift_pi.html"
 TITLE="Rule shift_pi of the paper.">ax-shift_pi</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#3D8F00">85</SPAN></TD><TD><A NAME="104"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . 16</SPAN>
-&#8866; &#8593;[1, 4, &#928;[2, 3],
-&#928;[6, 7]]</TD></TR>
+<SPAN CLASS=tex>\vdash {\uparrow}^{4}_{1}\, (\Pi 2.\, 3) = \Pi 6.\, 7</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>105</TD><TD><A HREF="#95">95</A>, <A
 HREF="#104">104</A></TD><TD><A HREF="ax-shift_pi.html"
 TITLE="Rule shift_pi of the paper.">ax-shift_pi</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#3D8F00">85</SPAN></TD><TD><A NAME="105"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . 15</SPAN>
-&#8866; &#8593;[0, 4, &#928;[1, &#928;[2, 3]],
-&#928;[5, &#928;[6,
-7]]]</TD></TR>
+<SPAN CLASS=tex>\vdash {\uparrow}^{4}_{0 }\, (\Pi 1.\, \Pi 2.\, 3) = \Pi 5.\, \Pi 6.\, 7</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>106</TD><TD><A HREF="#88">88</A>, <A
 HREF="#105">105</A></TD><TD><A HREF="ax-at_index.html"
 TITLE="Rule at_index of the paper.">ax-at_index</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#009317">103</SPAN></TD><TD><A NAME="106"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . 14</SPAN>
-&#8866; at[;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-;[3, ;[2, ;[&#928;[1, &#928;[2, 3]],
-;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]]]]], 3,
-&#928;[5, &#928;[6,
-7]]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{(\Pi (3\, 1).\, 4\, 1);\, 3;\, 2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}_{3} = \Pi 5.\, \Pi 6.\, 7</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>107</TD><TD><A HREF="#65">65</A></TD><TD><A
 HREF="ax-name_succ.html"
 TITLE="Rule name_succ of the paper.">ax-name_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#997A00">52</SPAN></TD><TD><A NAME="107"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . . 18</SPAN>
-&#8866; name[6]</TD></TR>
+<SPAN CLASS=tex>\vdash 6\ \mathrm{name}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>108</TD><TD><A HREF="#107">107</A></TD><TD><A
 HREF="ax-family_name.html"
 TITLE="Rule family_name of the paper.">ax-family_name</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#5C8B00">75</SPAN></TD><TD><A NAME="108"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . 17</SPAN>
-&#8866; family[6]</TD></TR>
+<SPAN CLASS=tex>\vdash 6\ \mathrm{family}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>109</TD><TD><A HREF="#108">108</A></TD><TD><A
 HREF="ax-type_family.html"
 TITLE="Rule type_family of the paper.">ax-type_family</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#6F8700">68</SPAN></TD><TD><A NAME="109"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . 16</SPAN>
-&#8866; type[6]</TD></TR>
+<SPAN CLASS=tex>\vdash 6\ \mathrm{type}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>110</TD><TD><A HREF="#107">107</A></TD><TD><A
 HREF="ax-name_succ.html"
 TITLE="Rule name_succ of the paper.">ax-name_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#997A00">52</SPAN></TD><TD><A NAME="110"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . . 18</SPAN>
-&#8866; name[7]</TD></TR>
+<SPAN CLASS=tex>\vdash 7\ \mathrm{name}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>111</TD><TD><A HREF="#110">110</A></TD><TD><A
 HREF="ax-family_name.html"
 TITLE="Rule family_name of the paper.">ax-family_name</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#5C8B00">75</SPAN></TD><TD><A NAME="111"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . 17</SPAN>
-&#8866; family[7]</TD></TR>
+<SPAN CLASS=tex>\vdash 7\ \mathrm{family}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>112</TD><TD><A HREF="#111">111</A></TD><TD><A
 HREF="ax-type_family.html"
 TITLE="Rule type_family of the paper.">ax-type_family</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#6F8700">68</SPAN></TD><TD><A NAME="112"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . 16</SPAN>
-&#8866; type[7]</TD></TR>
+<SPAN CLASS=tex>\vdash 7\ \mathrm{type}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>113</TD><TD><A HREF="#109">109</A>, <A
 HREF="#112">112</A></TD><TD><A HREF="ax-type_pi.html"
 TITLE="Rule type_pi of the paper.">ax-type_pi</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#6D8800">69</SPAN></TD><TD><A NAME="113"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . 15</SPAN>
-&#8866; type[&#928;[6, 7]]</TD></TR>
+<SPAN CLASS=tex>\vdash (\Pi 6.\, 7)\ \mathrm{type}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>114</TD><TD><A HREF="#67">67</A>, <A
 HREF="#113">113</A></TD><TD><A HREF="ax-type_pi.html"
 TITLE="Rule type_pi of the paper.">ax-type_pi</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#6D8800">69</SPAN></TD><TD><A NAME="114"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . 14</SPAN>
-&#8866; type[&#928;[5, &#928;[6,
-7]]]</TD></TR>
+<SPAN CLASS=tex>\vdash (\Pi 5.\, \Pi 6.\, 7)\ \mathrm{type}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>115</TD><TD><A HREF="#106">106</A>, <A
 HREF="#114">114</A></TD><TD><A HREF="ax-synth_name.html"
 TITLE="Rule synth_name of the paper.">ax-synth_name</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008E83">129</SPAN></TD><TD><A NAME="115"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . 13</SPAN>
-&#8866; :&gt;[;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-;[3, ;[2, ;[&#928;[1, &#928;[2, 3]],
-;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]]]]], 3,
-&#928;[5, &#928;[6,
-7]]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{(\Pi (3\, 1).\, 4\, 1);\, 3;\, 2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, 3 \mathrel{\overset{\rightarrow}{:}} \Pi 5.\, \Pi 6.\, 7</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>116</TD><TD><A HREF="#49">49</A></TD><TD><A
 HREF="ax-index_succ.html"
 TITLE="Rule index_succ of the paper.">ax-index_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#029314">102</SPAN></TD><TD><A NAME="116"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . 16</SPAN>
-&#8866; index[;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-;[3, ;[2, ;[&#928;[1, &#928;[2, 3]],
-;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]]]]], 2, 2]</TD></TR>
+<SPAN CLASS=tex>\vdash \{(\Pi (3\, 1).\, 4\, 1);\, 3;\, 2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \} \mathbin{@} 2 = 2</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>117</TD><TD><A HREF="#41">41</A>, <A HREF="#50">50</A>, <A
 HREF="#97">97</A></TD><TD><A HREF="ax-shift_geq.html"
 TITLE="Rule shift_geq of the paper.">ax-shift_geq</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#4D8E00">80</SPAN></TD><TD><A NAME="117"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . 16</SPAN>
-&#8866; &#8593;[0, 3, 2, 5]</TD></TR>
+<SPAN CLASS=tex>\vdash {\uparrow}^{3}_{0 }\, 2 = 5</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>118</TD><TD><A HREF="#116">116</A>, <A
 HREF="#117">117</A></TD><TD><A HREF="ax-at_index.html"
 TITLE="Rule at_index of the paper.">ax-at_index</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#009317">103</SPAN></TD><TD><A NAME="118"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . 15</SPAN>
-&#8866; at[;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-;[3, ;[2, ;[&#928;[1, &#928;[2, 3]],
-;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]]]]], 2,
-5]</TD></TR>
+<SPAN CLASS=tex>\vdash \{(\Pi (3\, 1).\, 4\, 1);\, 3;\, 2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}_{2} = 5</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>119</TD><TD><A HREF="#118">118</A>, <A
 HREF="#67">67</A></TD><TD><A HREF="ax-synth_name.html"
 TITLE="Rule synth_name of the paper.">ax-synth_name</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008E83">129</SPAN></TD><TD><A NAME="119"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . 14</SPAN>
-&#8866; :&gt;[;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-;[3, ;[2, ;[&#928;[1, &#928;[2, 3]],
-;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]]]]], 2,
-5]</TD></TR>
+<SPAN CLASS=tex>\vdash \{(\Pi (3\, 1).\, 4\, 1);\, 3;\, 2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, 2 \mathrel{\overset{\rightarrow}{:}} 5</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>120</TD><TD><A HREF="#66">66</A>, <A
 HREF="#119">119</A></TD><TD><A HREF="ax-check_family.html"
 TITLE="Rule check_family of the paper.">ax-check_family</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008D8C">131</SPAN></TD><TD><A NAME="120"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . 13</SPAN>
-&#8866; &lt;:[;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-;[3, ;[2, ;[&#928;[1, &#928;[2, 3]],
-;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]]]]], 2,
-5]</TD></TR>
+<SPAN CLASS=tex>\vdash \{(\Pi (3\, 1).\, 4\, 1);\, 3;\, 2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, 2 \mathrel{\overset{\leftarrow}{:}} 5</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>121</TD><TD><A HREF="#65">65</A></TD><TD><A
 HREF="ax-erase_name.html"
 TITLE="Rule erase_name of the paper.">ax-erase_name</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#009225">106</SPAN></TD><TD><A NAME="121"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . 15</SPAN>
-&#8866; erase[5, &#969;]</TD></TR>
+<SPAN CLASS=tex>\vdash \lvert 5\rvert = \omega </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>122</TD><TD><A HREF="#118">118</A>, <A
 HREF="#121">121</A></TD><TD><A HREF="ax-ar_name.html"
 TITLE="Rule ar_name of the paper.">ax-ar_name</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#009138">110</SPAN></TD><TD><A NAME="122"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . 14</SPAN>
-&#8866; ar[;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-;[3, ;[2, ;[&#928;[1, &#928;[2, 3]],
-;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]]]]], 2, &#969;]</TD></TR>
+<SPAN CLASS=tex>\vdash \{(\Pi (3\, 1).\, 4\, 1);\, 3;\, 2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, 2 \mathrel{::} \omega </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>123</TD><TD><A HREF="#65">65</A></TD><TD><A
 HREF="ax-geq_zero.html"
 TITLE="Rule geq_zero of the paper.">ax-geq_zero</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#8F7D00">55</SPAN></TD><TD><A NAME="123"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . 16</SPAN>
-&#8866; &#8805;[5, 0]</TD></TR>
+<SPAN CLASS=tex>\vdash 5 \geq 0 </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>124</TD><TD><A HREF="#123">123</A></TD><TD><A
 HREF="ax-sub_geq.html"
 TITLE="Rule sub_geq of the paper.">ax-sub_geq</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#2C9100">90</SPAN></TD><TD><A NAME="124"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . 15</SPAN>
-&#8866; sub[0, 2, 6, 5]</TD></TR>
+<SPAN CLASS=tex>\vdash [2 / 0 ]\, 6 = 5</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>125</TD><TD><A HREF="#123">123</A></TD><TD><A
 HREF="ax-geq_succ.html"
 TITLE="Rule geq_succ of the paper.">ax-geq_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#8C7E00">56</SPAN></TD><TD><A NAME="125"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . 16</SPAN>
-&#8866; &#8805;[6, 1]</TD></TR>
+<SPAN CLASS=tex>\vdash 6 \geq 1</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>126</TD><TD><A HREF="#125">125</A></TD><TD><A
 HREF="ax-sub_geq.html"
 TITLE="Rule sub_geq of the paper.">ax-sub_geq</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#2C9100">90</SPAN></TD><TD><A NAME="126"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . 15</SPAN>
-&#8866; sub[1, 2, 7,
-6]</TD></TR>
+<SPAN CLASS=tex>\vdash [2 / 1]\, 7 = 6</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>127</TD><TD><A HREF="#124">124</A>, <A
 HREF="#126">126</A></TD><TD><A HREF="ax-sub_pi.html"
 TITLE="Rule sub_pi of the paper.">ax-sub_pi</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#1A9302">95</SPAN></TD><TD><A NAME="127"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . 14</SPAN>
-&#8866; sub[0, 2, &#928;[6, 7],
-&#928;[5, 6]]</TD></TR>
+<SPAN CLASS=tex>\vdash [2 / 0 ]\, (\Pi 6.\, 7) = \Pi 5.\, 6</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>128</TD><TD><A HREF="#65">65</A></TD><TD><A
 HREF="ax-beta_prime_name.html"
 TITLE="Rule beta_prime_name of the paper.">ax-beta_prime_name</A>&nbsp;<SPAN
 CLASS=r STYLE="color:#009154">117</SPAN></TD><TD><A NAME="128"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . 15</SPAN>
-&#8866; &#946;&#8242;[5, 5]</TD></TR>
+<SPAN CLASS=tex>\vdash 5 \Downarrow 5</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>129</TD><TD><A HREF="#107">107</A></TD><TD><A
 HREF="ax-beta_prime_name.html"
 TITLE="Rule beta_prime_name of the paper.">ax-beta_prime_name</A>&nbsp;<SPAN
 CLASS=r STYLE="color:#009154">117</SPAN></TD><TD><A NAME="129"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . 15</SPAN>
-&#8866; &#946;&#8242;[6, 6]</TD></TR>
+<SPAN CLASS=tex>\vdash 6 \Downarrow 6</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>130</TD><TD><A HREF="#128">128</A>, <A
 HREF="#129">129</A></TD><TD><A HREF="ax-beta_prime_pi.html"
 TITLE="Rule beta_prime_pi of the paper.">ax-beta_prime_pi</A>&nbsp;<SPAN
 CLASS=r STYLE="color:#00906B">123</SPAN></TD><TD><A NAME="130"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . 14</SPAN>
-&#8866; &#946;&#8242;[&#928;[5, 6],
-&#928;[5, 6]]</TD></TR>
+<SPAN CLASS=tex>\vdash (\Pi 5.\, 6) \Downarrow \Pi 5.\, 6</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>131</TD><TD><A HREF="#122">122</A>, <A HREF="#127">127</A>,
 <A HREF="#130">130</A></TD><TD><A HREF="ax-subst.html"
 TITLE="Rule subst of the paper.">ax-subst</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008E7F">128</SPAN></TD><TD><A NAME="131"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . 13</SPAN>
-&#8866; subst[;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-;[3, ;[2, ;[&#928;[1, &#928;[2, 3]],
-;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]]]]], 2,
-&#928;[6, 7], &#928;[5,
-6]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{(\Pi (3\, 1).\, 4\, 1);\, 3;\, 2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, [2 / 0]\, (\Pi 6.\, 7) \rightsquigarrow \Pi 5.\, 6</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>132</TD><TD><A HREF="#115">115</A>, <A HREF="#120">120</A>,
 <A HREF="#131">131</A></TD><TD><A HREF="ax-synth_app.html"
 TITLE="Rule synth_app of the paper.">ax-synth_app</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008E87">130</SPAN></TD><TD><A NAME="132"></A>
 <SPAN CLASS=i>. . . . . . . . . . . 12</SPAN>
-&#8866; :&gt;[;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-;[3, ;[2, ;[&#928;[1, &#928;[2, 3]],
-;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]]]]], &#183;[3, 2],
-&#928;[5, 6]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{(\Pi (3\, 1).\, 4\, 1);\, 3;\, 2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, 3\, 2 \mathrel{\overset{\rightarrow}{:}} \Pi 5.\, 6</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>133</TD><TD><A HREF="#70">70</A></TD><TD><A
 HREF="ax-index_succ.html"
 TITLE="Rule index_succ of the paper.">ax-index_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#029314">102</SPAN></TD><TD><A NAME="133"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . 15</SPAN>
-&#8866; index[;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-;[3, ;[2, ;[&#928;[1, &#928;[2, 3]],
-;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]]]]], 1, 3]</TD></TR>
+<SPAN CLASS=tex>\vdash \{(\Pi (3\, 1).\, 4\, 1);\, 3;\, 2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \} \mathbin{@} 1 = 3</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>134</TD><TD><A HREF="#133">133</A>, <A
 HREF="#76">76</A></TD><TD><A HREF="ax-at_index.html"
 TITLE="Rule at_index of the paper.">ax-at_index</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#009317">103</SPAN></TD><TD><A NAME="134"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . 14</SPAN>
-&#8866; at[;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-;[3, ;[2, ;[&#928;[1, &#928;[2, 3]],
-;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]]]]], 1,
-5]</TD></TR>
+<SPAN CLASS=tex>\vdash \{(\Pi (3\, 1).\, 4\, 1);\, 3;\, 2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}_{1} = 5</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>135</TD><TD><A HREF="#134">134</A>, <A
 HREF="#67">67</A></TD><TD><A HREF="ax-synth_name.html"
 TITLE="Rule synth_name of the paper.">ax-synth_name</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008E83">129</SPAN></TD><TD><A NAME="135"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . 13</SPAN>
-&#8866; :&gt;[;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-;[3, ;[2, ;[&#928;[1, &#928;[2, 3]],
-;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]]]]], 1,
-5]</TD></TR>
+<SPAN CLASS=tex>\vdash \{(\Pi (3\, 1).\, 4\, 1);\, 3;\, 2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, 1 \mathrel{\overset{\rightarrow}{:}} 5</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>136</TD><TD><A HREF="#66">66</A>, <A
 HREF="#135">135</A></TD><TD><A HREF="ax-check_family.html"
 TITLE="Rule check_family of the paper.">ax-check_family</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008D8C">131</SPAN></TD><TD><A NAME="136"></A>
 <SPAN CLASS=i>. . . . . . . . . . . 12</SPAN>
-&#8866; &lt;:[;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-;[3, ;[2, ;[&#928;[1, &#928;[2, 3]],
-;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]]]]], 1,
-5]</TD></TR>
+<SPAN CLASS=tex>\vdash \{(\Pi (3\, 1).\, 4\, 1);\, 3;\, 2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, 1 \mathrel{\overset{\leftarrow}{:}} 5</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>137</TD><TD><A HREF="#134">134</A>, <A
 HREF="#121">121</A></TD><TD><A HREF="ax-ar_name.html"
 TITLE="Rule ar_name of the paper.">ax-ar_name</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#009138">110</SPAN></TD><TD><A NAME="137"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . 13</SPAN>
-&#8866; ar[;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-;[3, ;[2, ;[&#928;[1, &#928;[2, 3]],
-;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]]]]], 1, &#969;]</TD></TR>
+<SPAN CLASS=tex>\vdash \{(\Pi (3\, 1).\, 4\, 1);\, 3;\, 2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, 1 \mathrel{::} \omega </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>138</TD><TD><A HREF="#123">123</A></TD><TD><A
 HREF="ax-sub_geq.html"
 TITLE="Rule sub_geq of the paper.">ax-sub_geq</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#2C9100">90</SPAN></TD><TD><A NAME="138"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . 13</SPAN>
-&#8866; sub[0, 1, 6, 5]</TD></TR>
+<SPAN CLASS=tex>\vdash [1 / 0 ]\, 6 = 5</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>139</TD><TD><A HREF="#137">137</A>, <A HREF="#138">138</A>,
 <A HREF="#128">128</A></TD><TD><A HREF="ax-subst.html"
 TITLE="Rule subst of the paper.">ax-subst</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008E7F">128</SPAN></TD><TD><A NAME="139"></A>
 <SPAN CLASS=i>. . . . . . . . . . . 12</SPAN>
-&#8866; subst[;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-;[3, ;[2, ;[&#928;[1, &#928;[2, 3]],
-;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]]]]], 1, 6,
-5]</TD></TR>
+<SPAN CLASS=tex>\vdash \{(\Pi (3\, 1).\, 4\, 1);\, 3;\, 2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, [1 / 0]\, 6 \rightsquigarrow 5</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>140</TD><TD><A HREF="#132">132</A>, <A HREF="#136">136</A>,
 <A HREF="#139">139</A></TD><TD><A HREF="ax-synth_app.html"
 TITLE="Rule synth_app of the paper.">ax-synth_app</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008E87">130</SPAN></TD><TD><A NAME="140"></A>
 <SPAN CLASS=i>. . . . . . . . . . 11</SPAN>
-&#8866; :&gt;[;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-;[3, ;[2, ;[&#928;[1, &#928;[2, 3]],
-;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]]]]], &#183;[&#183;[3,
-2], 1], 5]</TD></TR>
+<SPAN CLASS=tex>\vdash \{(\Pi (3\, 1).\, 4\, 1);\, 3;\, 2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, 3\, 2\, 1 \mathrel{\overset{\rightarrow}{:}} 5</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>141</TD><TD><A HREF="#66">66</A>, <A
 HREF="#140">140</A></TD><TD><A HREF="ax-check_family.html"
 TITLE="Rule check_family of the paper.">ax-check_family</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008D8C">131</SPAN></TD><TD><A NAME="141"></A>
 <SPAN CLASS=i>. . . . . . . . . 10</SPAN>
-&#8866; &lt;:[;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-;[3, ;[2, ;[&#928;[1, &#928;[2, 3]],
-;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]]]]], &#183;[&#183;[3,
-2], 1], 5]</TD></TR>
+<SPAN CLASS=tex>\vdash \{(\Pi (3\, 1).\, 4\, 1);\, 3;\, 2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, 3\, 2\, 1 \mathrel{\overset{\leftarrow}{:}} 5</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>142</TD><TD><A HREF="#84">84</A>, <A
 HREF="#141">141</A></TD><TD><A HREF="ax-memb_app.html"
 TITLE="Rule memb_app of the paper.">ax-memb_app</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008C9D">135</SPAN></TD><TD><A NAME="142"></A>
 <SPAN CLASS=i>. . . . . . . . 9</SPAN>
-&#8866; &#8712;[;[&#928;[&#183;[3, 1], &#183;[4,
-1]], ;[3, ;[2, ;[&#928;[1, &#928;[2, 3]],
-;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]]]]], &#183;[4,
-&#183;[&#183;[3, 2], 1]], &#8727;]</TD></TR>
+<SPAN CLASS=tex>\vdash \{(\Pi (3\, 1).\, 4\, 1);\, 3;\, 2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, 4\, (3\, 2\, 1) \in {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>143</TD><TD><A HREF="#81">81</A>, <A
 HREF="#142">142</A></TD><TD><A HREF="ax-memb_pi.html"
 TITLE="Rule memb_pi of the paper.">ax-memb_pi</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008CA2">136</SPAN></TD><TD><A NAME="143"></A>
 <SPAN CLASS=i>. . . . . . . 8</SPAN>
-&#8866; &#8712;[;[3, ;[2, ;[&#928;[1, &#928;[2,
-3]], ;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]]]],
-&#928;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 2], 1]]],
-&#8727;]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3;\, 2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, (\Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1)) \in {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>144</TD><TD><A HREF="#26">26</A>, <A
 HREF="#143">143</A></TD><TD><A HREF="ax-memb_pi.html"
 TITLE="Rule memb_pi of the paper.">ax-memb_pi</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008CA2">136</SPAN></TD><TD><A NAME="144"></A>
 <SPAN CLASS=i>. . . . . . 7</SPAN>
-&#8866; &#8712;[;[2, ;[&#928;[1, &#928;[2, 3]],
-;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]]]], &#928;[3,
-&#928;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 2], 1]]]],
-&#8727;]</TD></TR>
+<SPAN CLASS=tex>\vdash \{2;\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, (\Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1)) \in {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>145</TD><TD><A HREF="#23">23</A>, <A
 HREF="#144">144</A></TD><TD><A HREF="ax-memb_pi.html"
 TITLE="Rule memb_pi of the paper.">ax-memb_pi</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008CA2">136</SPAN></TD><TD><A NAME="145"></A>
 <SPAN CLASS=i>. . . . . 6</SPAN>
-&#8866; &#8712;[;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0,
-&#8727;], ;[&#8727;, &#8709;]]], &#928;[2, &#928;[3,
-&#928;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 2], 1]]]]],
-&#8727;]</TD></TR>
+<SPAN CLASS=tex>\vdash \{(\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, (\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1)) \in {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>146</TD><TD><A HREF="#21">21</A></TD><TD><A
 HREF="ax-index_succ.html"
 TITLE="Rule index_succ of the paper.">ax-index_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#029314">102</SPAN></TD><TD><A NAME="146"></A>
 <SPAN CLASS=i>. . . . . . . . 9</SPAN>
-&#8866; index[;[&#928;[2, &#928;[3,
-&#928;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 2], 1]]]]],
-;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0, &#8727;], ;[&#8727;,
-&#8709;]]]], 3, &#8727;]</TD></TR>
+<SPAN CLASS=tex>\vdash \{(\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1));\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \} \mathbin{@} 3 = {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>147</TD><TD><A HREF="#146">146</A>, <A
 HREF="#16">16</A></TD><TD><A HREF="ax-at_index.html"
 TITLE="Rule at_index of the paper.">ax-at_index</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#009317">103</SPAN></TD><TD><A NAME="147"></A>
 <SPAN CLASS=i>. . . . . . . 8</SPAN>
-&#8866; at[;[&#928;[2, &#928;[3,
-&#928;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 2], 1]]]]],
-;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0, &#8727;], ;[&#8727;,
-&#8709;]]]], 3, &#8727;]</TD></TR>
+<SPAN CLASS=tex>\vdash \{(\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1));\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}_{3} = {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>148</TD><TD><A HREF="#147">147</A>, <A
 HREF="#1">1</A></TD><TD><A HREF="ax-memb_name.html"
 TITLE="Rule memb_name of the paper.">ax-memb_name</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008C99">134</SPAN></TD><TD><A NAME="148"></A>
 <SPAN CLASS=i>. . . . . . 7</SPAN>
-&#8866; &#8712;[;[&#928;[2, &#928;[3,
-&#928;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 2], 1]]]]],
-;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0, &#8727;], ;[&#8727;,
-&#8709;]]]], 3, &#8727;]</TD></TR>
+<SPAN CLASS=tex>\vdash \{(\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1));\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, 3 \in {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>149</TD><TD><A HREF="#42">42</A></TD><TD><A
 HREF="ax-family_name.html"
 TITLE="Rule family_name of the paper.">ax-family_name</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#5C8B00">75</SPAN></TD><TD><A NAME="149"></A>
 <SPAN CLASS=i>. . . . . . . . 9</SPAN>
-&#8866; family[3]</TD></TR>
+<SPAN CLASS=tex>\vdash 3\ \mathrm{family}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>150</TD><TD><A HREF="#41">41</A></TD><TD><A
 HREF="ax-family_name.html"
 TITLE="Rule family_name of the paper.">ax-family_name</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#5C8B00">75</SPAN></TD><TD><A NAME="150"></A>
 <SPAN CLASS=i>. . . . . . . . . . . 12</SPAN>
-&#8866; family[2]</TD></TR>
+<SPAN CLASS=tex>\vdash 2\ \mathrm{family}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>151</TD><TD><A HREF="#3">3</A></TD><TD><A
 HREF="ax-canonical_family.html"
 TITLE="Rule canonical_family of the paper.">ax-canonical_family</A>&nbsp;<SPAN
 CLASS=r STYLE="color:#568C00">77</SPAN></TD><TD><A NAME="151"></A>
 <SPAN CLASS=i>. . . . . . . . . . . 12</SPAN>
-&#8866; canonical[0]</TD></TR>
+<SPAN CLASS=tex>\vdash 0 \ \mathrm{canonical}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>152</TD><TD><A HREF="#150">150</A>, <A
 HREF="#151">151</A></TD><TD><A HREF="ax-family_app.html"
 TITLE="Rule family_app of the paper.">ax-family_app</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#598C00">76</SPAN></TD><TD><A NAME="152"></A>
 <SPAN CLASS=i>. . . . . . . . . . 11</SPAN>
-&#8866; family[&#183;[2, 0]]</TD></TR>
+<SPAN CLASS=tex>\vdash 2\, 0 \ \mathrm{family}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>153</TD><TD><A HREF="#152">152</A>, <A
 HREF="#151">151</A></TD><TD><A HREF="ax-family_app.html"
 TITLE="Rule family_app of the paper.">ax-family_app</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#598C00">76</SPAN></TD><TD><A NAME="153"></A>
 <SPAN CLASS=i>. . . . . . . . . 10</SPAN>
-&#8866; family[&#183;[&#183;[2, 0], 0]]</TD></TR>
+<SPAN CLASS=tex>\vdash 2\, 0 \, 0 \ \mathrm{family}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>154</TD><TD><A HREF="#153">153</A></TD><TD><A
 HREF="ax-canonical_family.html"
 TITLE="Rule canonical_family of the paper.">ax-canonical_family</A>&nbsp;<SPAN
 CLASS=r STYLE="color:#568C00">77</SPAN></TD><TD><A NAME="154"></A>
 <SPAN CLASS=i>. . . . . . . . 9</SPAN>
-&#8866; canonical[&#183;[&#183;[2, 0], 0]]</TD></TR>
+<SPAN CLASS=tex>\vdash 2\, 0 \, 0 \ \mathrm{canonical}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>155</TD><TD><A HREF="#149">149</A>, <A
 HREF="#154">154</A></TD><TD><A HREF="ax-family_app.html"
 TITLE="Rule family_app of the paper.">ax-family_app</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#598C00">76</SPAN></TD><TD><A NAME="155"></A>
 <SPAN CLASS=i>. . . . . . . 8</SPAN>
-&#8866; family[&#183;[3, &#183;[&#183;[2, 0], 0]]]</TD></TR>
+<SPAN CLASS=tex>\vdash 3\, (2\, 0 \, 0 )\ \mathrm{family}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>156</TD><TD>&nbsp;</TD><TD><A HREF="ax-index_zero.html"
 TITLE="Rule index_zero of the paper.">ax-index_zero</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#059311">101</SPAN></TD><TD><A NAME="156"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . 14</SPAN>
-&#8866; index[;[&#928;[2, &#928;[3,
-&#928;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 2], 1]]]]],
-;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0, &#8727;], ;[&#8727;,
-&#8709;]]]], 0, &#928;[2, &#928;[3,
-&#928;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 2], 1]]]]]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{(\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1));\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \} \mathbin{@} 0  = \Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1)</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>157</TD><TD><A HREF="#156">156</A></TD><TD><A
 HREF="ax-index_succ.html"
 TITLE="Rule index_succ of the paper.">ax-index_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#029314">102</SPAN></TD><TD><A NAME="157"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . 13</SPAN>
-&#8866; index[;[3, ;[&#928;[2, &#928;[3,
-&#928;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 2], 1]]]]],
-;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0, &#8727;], ;[&#8727;,
-&#8709;]]]]], 1, &#928;[2, &#928;[3,
-&#928;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 2], 1]]]]]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3;\, (\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1));\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \} \mathbin{@} 1 = \Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1)</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>158</TD><TD><A HREF="#50">50</A></TD><TD><A
 HREF="ax-geq_succ.html"
 TITLE="Rule geq_succ of the paper.">ax-geq_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#8C7E00">56</SPAN></TD><TD><A NAME="158"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . 16</SPAN>
-&#8866; &#8805;[3, 1]</TD></TR>
+<SPAN CLASS=tex>\vdash 3 \geq 1</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>159</TD><TD><A HREF="#42">42</A>, <A HREF="#158">158</A>, <A
 HREF="#75">75</A></TD><TD><A HREF="ax-shift_geq.html"
 TITLE="Rule shift_geq of the paper.">ax-shift_geq</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#4D8E00">80</SPAN></TD><TD><A NAME="159"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . 15</SPAN>
-&#8866; &#8593;[1, 2, 3, 5]</TD></TR>
+<SPAN CLASS=tex>\vdash {\uparrow}^{2}_{1}\, 3 = 5</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>160</TD><TD><A HREF="#42">42</A>, <A HREF="#100">100</A>, <A
 HREF="#75">75</A></TD><TD><A HREF="ax-shift_geq.html"
 TITLE="Rule shift_geq of the paper.">ax-shift_geq</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#4D8E00">80</SPAN></TD><TD><A NAME="160"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . . 18</SPAN>
-&#8866; &#8593;[2, 2, 3, 5]</TD></TR>
+<SPAN CLASS=tex>\vdash {\uparrow}^{2}_{2}\, 3 = 5</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>161</TD><TD><A HREF="#2">2</A></TD><TD><A
 HREF="ax-lt_zero.html"
 TITLE="Rule lt_zero of the paper.">ax-lt_zero</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#897F00">57</SPAN></TD><TD><A NAME="161"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . . . . 20</SPAN>
-&#8866; &lt;[0, 1]</TD></TR>
+<SPAN CLASS=tex>\vdash 0  &lt; 1</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>162</TD><TD><A HREF="#161">161</A></TD><TD><A
 HREF="ax-lt_succ.html"
 TITLE="Rule lt_succ of the paper.">ax-lt_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#868000">58</SPAN></TD><TD><A NAME="162"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . . . 19</SPAN>
-&#8866; &lt;[1, 2]</TD></TR>
+<SPAN CLASS=tex>\vdash 1 &lt; 2</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>163</TD><TD><A HREF="#40">40</A>, <A
 HREF="#162">162</A></TD><TD><A HREF="ax-shift_lt.html"
 TITLE="Rule shift_lt of the paper.">ax-shift_lt</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#4A8E00">81</SPAN></TD><TD><A NAME="163"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . . 18</SPAN>
-&#8866; &#8593;[2, 2, 1, 1]</TD></TR>
+<SPAN CLASS=tex>\vdash {\uparrow}^{2}_{2}\, 1 = 1</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>164</TD><TD><A HREF="#160">160</A>, <A
 HREF="#163">163</A></TD><TD><A HREF="ax-shift_app.html"
 TITLE="Rule shift_app of the paper.">ax-shift_app</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#478E00">82</SPAN></TD><TD><A NAME="164"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . 17</SPAN>
-&#8866; &#8593;[2, 2, &#183;[3, 1],
-&#183;[5, 1]]</TD></TR>
+<SPAN CLASS=tex>\vdash {\uparrow}^{2}_{2}\, 3\, 1 = 5\, 1</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>165</TD><TD><A HREF="#100">100</A></TD><TD><A
 HREF="ax-geq_succ.html"
 TITLE="Rule geq_succ of the paper.">ax-geq_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#8C7E00">56</SPAN></TD><TD><A NAME="165"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . . . 19</SPAN>
-&#8866; &#8805;[4, 3]</TD></TR>
+<SPAN CLASS=tex>\vdash 4 \geq 3</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>166</TD><TD><A HREF="#43">43</A></TD><TD><A
 HREF="ax-add_zero.html"
 TITLE="Rule add_zero of the paper.">ax-add_zero</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#967B00">53</SPAN></TD><TD><A NAME="166"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . . . . . 21</SPAN>
-&#8866; +[4, 0, 4]</TD></TR>
+<SPAN CLASS=tex>\vdash 4 + 0  = 4</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>167</TD><TD><A HREF="#166">166</A></TD><TD><A
 HREF="ax-add_succ.html"
 TITLE="Rule add_succ of the paper.">ax-add_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#927C00">54</SPAN></TD><TD><A NAME="167"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . . . . 20</SPAN>
-&#8866; +[4, 1, 5]</TD></TR>
+<SPAN CLASS=tex>\vdash 4 + 1 = 5</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>168</TD><TD><A HREF="#167">167</A></TD><TD><A
 HREF="ax-add_succ.html"
 TITLE="Rule add_succ of the paper.">ax-add_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#927C00">54</SPAN></TD><TD><A NAME="168"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . . . 19</SPAN>
-&#8866; +[4, 2, 6]</TD></TR>
+<SPAN CLASS=tex>\vdash 4 + 2 = 6</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>169</TD><TD><A HREF="#43">43</A>, <A HREF="#165">165</A>, <A
 HREF="#168">168</A></TD><TD><A HREF="ax-shift_geq.html"
 TITLE="Rule shift_geq of the paper.">ax-shift_geq</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#4D8E00">80</SPAN></TD><TD><A NAME="169"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . . 18</SPAN>
-&#8866; &#8593;[3, 2, 4,
-6]</TD></TR>
+<SPAN CLASS=tex>\vdash {\uparrow}^{2}_{3}\, 4 = 6</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>170</TD><TD><A HREF="#40">40</A></TD><TD><A
 HREF="ax-lt_zero.html"
 TITLE="Rule lt_zero of the paper.">ax-lt_zero</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#897F00">57</SPAN></TD><TD><A NAME="170"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . . . . 20</SPAN>
-&#8866; &lt;[0, 2]</TD></TR>
+<SPAN CLASS=tex>\vdash 0  &lt; 2</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>171</TD><TD><A HREF="#170">170</A></TD><TD><A
 HREF="ax-lt_succ.html"
 TITLE="Rule lt_succ of the paper.">ax-lt_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#868000">58</SPAN></TD><TD><A NAME="171"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . . . 19</SPAN>
-&#8866; &lt;[1, 3]</TD></TR>
+<SPAN CLASS=tex>\vdash 1 &lt; 3</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>172</TD><TD><A HREF="#40">40</A>, <A
 HREF="#171">171</A></TD><TD><A HREF="ax-shift_lt.html"
 TITLE="Rule shift_lt of the paper.">ax-shift_lt</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#4A8E00">81</SPAN></TD><TD><A NAME="172"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . . 18</SPAN>
-&#8866; &#8593;[3, 2, 1, 1]</TD></TR>
+<SPAN CLASS=tex>\vdash {\uparrow}^{2}_{3}\, 1 = 1</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>173</TD><TD><A HREF="#169">169</A>, <A
 HREF="#172">172</A></TD><TD><A HREF="ax-shift_app.html"
 TITLE="Rule shift_app of the paper.">ax-shift_app</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#478E00">82</SPAN></TD><TD><A NAME="173"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . 17</SPAN>
-&#8866; &#8593;[3, 2, &#183;[4, 1],
-&#183;[6, 1]]</TD></TR>
+<SPAN CLASS=tex>\vdash {\uparrow}^{2}_{3}\, 4\, 1 = 6\, 1</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>174</TD><TD><A HREF="#164">164</A>, <A
 HREF="#173">173</A></TD><TD><A HREF="ax-shift_pi.html"
 TITLE="Rule shift_pi of the paper.">ax-shift_pi</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#3D8F00">85</SPAN></TD><TD><A NAME="174"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . 16</SPAN>
-&#8866; &#8593;[2, 2, &#928;[&#183;[3, 1],
-&#183;[4, 1]], &#928;[&#183;[5, 1],
-&#183;[6, 1]]]</TD></TR>
+<SPAN CLASS=tex>\vdash {\uparrow}^{2}_{2}\, (\Pi (3\, 1).\, 4\, 1) = \Pi (5\, 1).\, 6\, 1</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>175</TD><TD><A HREF="#31">31</A></TD><TD><A
 HREF="ax-geq_succ.html"
 TITLE="Rule geq_succ of the paper.">ax-geq_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#8C7E00">56</SPAN></TD><TD><A NAME="175"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . . . . . . 22</SPAN>
-&#8866; &#8805;[1, 1]</TD></TR>
+<SPAN CLASS=tex>\vdash 1 \geq 1</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>176</TD><TD><A HREF="#175">175</A></TD><TD><A
 HREF="ax-geq_succ.html"
 TITLE="Rule geq_succ of the paper.">ax-geq_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#8C7E00">56</SPAN></TD><TD><A NAME="176"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . . . . . 21</SPAN>
-&#8866; &#8805;[2, 2]</TD></TR>
+<SPAN CLASS=tex>\vdash 2 \geq 2</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>177</TD><TD><A HREF="#176">176</A></TD><TD><A
 HREF="ax-geq_succ.html"
 TITLE="Rule geq_succ of the paper.">ax-geq_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#8C7E00">56</SPAN></TD><TD><A NAME="177"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . . . . 20</SPAN>
-&#8866; &#8805;[3, 3]</TD></TR>
+<SPAN CLASS=tex>\vdash 3 \geq 3</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>178</TD><TD><A HREF="#42">42</A>, <A HREF="#177">177</A>, <A
 HREF="#75">75</A></TD><TD><A HREF="ax-shift_geq.html"
 TITLE="Rule shift_geq of the paper.">ax-shift_geq</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#4D8E00">80</SPAN></TD><TD><A NAME="178"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . . . 19</SPAN>
-&#8866; &#8593;[3, 2, 3, 5]</TD></TR>
+<SPAN CLASS=tex>\vdash {\uparrow}^{2}_{3}\, 3 = 5</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>179</TD><TD><A HREF="#162">162</A></TD><TD><A
 HREF="ax-lt_succ.html"
 TITLE="Rule lt_succ of the paper.">ax-lt_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#868000">58</SPAN></TD><TD><A NAME="179"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . . . . 20</SPAN>
-&#8866; &lt;[2, 3]</TD></TR>
+<SPAN CLASS=tex>\vdash 2 &lt; 3</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>180</TD><TD><A HREF="#41">41</A>, <A
 HREF="#179">179</A></TD><TD><A HREF="ax-shift_lt.html"
 TITLE="Rule shift_lt of the paper.">ax-shift_lt</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#4A8E00">81</SPAN></TD><TD><A NAME="180"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . . . 19</SPAN>
-&#8866; &#8593;[3, 2, 2, 2]</TD></TR>
+<SPAN CLASS=tex>\vdash {\uparrow}^{2}_{3}\, 2 = 2</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>181</TD><TD><A HREF="#178">178</A>, <A
 HREF="#180">180</A></TD><TD><A HREF="ax-shift_app.html"
 TITLE="Rule shift_app of the paper.">ax-shift_app</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#478E00">82</SPAN></TD><TD><A NAME="181"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . . 18</SPAN>
-&#8866; &#8593;[3, 2, &#183;[3, 2],
-&#183;[5, 2]]</TD></TR>
+<SPAN CLASS=tex>\vdash {\uparrow}^{2}_{3}\, 3\, 2 = 5\, 2</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>182</TD><TD><A HREF="#181">181</A>, <A
 HREF="#172">172</A></TD><TD><A HREF="ax-shift_app.html"
 TITLE="Rule shift_app of the paper.">ax-shift_app</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#478E00">82</SPAN></TD><TD><A NAME="182"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . 17</SPAN>
-&#8866; &#8593;[3, 2, &#183;[&#183;[3, 2], 1],
-&#183;[&#183;[5, 2], 1]]</TD></TR>
+<SPAN CLASS=tex>\vdash {\uparrow}^{2}_{3}\, 3\, 2\, 1 = 5\, 2\, 1</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>183</TD><TD><A HREF="#169">169</A>, <A
 HREF="#182">182</A></TD><TD><A HREF="ax-shift_app.html"
 TITLE="Rule shift_app of the paper.">ax-shift_app</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#478E00">82</SPAN></TD><TD><A NAME="183"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . 16</SPAN>
-&#8866; &#8593;[3, 2, &#183;[4,
-&#183;[&#183;[3, 2], 1]], &#183;[6,
-&#183;[&#183;[5, 2], 1]]]</TD></TR>
+<SPAN CLASS=tex>\vdash {\uparrow}^{2}_{3}\, 4\, (3\, 2\, 1) = 6\, (5\, 2\, 1)</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>184</TD><TD><A HREF="#174">174</A>, <A
 HREF="#183">183</A></TD><TD><A HREF="ax-shift_pi.html"
 TITLE="Rule shift_pi of the paper.">ax-shift_pi</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#3D8F00">85</SPAN></TD><TD><A NAME="184"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . 15</SPAN>
-&#8866; &#8593;[2, 2, &#928;[&#928;[&#183;[3, 1],
-&#183;[4, 1]], &#183;[4, &#183;[&#183;[3,
-2], 1]]], &#928;[&#928;[&#183;[5, 1],
-&#183;[6, 1]], &#183;[6,
-&#183;[&#183;[5, 2], 1]]]]</TD></TR>
+<SPAN CLASS=tex>\vdash {\uparrow}^{2}_{2}\, (\Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1)) = \Pi (\Pi (5\, 1).\, 6\, 1).\, 6\, (5\, 2\, 1)</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>185</TD><TD><A HREF="#159">159</A>, <A
 HREF="#184">184</A></TD><TD><A HREF="ax-shift_pi.html"
 TITLE="Rule shift_pi of the paper.">ax-shift_pi</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#3D8F00">85</SPAN></TD><TD><A NAME="185"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . 14</SPAN>
-&#8866; &#8593;[1, 2, &#928;[3,
-&#928;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 2], 1]]]],
-&#928;[5, &#928;[&#928;[&#183;[5, 1],
-&#183;[6, 1]], &#183;[6,
-&#183;[&#183;[5, 2], 1]]]]]</TD></TR>
+<SPAN CLASS=tex>\vdash {\uparrow}^{2}_{1}\, (\Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1)) = \Pi 5.\, \Pi (\Pi (5\, 1).\, 6\, 1).\, 6\, (5\, 2\, 1)</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>186</TD><TD><A HREF="#54">54</A>, <A
 HREF="#185">185</A></TD><TD><A HREF="ax-shift_pi.html"
 TITLE="Rule shift_pi of the paper.">ax-shift_pi</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#3D8F00">85</SPAN></TD><TD><A NAME="186"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . 13</SPAN>
-&#8866; &#8593;[0, 2, &#928;[2, &#928;[3,
-&#928;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 2], 1]]]]],
-&#928;[4, &#928;[5,
-&#928;[&#928;[&#183;[5, 1], &#183;[6,
-1]], &#183;[6, &#183;[&#183;[5, 2],
-1]]]]]]</TD></TR>
+<SPAN CLASS=tex>\vdash {\uparrow}^{2}_{0 }\, (\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1)) = \Pi 4.\, \Pi 5.\, \Pi (\Pi (5\, 1).\, 6\, 1).\, 6\, (5\, 2\, 1)</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>187</TD><TD><A HREF="#157">157</A>, <A
 HREF="#186">186</A></TD><TD><A HREF="ax-at_index.html"
 TITLE="Rule at_index of the paper.">ax-at_index</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#009317">103</SPAN></TD><TD><A NAME="187"></A>
 <SPAN CLASS=i>. . . . . . . . . . . 12</SPAN>
-&#8866; at[;[3, ;[&#928;[2, &#928;[3,
-&#928;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 2], 1]]]]],
-;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0, &#8727;], ;[&#8727;,
-&#8709;]]]]], 1, &#928;[4, &#928;[5,
-&#928;[&#928;[&#183;[5, 1], &#183;[6,
-1]], &#183;[6, &#183;[&#183;[5, 2],
-1]]]]]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3;\, (\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1));\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}_{1} = \Pi 4.\, \Pi 5.\, \Pi (\Pi (5\, 1).\, 6\, 1).\, 6\, (5\, 2\, 1)</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>188</TD><TD><A HREF="#40">40</A></TD><TD><A
 HREF="ax-family_name.html"
 TITLE="Rule family_name of the paper.">ax-family_name</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#5C8B00">75</SPAN></TD><TD><A NAME="188"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . . . 19</SPAN>
-&#8866; family[1]</TD></TR>
+<SPAN CLASS=tex>\vdash 1\ \mathrm{family}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>189</TD><TD><A HREF="#188">188</A></TD><TD><A
 HREF="ax-canonical_family.html"
 TITLE="Rule canonical_family of the paper.">ax-canonical_family</A>&nbsp;<SPAN
 CLASS=r STYLE="color:#568C00">77</SPAN></TD><TD><A NAME="189"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . . 18</SPAN>
-&#8866; canonical[1]</TD></TR>
+<SPAN CLASS=tex>\vdash 1\ \mathrm{canonical}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>190</TD><TD><A HREF="#66">66</A>, <A
 HREF="#189">189</A></TD><TD><A HREF="ax-family_app.html"
 TITLE="Rule family_app of the paper.">ax-family_app</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#598C00">76</SPAN></TD><TD><A NAME="190"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . 17</SPAN>
-&#8866; family[&#183;[5, 1]]</TD></TR>
+<SPAN CLASS=tex>\vdash 5\, 1\ \mathrm{family}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>191</TD><TD><A HREF="#190">190</A></TD><TD><A
 HREF="ax-type_family.html"
 TITLE="Rule type_family of the paper.">ax-type_family</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#6F8700">68</SPAN></TD><TD><A NAME="191"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . 16</SPAN>
-&#8866; type[&#183;[5, 1]]</TD></TR>
+<SPAN CLASS=tex>\vdash 5\, 1\ \mathrm{type}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>192</TD><TD><A HREF="#108">108</A>, <A
 HREF="#189">189</A></TD><TD><A HREF="ax-family_app.html"
 TITLE="Rule family_app of the paper.">ax-family_app</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#598C00">76</SPAN></TD><TD><A NAME="192"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . 17</SPAN>
-&#8866; family[&#183;[6, 1]]</TD></TR>
+<SPAN CLASS=tex>\vdash 6\, 1\ \mathrm{family}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>193</TD><TD><A HREF="#192">192</A></TD><TD><A
 HREF="ax-type_family.html"
 TITLE="Rule type_family of the paper.">ax-type_family</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#6F8700">68</SPAN></TD><TD><A NAME="193"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . 16</SPAN>
-&#8866; type[&#183;[6, 1]]</TD></TR>
+<SPAN CLASS=tex>\vdash 6\, 1\ \mathrm{type}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>194</TD><TD><A HREF="#191">191</A>, <A
 HREF="#193">193</A></TD><TD><A HREF="ax-type_pi.html"
 TITLE="Rule type_pi of the paper.">ax-type_pi</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#6D8800">69</SPAN></TD><TD><A NAME="194"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . 15</SPAN>
-&#8866; type[&#928;[&#183;[5, 1], &#183;[6,
-1]]]</TD></TR>
+<SPAN CLASS=tex>\vdash (\Pi (5\, 1).\, 6\, 1)\ \mathrm{type}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>195</TD><TD><A HREF="#150">150</A></TD><TD><A
 HREF="ax-canonical_family.html"
 TITLE="Rule canonical_family of the paper.">ax-canonical_family</A>&nbsp;<SPAN
 CLASS=r STYLE="color:#568C00">77</SPAN></TD><TD><A NAME="195"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . . . . 20</SPAN>
-&#8866; canonical[2]</TD></TR>
+<SPAN CLASS=tex>\vdash 2\ \mathrm{canonical}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>196</TD><TD><A HREF="#66">66</A>, <A
 HREF="#195">195</A></TD><TD><A HREF="ax-family_app.html"
 TITLE="Rule family_app of the paper.">ax-family_app</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#598C00">76</SPAN></TD><TD><A NAME="196"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . . . 19</SPAN>
-&#8866; family[&#183;[5, 2]]</TD></TR>
+<SPAN CLASS=tex>\vdash 5\, 2\ \mathrm{family}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>197</TD><TD><A HREF="#196">196</A>, <A
 HREF="#189">189</A></TD><TD><A HREF="ax-family_app.html"
 TITLE="Rule family_app of the paper.">ax-family_app</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#598C00">76</SPAN></TD><TD><A NAME="197"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . . 18</SPAN>
-&#8866; family[&#183;[&#183;[5, 2], 1]]</TD></TR>
+<SPAN CLASS=tex>\vdash 5\, 2\, 1\ \mathrm{family}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>198</TD><TD><A HREF="#197">197</A></TD><TD><A
 HREF="ax-canonical_family.html"
 TITLE="Rule canonical_family of the paper.">ax-canonical_family</A>&nbsp;<SPAN
 CLASS=r STYLE="color:#568C00">77</SPAN></TD><TD><A NAME="198"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . 17</SPAN>
-&#8866; canonical[&#183;[&#183;[5, 2], 1]]</TD></TR>
+<SPAN CLASS=tex>\vdash 5\, 2\, 1\ \mathrm{canonical}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>199</TD><TD><A HREF="#108">108</A>, <A
 HREF="#198">198</A></TD><TD><A HREF="ax-family_app.html"
 TITLE="Rule family_app of the paper.">ax-family_app</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#598C00">76</SPAN></TD><TD><A NAME="199"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . 16</SPAN>
-&#8866; family[&#183;[6, &#183;[&#183;[5,
-2], 1]]]</TD></TR>
+<SPAN CLASS=tex>\vdash 6\, (5\, 2\, 1)\ \mathrm{family}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>200</TD><TD><A HREF="#199">199</A></TD><TD><A
 HREF="ax-type_family.html"
 TITLE="Rule type_family of the paper.">ax-type_family</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#6F8700">68</SPAN></TD><TD><A NAME="200"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . 15</SPAN>
-&#8866; type[&#183;[6, &#183;[&#183;[5,
-2], 1]]]</TD></TR>
+<SPAN CLASS=tex>\vdash 6\, (5\, 2\, 1)\ \mathrm{type}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>201</TD><TD><A HREF="#194">194</A>, <A
 HREF="#200">200</A></TD><TD><A HREF="ax-type_pi.html"
 TITLE="Rule type_pi of the paper.">ax-type_pi</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#6D8800">69</SPAN></TD><TD><A NAME="201"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . 14</SPAN>
-&#8866; type[&#928;[&#928;[&#183;[5, 1],
-&#183;[6, 1]], &#183;[6,
-&#183;[&#183;[5, 2], 1]]]]</TD></TR>
+<SPAN CLASS=tex>\vdash (\Pi (\Pi (5\, 1).\, 6\, 1).\, 6\, (5\, 2\, 1))\ \mathrm{type}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>202</TD><TD><A HREF="#67">67</A>, <A
 HREF="#201">201</A></TD><TD><A HREF="ax-type_pi.html"
 TITLE="Rule type_pi of the paper.">ax-type_pi</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#6D8800">69</SPAN></TD><TD><A NAME="202"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . 13</SPAN>
-&#8866; type[&#928;[5, &#928;[&#928;[&#183;[5,
-1], &#183;[6, 1]], &#183;[6,
-&#183;[&#183;[5, 2], 1]]]]]</TD></TR>
+<SPAN CLASS=tex>\vdash (\Pi 5.\, \Pi (\Pi (5\, 1).\, 6\, 1).\, 6\, (5\, 2\, 1))\ \mathrm{type}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>203</TD><TD><A HREF="#45">45</A>, <A
 HREF="#202">202</A></TD><TD><A HREF="ax-type_pi.html"
 TITLE="Rule type_pi of the paper.">ax-type_pi</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#6D8800">69</SPAN></TD><TD><A NAME="203"></A>
 <SPAN CLASS=i>. . . . . . . . . . . 12</SPAN>
-&#8866; type[&#928;[4, &#928;[5,
-&#928;[&#928;[&#183;[5, 1], &#183;[6,
-1]], &#183;[6, &#183;[&#183;[5, 2],
-1]]]]]]</TD></TR>
+<SPAN CLASS=tex>\vdash (\Pi 4.\, \Pi 5.\, \Pi (\Pi (5\, 1).\, 6\, 1).\, 6\, (5\, 2\, 1))\ \mathrm{type}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>204</TD><TD><A HREF="#187">187</A>, <A
 HREF="#203">203</A></TD><TD><A HREF="ax-synth_name.html"
 TITLE="Rule synth_name of the paper.">ax-synth_name</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008E83">129</SPAN></TD><TD><A NAME="204"></A>
 <SPAN CLASS=i>. . . . . . . . . . 11</SPAN>
-&#8866; :&gt;[;[3, ;[&#928;[2, &#928;[3,
-&#928;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 2], 1]]]]],
-;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0, &#8727;], ;[&#8727;,
-&#8709;]]]]], 1, &#928;[4, &#928;[5,
-&#928;[&#928;[&#183;[5, 1], &#183;[6,
-1]], &#183;[6, &#183;[&#183;[5, 2],
-1]]]]]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3;\, (\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1));\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, 1 \mathrel{\overset{\rightarrow}{:}} \Pi 4.\, \Pi 5.\, \Pi (\Pi (5\, 1).\, 6\, 1).\, 6\, (5\, 2\, 1)</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>205</TD><TD>&nbsp;</TD><TD><A HREF="ax-index_zero.html"
 TITLE="Rule index_zero of the paper.">ax-index_zero</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#059311">101</SPAN></TD><TD><A NAME="205"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . 14</SPAN>
-&#8866; index[;[3, ;[&#928;[2, &#928;[3,
-&#928;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 2], 1]]]]],
-;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0, &#8727;], ;[&#8727;,
-&#8709;]]]]], 0, 3]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3;\, (\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1));\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \} \mathbin{@} 0  = 3</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>206</TD><TD><A HREF="#42">42</A>, <A HREF="#72">72</A>, <A
 HREF="#74">74</A></TD><TD><A HREF="ax-shift_geq.html"
 TITLE="Rule shift_geq of the paper.">ax-shift_geq</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#4D8E00">80</SPAN></TD><TD><A NAME="206"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . 14</SPAN>
-&#8866; &#8593;[0, 1, 3, 4]</TD></TR>
+<SPAN CLASS=tex>\vdash {\uparrow}^{1}_{0 }\, 3 = 4</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>207</TD><TD><A HREF="#205">205</A>, <A
 HREF="#206">206</A></TD><TD><A HREF="ax-at_index.html"
 TITLE="Rule at_index of the paper.">ax-at_index</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#009317">103</SPAN></TD><TD><A NAME="207"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . 13</SPAN>
-&#8866; at[;[3, ;[&#928;[2, &#928;[3,
-&#928;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 2], 1]]]]],
-;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0, &#8727;], ;[&#8727;,
-&#8709;]]]]], 0, 4]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3;\, (\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1));\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}_{0 } = 4</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>208</TD><TD><A HREF="#207">207</A>, <A
 HREF="#45">45</A></TD><TD><A HREF="ax-synth_name.html"
 TITLE="Rule synth_name of the paper.">ax-synth_name</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008E83">129</SPAN></TD><TD><A NAME="208"></A>
 <SPAN CLASS=i>. . . . . . . . . . . 12</SPAN>
-&#8866; :&gt;[;[3, ;[&#928;[2, &#928;[3,
-&#928;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 2], 1]]]]],
-;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0, &#8727;], ;[&#8727;,
-&#8709;]]]]], 0, 4]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3;\, (\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1));\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, 0  \mathrel{\overset{\rightarrow}{:}} 4</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>209</TD><TD><A HREF="#44">44</A>, <A
 HREF="#208">208</A></TD><TD><A HREF="ax-check_family.html"
 TITLE="Rule check_family of the paper.">ax-check_family</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008D8C">131</SPAN></TD><TD><A NAME="209"></A>
 <SPAN CLASS=i>. . . . . . . . . . 11</SPAN>
-&#8866; &lt;:[;[3, ;[&#928;[2, &#928;[3,
-&#928;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 2], 1]]]]],
-;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0, &#8727;], ;[&#8727;,
-&#8709;]]]]], 0, 4]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3;\, (\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1));\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, 0  \mathrel{\overset{\leftarrow}{:}} 4</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>210</TD><TD><A HREF="#43">43</A></TD><TD><A
 HREF="ax-erase_name.html"
 TITLE="Rule erase_name of the paper.">ax-erase_name</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#009225">106</SPAN></TD><TD><A NAME="210"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . 13</SPAN>
-&#8866; erase[4, &#969;]</TD></TR>
+<SPAN CLASS=tex>\vdash \lvert 4\rvert = \omega </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>211</TD><TD><A HREF="#207">207</A>, <A
 HREF="#210">210</A></TD><TD><A HREF="ax-ar_name.html"
 TITLE="Rule ar_name of the paper.">ax-ar_name</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#009138">110</SPAN></TD><TD><A NAME="211"></A>
 <SPAN CLASS=i>. . . . . . . . . . . 12</SPAN>
-&#8866; ar[;[3, ;[&#928;[2, &#928;[3,
-&#928;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 2], 1]]]]],
-;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0, &#8727;], ;[&#8727;,
-&#8709;]]]]], 0, &#969;]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3;\, (\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1));\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, 0  \mathrel{::} \omega </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>212</TD><TD><A HREF="#43">43</A></TD><TD><A
 HREF="ax-geq_zero.html"
 TITLE="Rule geq_zero of the paper.">ax-geq_zero</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#8F7D00">55</SPAN></TD><TD><A NAME="212"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . 14</SPAN>
-&#8866; &#8805;[4, 0]</TD></TR>
+<SPAN CLASS=tex>\vdash 4 \geq 0 </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>213</TD><TD><A HREF="#212">212</A></TD><TD><A
 HREF="ax-sub_geq.html"
 TITLE="Rule sub_geq of the paper.">ax-sub_geq</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#2C9100">90</SPAN></TD><TD><A NAME="213"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . 13</SPAN>
-&#8866; sub[0, 0, 5, 4]</TD></TR>
+<SPAN CLASS=tex>\vdash [0  / 0 ]\, 5 = 4</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>214</TD><TD><A HREF="#72">72</A></TD><TD><A
 HREF="ax-geq_succ.html"
 TITLE="Rule geq_succ of the paper.">ax-geq_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#8C7E00">56</SPAN></TD><TD><A NAME="214"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . 17</SPAN>
-&#8866; &#8805;[4, 1]</TD></TR>
+<SPAN CLASS=tex>\vdash 4 \geq 1</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>215</TD><TD><A HREF="#214">214</A></TD><TD><A
 HREF="ax-sub_geq.html"
 TITLE="Rule sub_geq of the paper.">ax-sub_geq</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#2C9100">90</SPAN></TD><TD><A NAME="215"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . 16</SPAN>
-&#8866; sub[1, 0, 5, 4]</TD></TR>
+<SPAN CLASS=tex>\vdash [0  / 1]\, 5 = 4</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>216</TD><TD>&nbsp;</TD><TD><A HREF="ax-eq_name_zero.html"
 TITLE="Rule eq_name_zero of the paper.">ax-eq_name_zero</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#828100">59</SPAN></TD><TD><A NAME="216"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . . 18</SPAN>
-&#8866; =<sub>name</sub>[0, 0]</TD></TR>
+<SPAN CLASS=tex>\vdash 0  = 0 </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>217</TD><TD><A HREF="#216">216</A></TD><TD><A
 HREF="ax-eq_name_succ.html"
 TITLE="Rule eq_name_succ of the paper.">ax-eq_name_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#7F8200">60</SPAN></TD><TD><A NAME="217"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . 17</SPAN>
-&#8866; =<sub>name</sub>[1, 1]</TD></TR>
+<SPAN CLASS=tex>\vdash 1 = 1</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>218</TD><TD><A HREF="#2">2</A>, <A HREF="#31">31</A>, <A
 HREF="#33">33</A></TD><TD><A HREF="ax-shift_geq.html"
 TITLE="Rule shift_geq of the paper.">ax-shift_geq</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#4D8E00">80</SPAN></TD><TD><A NAME="218"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . 17</SPAN>
-&#8866; &#8593;[0, 1, 0, 1]</TD></TR>
+<SPAN CLASS=tex>\vdash {\uparrow}^{1}_{0 }\, 0  = 1</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>219</TD><TD><A HREF="#217">217</A>, <A
 HREF="#218">218</A></TD><TD><A HREF="ax-sub_eq.html"
 TITLE="Rule sub_eq of the paper.">ax-sub_eq</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#309100">89</SPAN></TD><TD><A NAME="219"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . 16</SPAN>
-&#8866; sub[1, 0, 1, 1]</TD></TR>
+<SPAN CLASS=tex>\vdash [0  / 1]\, 1 = 1</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>220</TD><TD><A HREF="#215">215</A>, <A
 HREF="#219">219</A></TD><TD><A HREF="ax-sub_app.html"
 TITLE="Rule sub_app of the paper.">ax-sub_app</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#259200">92</SPAN></TD><TD><A NAME="220"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . 15</SPAN>
-&#8866; sub[1, 0, &#183;[5, 1], &#183;[4,
-1]]</TD></TR>
+<SPAN CLASS=tex>\vdash [0  / 1]\, (5\, 1) = 4\, 1</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>221</TD><TD><A HREF="#214">214</A></TD><TD><A
 HREF="ax-geq_succ.html"
 TITLE="Rule geq_succ of the paper.">ax-geq_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#8C7E00">56</SPAN></TD><TD><A NAME="221"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . 17</SPAN>
-&#8866; &#8805;[5, 2]</TD></TR>
+<SPAN CLASS=tex>\vdash 5 \geq 2</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>222</TD><TD><A HREF="#221">221</A></TD><TD><A
 HREF="ax-sub_geq.html"
 TITLE="Rule sub_geq of the paper.">ax-sub_geq</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#2C9100">90</SPAN></TD><TD><A NAME="222"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . 16</SPAN>
-&#8866; sub[2, 0, 6, 5]</TD></TR>
+<SPAN CLASS=tex>\vdash [0  / 2]\, 6 = 5</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>223</TD><TD><A HREF="#162">162</A></TD><TD><A
 HREF="ax-sub_lt.html"
 TITLE="Rule sub_lt of the paper.">ax-sub_lt</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#299100">91</SPAN></TD><TD><A NAME="223"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . 16</SPAN>
-&#8866; sub[2, 0, 1, 1]</TD></TR>
+<SPAN CLASS=tex>\vdash [0  / 2]\, 1 = 1</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>224</TD><TD><A HREF="#222">222</A>, <A
 HREF="#223">223</A></TD><TD><A HREF="ax-sub_app.html"
 TITLE="Rule sub_app of the paper.">ax-sub_app</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#259200">92</SPAN></TD><TD><A NAME="224"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . 15</SPAN>
-&#8866; sub[2, 0, &#183;[6, 1],
-&#183;[5, 1]]</TD></TR>
+<SPAN CLASS=tex>\vdash [0  / 2]\, (6\, 1) = 5\, 1</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>225</TD><TD><A HREF="#220">220</A>, <A
 HREF="#224">224</A></TD><TD><A HREF="ax-sub_pi.html"
 TITLE="Rule sub_pi of the paper.">ax-sub_pi</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#1A9302">95</SPAN></TD><TD><A NAME="225"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . 14</SPAN>
-&#8866; sub[1, 0, &#928;[&#183;[5, 1],
-&#183;[6, 1]], &#928;[&#183;[4, 1],
-&#183;[5, 1]]]</TD></TR>
+<SPAN CLASS=tex>\vdash [0  / 1]\, (\Pi (5\, 1).\, 6\, 1) = \Pi (4\, 1).\, 5\, 1</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>226</TD><TD><A HREF="#158">158</A></TD><TD><A
 HREF="ax-geq_succ.html"
 TITLE="Rule geq_succ of the paper.">ax-geq_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#8C7E00">56</SPAN></TD><TD><A NAME="226"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . . 18</SPAN>
-&#8866; &#8805;[4, 2]</TD></TR>
+<SPAN CLASS=tex>\vdash 4 \geq 2</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>227</TD><TD><A HREF="#226">226</A></TD><TD><A
 HREF="ax-sub_geq.html"
 TITLE="Rule sub_geq of the paper.">ax-sub_geq</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#2C9100">90</SPAN></TD><TD><A NAME="227"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . 17</SPAN>
-&#8866; sub[2, 0, 5, 4]</TD></TR>
+<SPAN CLASS=tex>\vdash [0  / 2]\, 5 = 4</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>228</TD><TD><A HREF="#217">217</A></TD><TD><A
 HREF="ax-eq_name_succ.html"
 TITLE="Rule eq_name_succ of the paper.">ax-eq_name_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#7F8200">60</SPAN></TD><TD><A NAME="228"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . . 18</SPAN>
-&#8866; =<sub>name</sub>[2, 2]</TD></TR>
+<SPAN CLASS=tex>\vdash 2 = 2</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>229</TD><TD><A HREF="#2">2</A>, <A HREF="#31">31</A>, <A
 HREF="#34">34</A></TD><TD><A HREF="ax-shift_geq.html"
 TITLE="Rule shift_geq of the paper.">ax-shift_geq</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#4D8E00">80</SPAN></TD><TD><A NAME="229"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . . 18</SPAN>
-&#8866; &#8593;[0, 2, 0, 2]</TD></TR>
+<SPAN CLASS=tex>\vdash {\uparrow}^{2}_{0 }\, 0  = 2</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>230</TD><TD><A HREF="#228">228</A>, <A
 HREF="#229">229</A></TD><TD><A HREF="ax-sub_eq.html"
 TITLE="Rule sub_eq of the paper.">ax-sub_eq</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#309100">89</SPAN></TD><TD><A NAME="230"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . 17</SPAN>
-&#8866; sub[2, 0, 2, 2]</TD></TR>
+<SPAN CLASS=tex>\vdash [0  / 2]\, 2 = 2</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>231</TD><TD><A HREF="#227">227</A>, <A
 HREF="#230">230</A></TD><TD><A HREF="ax-sub_app.html"
 TITLE="Rule sub_app of the paper.">ax-sub_app</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#259200">92</SPAN></TD><TD><A NAME="231"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . 16</SPAN>
-&#8866; sub[2, 0, &#183;[5, 2],
-&#183;[4, 2]]</TD></TR>
+<SPAN CLASS=tex>\vdash [0  / 2]\, (5\, 2) = 4\, 2</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>232</TD><TD><A HREF="#231">231</A>, <A
 HREF="#223">223</A></TD><TD><A HREF="ax-sub_app.html"
 TITLE="Rule sub_app of the paper.">ax-sub_app</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#259200">92</SPAN></TD><TD><A NAME="232"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . 15</SPAN>
-&#8866; sub[2, 0, &#183;[&#183;[5, 2], 1],
-&#183;[&#183;[4, 2], 1]]</TD></TR>
+<SPAN CLASS=tex>\vdash [0  / 2]\, (5\, 2\, 1) = 4\, 2\, 1</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>233</TD><TD><A HREF="#222">222</A>, <A
 HREF="#232">232</A></TD><TD><A HREF="ax-sub_app.html"
 TITLE="Rule sub_app of the paper.">ax-sub_app</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#259200">92</SPAN></TD><TD><A NAME="233"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . 14</SPAN>
-&#8866; sub[2, 0, &#183;[6,
-&#183;[&#183;[5, 2], 1]], &#183;[5,
-&#183;[&#183;[4, 2], 1]]]</TD></TR>
+<SPAN CLASS=tex>\vdash [0  / 2]\, (6\, (5\, 2\, 1)) = 5\, (4\, 2\, 1)</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>234</TD><TD><A HREF="#225">225</A>, <A
 HREF="#233">233</A></TD><TD><A HREF="ax-sub_pi.html"
 TITLE="Rule sub_pi of the paper.">ax-sub_pi</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#1A9302">95</SPAN></TD><TD><A NAME="234"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . 13</SPAN>
-&#8866; sub[1, 0, &#928;[&#928;[&#183;[5, 1],
-&#183;[6, 1]], &#183;[6,
-&#183;[&#183;[5, 2], 1]]],
-&#928;[&#928;[&#183;[4, 1], &#183;[5, 1]],
-&#183;[5, &#183;[&#183;[4, 2],
-1]]]]</TD></TR>
+<SPAN CLASS=tex>\vdash [0  / 1]\, (\Pi (\Pi (5\, 1).\, 6\, 1).\, 6\, (5\, 2\, 1)) = \Pi (\Pi (4\, 1).\, 5\, 1).\, 5\, (4\, 2\, 1)</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>235</TD><TD><A HREF="#213">213</A>, <A
 HREF="#234">234</A></TD><TD><A HREF="ax-sub_pi.html"
 TITLE="Rule sub_pi of the paper.">ax-sub_pi</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#1A9302">95</SPAN></TD><TD><A NAME="235"></A>
 <SPAN CLASS=i>. . . . . . . . . . . 12</SPAN>
-&#8866; sub[0, 0, &#928;[5,
-&#928;[&#928;[&#183;[5, 1], &#183;[6,
-1]], &#183;[6, &#183;[&#183;[5, 2],
-1]]]], &#928;[4, &#928;[&#928;[&#183;[4, 1],
-&#183;[5, 1]], &#183;[5,
-&#183;[&#183;[4, 2], 1]]]]]</TD></TR>
+<SPAN CLASS=tex>\vdash [0  / 0 ]\, (\Pi 5.\, \Pi (\Pi (5\, 1).\, 6\, 1).\, 6\, (5\, 2\, 1)) = \Pi 4.\, \Pi (\Pi (4\, 1).\, 5\, 1).\, 5\, (4\, 2\, 1)</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>236</TD><TD><A HREF="#43">43</A></TD><TD><A
 HREF="ax-beta_prime_name.html"
 TITLE="Rule beta_prime_name of the paper.">ax-beta_prime_name</A>&nbsp;<SPAN
 CLASS=r STYLE="color:#009154">117</SPAN></TD><TD><A NAME="236"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . 13</SPAN>
-&#8866; &#946;&#8242;[4, 4]</TD></TR>
+<SPAN CLASS=tex>\vdash 4 \Downarrow 4</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>237</TD><TD><A HREF="#40">40</A></TD><TD><A
 HREF="ax-beta_prime_name.html"
 TITLE="Rule beta_prime_name of the paper.">ax-beta_prime_name</A>&nbsp;<SPAN
 CLASS=r STYLE="color:#009154">117</SPAN></TD><TD><A NAME="237"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . 16</SPAN>
-&#8866; &#946;&#8242;[1, 1]</TD></TR>
+<SPAN CLASS=tex>\vdash 1 \Downarrow 1</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>238</TD><TD><A HREF="#236">236</A>, <A HREF="#44">44</A>, <A
 HREF="#237">237</A></TD><TD><A HREF="ax-beta_prime_app_family.html"
 TITLE="Rule beta_prime_app_family of the paper.">ax-beta_prime_app_family</A>&nbsp;<SPAN
 CLASS=r STYLE="color:#00915C">119</SPAN></TD><TD><A NAME="238"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . 15</SPAN>
-&#8866; &#946;&#8242;[&#183;[4, 1], &#183;[4,
-1]]</TD></TR>
+<SPAN CLASS=tex>\vdash 4\, 1 \Downarrow 4\, 1</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>239</TD><TD><A HREF="#128">128</A>, <A HREF="#66">66</A>, <A
 HREF="#237">237</A></TD><TD><A HREF="ax-beta_prime_app_family.html"
 TITLE="Rule beta_prime_app_family of the paper.">ax-beta_prime_app_family</A>&nbsp;<SPAN
 CLASS=r STYLE="color:#00915C">119</SPAN></TD><TD><A NAME="239"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . 15</SPAN>
-&#8866; &#946;&#8242;[&#183;[5, 1], &#183;[5,
-1]]</TD></TR>
+<SPAN CLASS=tex>\vdash 5\, 1 \Downarrow 5\, 1</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>240</TD><TD><A HREF="#238">238</A>, <A
 HREF="#239">239</A></TD><TD><A HREF="ax-beta_prime_pi.html"
 TITLE="Rule beta_prime_pi of the paper.">ax-beta_prime_pi</A>&nbsp;<SPAN
 CLASS=r STYLE="color:#00906B">123</SPAN></TD><TD><A NAME="240"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . 14</SPAN>
-&#8866; &#946;&#8242;[&#928;[&#183;[4, 1],
-&#183;[5, 1]], &#928;[&#183;[4, 1],
-&#183;[5, 1]]]</TD></TR>
+<SPAN CLASS=tex>\vdash (\Pi (4\, 1).\, 5\, 1) \Downarrow \Pi (4\, 1).\, 5\, 1</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>241</TD><TD><A HREF="#41">41</A></TD><TD><A
 HREF="ax-beta_prime_name.html"
 TITLE="Rule beta_prime_name of the paper.">ax-beta_prime_name</A>&nbsp;<SPAN
 CLASS=r STYLE="color:#009154">117</SPAN></TD><TD><A NAME="241"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . . 17</SPAN>
-&#8866; &#946;&#8242;[2, 2]</TD></TR>
+<SPAN CLASS=tex>\vdash 2 \Downarrow 2</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>242</TD><TD><A HREF="#236">236</A>, <A HREF="#44">44</A>, <A
 HREF="#241">241</A></TD><TD><A HREF="ax-beta_prime_app_family.html"
 TITLE="Rule beta_prime_app_family of the paper.">ax-beta_prime_app_family</A>&nbsp;<SPAN
 CLASS=r STYLE="color:#00915C">119</SPAN></TD><TD><A NAME="242"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . 16</SPAN>
-&#8866; &#946;&#8242;[&#183;[4, 2], &#183;[4,
-2]]</TD></TR>
+<SPAN CLASS=tex>\vdash 4\, 2 \Downarrow 4\, 2</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>243</TD><TD><A HREF="#44">44</A>, <A
 HREF="#195">195</A></TD><TD><A HREF="ax-family_app.html"
 TITLE="Rule family_app of the paper.">ax-family_app</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#598C00">76</SPAN></TD><TD><A NAME="243"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . . 16</SPAN>
-&#8866; family[&#183;[4, 2]]</TD></TR>
+<SPAN CLASS=tex>\vdash 4\, 2\ \mathrm{family}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>244</TD><TD><A HREF="#242">242</A>, <A HREF="#243">243</A>,
 <A HREF="#237">237</A></TD><TD><A HREF="ax-beta_prime_app_family.html"
 TITLE="Rule beta_prime_app_family of the paper.">ax-beta_prime_app_family</A>&nbsp;<SPAN
 CLASS=r STYLE="color:#00915C">119</SPAN></TD><TD><A NAME="244"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . 15</SPAN>
-&#8866; &#946;&#8242;[&#183;[&#183;[4, 2], 1],
-&#183;[&#183;[4, 2], 1]]</TD></TR>
+<SPAN CLASS=tex>\vdash 4\, 2\, 1 \Downarrow 4\, 2\, 1</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>245</TD><TD><A HREF="#128">128</A>, <A HREF="#66">66</A>, <A
 HREF="#244">244</A></TD><TD><A HREF="ax-beta_prime_app_family.html"
 TITLE="Rule beta_prime_app_family of the paper.">ax-beta_prime_app_family</A>&nbsp;<SPAN
 CLASS=r STYLE="color:#00915C">119</SPAN></TD><TD><A NAME="245"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . 14</SPAN>
-&#8866; &#946;&#8242;[&#183;[5, &#183;[&#183;[4,
-2], 1]], &#183;[5, &#183;[&#183;[4,
-2], 1]]]</TD></TR>
+<SPAN CLASS=tex>\vdash 5\, (4\, 2\, 1) \Downarrow 5\, (4\, 2\, 1)</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>246</TD><TD><A HREF="#240">240</A>, <A
 HREF="#245">245</A></TD><TD><A HREF="ax-beta_prime_pi.html"
 TITLE="Rule beta_prime_pi of the paper.">ax-beta_prime_pi</A>&nbsp;<SPAN
 CLASS=r STYLE="color:#00906B">123</SPAN></TD><TD><A NAME="246"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . 13</SPAN>
-&#8866; &#946;&#8242;[&#928;[&#928;[&#183;[4, 1],
-&#183;[5, 1]], &#183;[5,
-&#183;[&#183;[4, 2], 1]]],
-&#928;[&#928;[&#183;[4, 1], &#183;[5, 1]],
-&#183;[5, &#183;[&#183;[4, 2],
-1]]]]</TD></TR>
+<SPAN CLASS=tex>\vdash (\Pi (\Pi (4\, 1).\, 5\, 1).\, 5\, (4\, 2\, 1)) \Downarrow \Pi (\Pi (4\, 1).\, 5\, 1).\, 5\, (4\, 2\, 1)</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>247</TD><TD><A HREF="#236">236</A>, <A
 HREF="#246">246</A></TD><TD><A HREF="ax-beta_prime_pi.html"
 TITLE="Rule beta_prime_pi of the paper.">ax-beta_prime_pi</A>&nbsp;<SPAN
 CLASS=r STYLE="color:#00906B">123</SPAN></TD><TD><A NAME="247"></A>
 <SPAN CLASS=i>. . . . . . . . . . . 12</SPAN>
-&#8866; &#946;&#8242;[&#928;[4, &#928;[&#928;[&#183;[4,
-1], &#183;[5, 1]], &#183;[5,
-&#183;[&#183;[4, 2], 1]]]], &#928;[4,
-&#928;[&#928;[&#183;[4, 1], &#183;[5, 1]],
-&#183;[5, &#183;[&#183;[4, 2],
-1]]]]]</TD></TR>
+<SPAN CLASS=tex>\vdash (\Pi 4.\, \Pi (\Pi (4\, 1).\, 5\, 1).\, 5\, (4\, 2\, 1)) \Downarrow \Pi 4.\, \Pi (\Pi (4\, 1).\, 5\, 1).\, 5\, (4\, 2\, 1)</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>248</TD><TD><A HREF="#211">211</A>, <A HREF="#235">235</A>,
 <A HREF="#247">247</A></TD><TD><A HREF="ax-subst.html"
 TITLE="Rule subst of the paper.">ax-subst</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008E7F">128</SPAN></TD><TD><A NAME="248"></A>
 <SPAN CLASS=i>. . . . . . . . . . 11</SPAN>
-&#8866; subst[;[3, ;[&#928;[2, &#928;[3,
-&#928;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 2], 1]]]]],
-;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0, &#8727;], ;[&#8727;,
-&#8709;]]]]], 0, &#928;[5,
-&#928;[&#928;[&#183;[5, 1], &#183;[6,
-1]], &#183;[6, &#183;[&#183;[5, 2],
-1]]]], &#928;[4, &#928;[&#928;[&#183;[4, 1],
-&#183;[5, 1]], &#183;[5,
-&#183;[&#183;[4, 2], 1]]]]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3;\, (\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1));\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, [0  / 0]\, (\Pi 5.\, \Pi (\Pi (5\, 1).\, 6\, 1).\, 6\, (5\, 2\, 1)) \rightsquigarrow \Pi 4.\, \Pi (\Pi (4\, 1).\, 5\, 1).\, 5\, (4\, 2\, 1)</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>249</TD><TD><A HREF="#204">204</A>, <A HREF="#209">209</A>,
 <A HREF="#248">248</A></TD><TD><A HREF="ax-synth_app.html"
 TITLE="Rule synth_app of the paper.">ax-synth_app</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008E87">130</SPAN></TD><TD><A NAME="249"></A>
 <SPAN CLASS=i>. . . . . . . . . 10</SPAN>
-&#8866; :&gt;[;[3, ;[&#928;[2, &#928;[3,
-&#928;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 2], 1]]]]],
-;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0, &#8727;], ;[&#8727;,
-&#8709;]]]]], &#183;[1, 0], &#928;[4,
-&#928;[&#928;[&#183;[4, 1], &#183;[5, 1]],
-&#183;[5, &#183;[&#183;[4, 2],
-1]]]]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3;\, (\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1));\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, 1\, 0  \mathrel{\overset{\rightarrow}{:}} \Pi 4.\, \Pi (\Pi (4\, 1).\, 5\, 1).\, 5\, (4\, 2\, 1)</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>250</TD><TD><A HREF="#72">72</A></TD><TD><A
 HREF="ax-sub_geq.html"
 TITLE="Rule sub_geq of the paper.">ax-sub_geq</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#2C9100">90</SPAN></TD><TD><A NAME="250"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . 14</SPAN>
-&#8866; sub[0, 0, 4, 3]</TD></TR>
+<SPAN CLASS=tex>\vdash [0  / 0 ]\, 4 = 3</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>251</TD><TD><A HREF="#31">31</A></TD><TD><A
 HREF="ax-sub_geq.html"
 TITLE="Rule sub_geq of the paper.">ax-sub_geq</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#2C9100">90</SPAN></TD><TD><A NAME="251"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . 14</SPAN>
-&#8866; sub[0, 0, 1, 0]</TD></TR>
+<SPAN CLASS=tex>\vdash [0  / 0 ]\, 1 = 0 </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>252</TD><TD><A HREF="#250">250</A>, <A
 HREF="#251">251</A></TD><TD><A HREF="ax-sub_app.html"
 TITLE="Rule sub_app of the paper.">ax-sub_app</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#259200">92</SPAN></TD><TD><A NAME="252"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . 13</SPAN>
-&#8866; sub[0, 0, &#183;[4, 1], &#183;[3, 0]]</TD></TR>
+<SPAN CLASS=tex>\vdash [0  / 0 ]\, (4\, 1) = 3\, 0 </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>253</TD><TD><A HREF="#252">252</A>, <A
 HREF="#220">220</A></TD><TD><A HREF="ax-sub_pi.html"
 TITLE="Rule sub_pi of the paper.">ax-sub_pi</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#1A9302">95</SPAN></TD><TD><A NAME="253"></A>
 <SPAN CLASS=i>. . . . . . . . . . . 12</SPAN>
-&#8866; sub[0, 0, &#928;[&#183;[4, 1], &#183;[5,
-1]], &#928;[&#183;[3, 0], &#183;[4, 1]]]</TD></TR>
+<SPAN CLASS=tex>\vdash [0  / 0 ]\, (\Pi (4\, 1).\, 5\, 1) = \Pi (3\, 0 ).\, 4\, 1</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>254</TD><TD><A HREF="#158">158</A></TD><TD><A
 HREF="ax-sub_geq.html"
 TITLE="Rule sub_geq of the paper.">ax-sub_geq</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#2C9100">90</SPAN></TD><TD><A NAME="254"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . 15</SPAN>
-&#8866; sub[1, 0, 4, 3]</TD></TR>
+<SPAN CLASS=tex>\vdash [0  / 1]\, 4 = 3</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>255</TD><TD><A HREF="#175">175</A></TD><TD><A
 HREF="ax-sub_geq.html"
 TITLE="Rule sub_geq of the paper.">ax-sub_geq</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#2C9100">90</SPAN></TD><TD><A NAME="255"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . . 15</SPAN>
-&#8866; sub[1, 0, 2, 1]</TD></TR>
+<SPAN CLASS=tex>\vdash [0  / 1]\, 2 = 1</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>256</TD><TD><A HREF="#254">254</A>, <A
 HREF="#255">255</A></TD><TD><A HREF="ax-sub_app.html"
 TITLE="Rule sub_app of the paper.">ax-sub_app</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#259200">92</SPAN></TD><TD><A NAME="256"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . 14</SPAN>
-&#8866; sub[1, 0, &#183;[4, 2], &#183;[3,
-1]]</TD></TR>
+<SPAN CLASS=tex>\vdash [0  / 1]\, (4\, 2) = 3\, 1</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>257</TD><TD><A HREF="#256">256</A>, <A
 HREF="#219">219</A></TD><TD><A HREF="ax-sub_app.html"
 TITLE="Rule sub_app of the paper.">ax-sub_app</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#259200">92</SPAN></TD><TD><A NAME="257"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . 13</SPAN>
-&#8866; sub[1, 0, &#183;[&#183;[4, 2], 1],
-&#183;[&#183;[3, 1], 1]]</TD></TR>
+<SPAN CLASS=tex>\vdash [0  / 1]\, (4\, 2\, 1) = 3\, 1\, 1</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>258</TD><TD><A HREF="#215">215</A>, <A
 HREF="#257">257</A></TD><TD><A HREF="ax-sub_app.html"
 TITLE="Rule sub_app of the paper.">ax-sub_app</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#259200">92</SPAN></TD><TD><A NAME="258"></A>
 <SPAN CLASS=i>. . . . . . . . . . . 12</SPAN>
-&#8866; sub[1, 0, &#183;[5, &#183;[&#183;[4,
-2], 1]], &#183;[4, &#183;[&#183;[3, 1],
-1]]]</TD></TR>
+<SPAN CLASS=tex>\vdash [0  / 1]\, (5\, (4\, 2\, 1)) = 4\, (3\, 1\, 1)</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>259</TD><TD><A HREF="#253">253</A>, <A
 HREF="#258">258</A></TD><TD><A HREF="ax-sub_pi.html"
 TITLE="Rule sub_pi of the paper.">ax-sub_pi</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#1A9302">95</SPAN></TD><TD><A NAME="259"></A>
 <SPAN CLASS=i>. . . . . . . . . . 11</SPAN>
-&#8866; sub[0, 0, &#928;[&#928;[&#183;[4, 1],
-&#183;[5, 1]], &#183;[5,
-&#183;[&#183;[4, 2], 1]]],
-&#928;[&#928;[&#183;[3, 0], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 1], 1]]]]</TD></TR>
+<SPAN CLASS=tex>\vdash [0  / 0 ]\, (\Pi (\Pi (4\, 1).\, 5\, 1).\, 5\, (4\, 2\, 1)) = \Pi (\Pi (3\, 0 ).\, 4\, 1).\, 4\, (3\, 1\, 1)</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>260</TD><TD><A HREF="#42">42</A></TD><TD><A
 HREF="ax-beta_prime_name.html"
 TITLE="Rule beta_prime_name of the paper.">ax-beta_prime_name</A>&nbsp;<SPAN
 CLASS=r STYLE="color:#009154">117</SPAN></TD><TD><A NAME="260"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . 14</SPAN>
-&#8866; &#946;&#8242;[3, 3]</TD></TR>
+<SPAN CLASS=tex>\vdash 3 \Downarrow 3</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>261</TD><TD><A HREF="#2">2</A></TD><TD><A
 HREF="ax-beta_prime_name.html"
 TITLE="Rule beta_prime_name of the paper.">ax-beta_prime_name</A>&nbsp;<SPAN
 CLASS=r STYLE="color:#009154">117</SPAN></TD><TD><A NAME="261"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . 14</SPAN>
-&#8866; &#946;&#8242;[0, 0]</TD></TR>
+<SPAN CLASS=tex>\vdash 0  \Downarrow 0 </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>262</TD><TD><A HREF="#260">260</A>, <A HREF="#149">149</A>,
 <A HREF="#261">261</A></TD><TD><A HREF="ax-beta_prime_app_family.html"
 TITLE="Rule beta_prime_app_family of the paper.">ax-beta_prime_app_family</A>&nbsp;<SPAN
 CLASS=r STYLE="color:#00915C">119</SPAN></TD><TD><A NAME="262"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . 13</SPAN>
-&#8866; &#946;&#8242;[&#183;[3, 0], &#183;[3, 0]]</TD></TR>
+<SPAN CLASS=tex>\vdash 3\, 0  \Downarrow 3\, 0 </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>263</TD><TD><A HREF="#262">262</A>, <A
 HREF="#238">238</A></TD><TD><A HREF="ax-beta_prime_pi.html"
 TITLE="Rule beta_prime_pi of the paper.">ax-beta_prime_pi</A>&nbsp;<SPAN
 CLASS=r STYLE="color:#00906B">123</SPAN></TD><TD><A NAME="263"></A>
 <SPAN CLASS=i>. . . . . . . . . . . 12</SPAN>
-&#8866; &#946;&#8242;[&#928;[&#183;[3, 0], &#183;[4,
-1]], &#928;[&#183;[3, 0], &#183;[4, 1]]]</TD></TR>
+<SPAN CLASS=tex>\vdash (\Pi (3\, 0 ).\, 4\, 1) \Downarrow \Pi (3\, 0 ).\, 4\, 1</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>264</TD><TD><A HREF="#260">260</A>, <A HREF="#149">149</A>,
 <A HREF="#237">237</A></TD><TD><A HREF="ax-beta_prime_app_family.html"
 TITLE="Rule beta_prime_app_family of the paper.">ax-beta_prime_app_family</A>&nbsp;<SPAN
 CLASS=r STYLE="color:#00915C">119</SPAN></TD><TD><A NAME="264"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . 14</SPAN>
-&#8866; &#946;&#8242;[&#183;[3, 1], &#183;[3,
-1]]</TD></TR>
+<SPAN CLASS=tex>\vdash 3\, 1 \Downarrow 3\, 1</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>265</TD><TD><A HREF="#149">149</A>, <A
 HREF="#189">189</A></TD><TD><A HREF="ax-family_app.html"
 TITLE="Rule family_app of the paper.">ax-family_app</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#598C00">76</SPAN></TD><TD><A NAME="265"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . 14</SPAN>
-&#8866; family[&#183;[3, 1]]</TD></TR>
+<SPAN CLASS=tex>\vdash 3\, 1\ \mathrm{family}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>266</TD><TD><A HREF="#264">264</A>, <A HREF="#265">265</A>,
 <A HREF="#237">237</A></TD><TD><A HREF="ax-beta_prime_app_family.html"
 TITLE="Rule beta_prime_app_family of the paper.">ax-beta_prime_app_family</A>&nbsp;<SPAN
 CLASS=r STYLE="color:#00915C">119</SPAN></TD><TD><A NAME="266"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . 13</SPAN>
-&#8866; &#946;&#8242;[&#183;[&#183;[3, 1], 1],
-&#183;[&#183;[3, 1], 1]]</TD></TR>
+<SPAN CLASS=tex>\vdash 3\, 1\, 1 \Downarrow 3\, 1\, 1</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>267</TD><TD><A HREF="#236">236</A>, <A HREF="#44">44</A>, <A
 HREF="#266">266</A></TD><TD><A HREF="ax-beta_prime_app_family.html"
 TITLE="Rule beta_prime_app_family of the paper.">ax-beta_prime_app_family</A>&nbsp;<SPAN
 CLASS=r STYLE="color:#00915C">119</SPAN></TD><TD><A NAME="267"></A>
 <SPAN CLASS=i>. . . . . . . . . . . 12</SPAN>
-&#8866; &#946;&#8242;[&#183;[4, &#183;[&#183;[3, 1],
-1]], &#183;[4, &#183;[&#183;[3, 1],
-1]]]</TD></TR>
+<SPAN CLASS=tex>\vdash 4\, (3\, 1\, 1) \Downarrow 4\, (3\, 1\, 1)</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>268</TD><TD><A HREF="#263">263</A>, <A
 HREF="#267">267</A></TD><TD><A HREF="ax-beta_prime_pi.html"
 TITLE="Rule beta_prime_pi of the paper.">ax-beta_prime_pi</A>&nbsp;<SPAN
 CLASS=r STYLE="color:#00906B">123</SPAN></TD><TD><A NAME="268"></A>
 <SPAN CLASS=i>. . . . . . . . . . 11</SPAN>
-&#8866; &#946;&#8242;[&#928;[&#928;[&#183;[3, 0],
-&#183;[4, 1]], &#183;[4, &#183;[&#183;[3,
-1], 1]]], &#928;[&#928;[&#183;[3, 0], &#183;[4,
-1]], &#183;[4, &#183;[&#183;[3, 1],
-1]]]]</TD></TR>
+<SPAN CLASS=tex>\vdash (\Pi (\Pi (3\, 0 ).\, 4\, 1).\, 4\, (3\, 1\, 1)) \Downarrow \Pi (\Pi (3\, 0 ).\, 4\, 1).\, 4\, (3\, 1\, 1)</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>269</TD><TD><A HREF="#211">211</A>, <A HREF="#259">259</A>,
 <A HREF="#268">268</A></TD><TD><A HREF="ax-subst.html"
 TITLE="Rule subst of the paper.">ax-subst</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008E7F">128</SPAN></TD><TD><A NAME="269"></A>
 <SPAN CLASS=i>. . . . . . . . . 10</SPAN>
-&#8866; subst[;[3, ;[&#928;[2, &#928;[3,
-&#928;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 2], 1]]]]],
-;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0, &#8727;], ;[&#8727;,
-&#8709;]]]]], 0, &#928;[&#928;[&#183;[4, 1],
-&#183;[5, 1]], &#183;[5,
-&#183;[&#183;[4, 2], 1]]],
-&#928;[&#928;[&#183;[3, 0], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 1], 1]]]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3;\, (\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1));\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, [0  / 0]\, (\Pi (\Pi (4\, 1).\, 5\, 1).\, 5\, (4\, 2\, 1)) \rightsquigarrow \Pi (\Pi (3\, 0 ).\, 4\, 1).\, 4\, (3\, 1\, 1)</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>270</TD><TD><A HREF="#249">249</A>, <A HREF="#209">209</A>,
 <A HREF="#269">269</A></TD><TD><A HREF="ax-synth_app.html"
 TITLE="Rule synth_app of the paper.">ax-synth_app</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008E87">130</SPAN></TD><TD><A NAME="270"></A>
 <SPAN CLASS=i>. . . . . . . . 9</SPAN>
-&#8866; :&gt;[;[3, ;[&#928;[2, &#928;[3,
-&#928;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 2], 1]]]]],
-;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0, &#8727;], ;[&#8727;,
-&#8709;]]]]], &#183;[&#183;[1, 0], 0], &#928;[&#928;[&#183;[3, 0],
-&#183;[4, 1]], &#183;[4, &#183;[&#183;[3,
-1], 1]]]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3;\, (\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1));\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, 1\, 0 \, 0  \mathrel{\overset{\rightarrow}{:}} \Pi (\Pi (3\, 0 ).\, 4\, 1).\, 4\, (3\, 1\, 1)</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>271</TD><TD><A HREF="#28">28</A></TD><TD><A
 HREF="ax-index_succ.html"
 TITLE="Rule index_succ of the paper.">ax-index_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#029314">102</SPAN></TD><TD><A NAME="271"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . . 14</SPAN>
-&#8866; index[;[&#928;[2, &#928;[3,
-&#928;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 2], 1]]]]],
-;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0, &#8727;], ;[&#8727;,
-&#8709;]]]], 2, &#8658;[0, &#8727;]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{(\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1));\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \} \mathbin{@} 2 = 0  \Rightarrow {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>272</TD><TD><A HREF="#271">271</A></TD><TD><A
 HREF="ax-index_succ.html"
 TITLE="Rule index_succ of the paper.">ax-index_succ</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#029314">102</SPAN></TD><TD><A NAME="272"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . 13</SPAN>
-&#8866; index[;[3, ;[&#928;[2, &#928;[3,
-&#928;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 2], 1]]]]],
-;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0, &#8727;], ;[&#8727;,
-&#8709;]]]]], 3, &#8658;[0, &#8727;]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3;\, (\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1));\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \} \mathbin{@} 3 = 0  \Rightarrow {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>273</TD><TD><A HREF="#272">272</A>, <A
 HREF="#38">38</A></TD><TD><A HREF="ax-at_index.html"
 TITLE="Rule at_index of the paper.">ax-at_index</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#009317">103</SPAN></TD><TD><A NAME="273"></A>
 <SPAN CLASS=i>. . . . . . . . . . . 12</SPAN>
-&#8866; at[;[3, ;[&#928;[2, &#928;[3,
-&#928;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 2], 1]]]]],
-;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0, &#8727;], ;[&#8727;,
-&#8709;]]]]], 3, &#8658;[4, &#8727;]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3;\, (\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1));\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}_{3} = 4 \Rightarrow {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>274</TD><TD><A HREF="#273">273</A>, <A
 HREF="#46">46</A></TD><TD><A HREF="ax-memb_name.html"
 TITLE="Rule memb_name of the paper.">ax-memb_name</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008C99">134</SPAN></TD><TD><A NAME="274"></A>
 <SPAN CLASS=i>. . . . . . . . . . 11</SPAN>
-&#8866; &#8712;[;[3, ;[&#928;[2, &#928;[3,
-&#928;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 2], 1]]]]],
-;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0, &#8727;], ;[&#8727;,
-&#8709;]]]]], 3, &#8658;[4, &#8727;]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3;\, (\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1));\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, 3 \in 4 \Rightarrow {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>275</TD><TD><A HREF="#274">274</A>, <A
 HREF="#209">209</A></TD><TD><A HREF="ax-memb_app.html"
 TITLE="Rule memb_app of the paper.">ax-memb_app</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008C9D">135</SPAN></TD><TD><A NAME="275"></A>
 <SPAN CLASS=i>. . . . . . . . . 10</SPAN>
-&#8866; &#8712;[;[3, ;[&#928;[2, &#928;[3,
-&#928;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 2], 1]]]]],
-;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0, &#8727;], ;[&#8727;,
-&#8709;]]]]], &#183;[3, 0], &#8727;]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3;\, (\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1));\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, 3\, 0  \in {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>276</TD><TD><A HREF="#44">44</A>, <A
 HREF="#189">189</A></TD><TD><A HREF="ax-family_app.html"
 TITLE="Rule family_app of the paper.">ax-family_app</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#598C00">76</SPAN></TD><TD><A NAME="276"></A>
 <SPAN CLASS=i>. . . . . . . . . . 11</SPAN>
-&#8866; family[&#183;[4, 1]]</TD></TR>
+<SPAN CLASS=tex>\vdash 4\, 1\ \mathrm{family}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>277</TD><TD>&nbsp;</TD><TD><A HREF="ax-index_zero.html"
 TITLE="Rule index_zero of the paper.">ax-index_zero</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#059311">101</SPAN></TD><TD><A NAME="277"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . 13</SPAN>
-&#8866; index[;[&#183;[3, 0], ;[3, ;[&#928;[2,
-&#928;[3, &#928;[&#928;[&#183;[3, 1],
-&#183;[4, 1]], &#183;[4, &#183;[&#183;[3,
-2], 1]]]]], ;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0,
-&#8727;], ;[&#8727;, &#8709;]]]]]], 0, &#183;[3, 0]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3\, 0 ;\, 3;\, (\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1));\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \} \mathbin{@} 0  = 3\, 0 </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>278</TD><TD><A HREF="#206">206</A>, <A
 HREF="#218">218</A></TD><TD><A HREF="ax-shift_app.html"
 TITLE="Rule shift_app of the paper.">ax-shift_app</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#478E00">82</SPAN></TD><TD><A NAME="278"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . 13</SPAN>
-&#8866; &#8593;[0, 1, &#183;[3, 0], &#183;[4,
-1]]</TD></TR>
+<SPAN CLASS=tex>\vdash {\uparrow}^{1}_{0 }\, 3\, 0  = 4\, 1</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>279</TD><TD><A HREF="#277">277</A>, <A
 HREF="#278">278</A></TD><TD><A HREF="ax-at_index.html"
 TITLE="Rule at_index of the paper.">ax-at_index</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#009317">103</SPAN></TD><TD><A NAME="279"></A>
 <SPAN CLASS=i>. . . . . . . . . . . 12</SPAN>
-&#8866; at[;[&#183;[3, 0], ;[3, ;[&#928;[2,
-&#928;[3, &#928;[&#928;[&#183;[3, 1],
-&#183;[4, 1]], &#183;[4, &#183;[&#183;[3,
-2], 1]]]]], ;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0,
-&#8727;], ;[&#8727;, &#8709;]]]]]], 0, &#183;[4, 1]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3\, 0 ;\, 3;\, (\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1));\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}_{0 } = 4\, 1</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>280</TD><TD><A HREF="#276">276</A></TD><TD><A
 HREF="ax-type_family.html"
 TITLE="Rule type_family of the paper.">ax-type_family</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#6F8700">68</SPAN></TD><TD><A NAME="280"></A>
 <SPAN CLASS=i>. . . . . . . . . . . 12</SPAN>
-&#8866; type[&#183;[4, 1]]</TD></TR>
+<SPAN CLASS=tex>\vdash 4\, 1\ \mathrm{type}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>281</TD><TD><A HREF="#279">279</A>, <A
 HREF="#280">280</A></TD><TD><A HREF="ax-synth_name.html"
 TITLE="Rule synth_name of the paper.">ax-synth_name</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008E83">129</SPAN></TD><TD><A NAME="281"></A>
 <SPAN CLASS=i>. . . . . . . . . . 11</SPAN>
-&#8866; :&gt;[;[&#183;[3, 0], ;[3, ;[&#928;[2,
-&#928;[3, &#928;[&#928;[&#183;[3, 1],
-&#183;[4, 1]], &#183;[4, &#183;[&#183;[3,
-2], 1]]]]], ;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0,
-&#8727;], ;[&#8727;, &#8709;]]]]]], 0, &#183;[4, 1]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3\, 0 ;\, 3;\, (\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1));\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, 0  \mathrel{\overset{\rightarrow}{:}} 4\, 1</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>282</TD><TD><A HREF="#276">276</A>, <A
 HREF="#281">281</A></TD><TD><A HREF="ax-check_family.html"
 TITLE="Rule check_family of the paper.">ax-check_family</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008D8C">131</SPAN></TD><TD><A NAME="282"></A>
 <SPAN CLASS=i>. . . . . . . . . 10</SPAN>
-&#8866; &lt;:[;[&#183;[3, 0], ;[3, ;[&#928;[2,
-&#928;[3, &#928;[&#928;[&#183;[3, 1],
-&#183;[4, 1]], &#183;[4, &#183;[&#183;[3,
-2], 1]]]]], ;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0,
-&#8727;], ;[&#8727;, &#8709;]]]]]], 0, &#183;[4, 1]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3\, 0 ;\, 3;\, (\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1));\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, 0  \mathrel{\overset{\leftarrow}{:}} 4\, 1</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>283</TD><TD><A HREF="#275">275</A>, <A
 HREF="#282">282</A></TD><TD><A HREF="ax-check_lam.html"
 TITLE="Rule check_lam of the paper.">ax-check_lam</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008D90">132</SPAN></TD><TD><A NAME="283"></A>
 <SPAN CLASS=i>. . . . . . . . 9</SPAN>
-&#8866; &lt;:[;[3, ;[&#928;[2, &#928;[3,
-&#928;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 2], 1]]]]],
-;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0, &#8727;], ;[&#8727;,
-&#8709;]]]]], &#955;[&#183;[3, 0], 0], &#928;[&#183;[3, 0],
-&#183;[4, 1]]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3;\, (\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1));\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, (\lambda (3\, 0 ).\, 0 ) \mathrel{\overset{\leftarrow}{:}} \Pi (3\, 0 ).\, 4\, 1</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>284</TD><TD><A HREF="#273">273</A>, <A
 HREF="#46">46</A></TD><TD><A HREF="ax-far_name.html"
 TITLE="Rule far_name of the paper.">ax-far_name</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#009144">113</SPAN></TD><TD><A NAME="284"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . 13</SPAN>
-&#8866; far[;[3, ;[&#928;[2, &#928;[3,
-&#928;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 2], 1]]]]],
-;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0, &#8727;], ;[&#8727;,
-&#8709;]]]]], 3, &#8608;[&#969;, &#969;]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3;\, (\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1));\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, 3 \mathrel{::_{\mathrm{fam}}} \omega  \twoheadrightarrow \omega </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>285</TD><TD><A HREF="#284">284</A>, <A
 HREF="#211">211</A></TD><TD><A HREF="ax-far_app.html"
 TITLE="Rule far_app of the paper.">ax-far_app</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#009148">114</SPAN></TD><TD><A NAME="285"></A>
 <SPAN CLASS=i>. . . . . . . . . . . 12</SPAN>
-&#8866; far[;[3, ;[&#928;[2, &#928;[3,
-&#928;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 2], 1]]]]],
-;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0, &#8727;], ;[&#8727;,
-&#8709;]]]]], &#183;[3, 0], &#969;]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3;\, (\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1));\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, 3\, 0  \mathrel{::_{\mathrm{fam}}} \omega </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>286</TD><TD><A HREF="#285">285</A></TD><TD><A
 HREF="ax-tar_family.html"
 TITLE="Rule tar_family of the paper.">ax-tar_family</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#00914C">115</SPAN></TD><TD><A NAME="286"></A>
 <SPAN CLASS=i>. . . . . . . . . . 11</SPAN>
-&#8866; tar[;[3, ;[&#928;[2, &#928;[3,
-&#928;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 2], 1]]]]],
-;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0, &#8727;], ;[&#8727;,
-&#8709;]]]]], &#183;[3, 0]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3;\, (\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1));\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, 3\, 0 \ \mathrm{valid}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>287</TD><TD><A HREF="#42">42</A></TD><TD><A
 HREF="ax-erase_name.html"
 TITLE="Rule erase_name of the paper.">ax-erase_name</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#009225">106</SPAN></TD><TD><A NAME="287"></A>
 <SPAN CLASS=i>. . . . . . . . . . . 12</SPAN>
-&#8866; erase[3, &#969;]</TD></TR>
+<SPAN CLASS=tex>\vdash \lvert 3\rvert = \omega </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>288</TD><TD><A HREF="#287">287</A></TD><TD><A
 HREF="ax-erase_app.html"
 TITLE="Rule erase_app of the paper.">ax-erase_app</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#00922A">107</SPAN></TD><TD><A NAME="288"></A>
 <SPAN CLASS=i>. . . . . . . . . . 11</SPAN>
-&#8866; erase[&#183;[3, 0], &#969;]</TD></TR>
+<SPAN CLASS=tex>\vdash \lvert 3\, 0 \rvert = \omega </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>289</TD><TD><A HREF="#210">210</A></TD><TD><A
 HREF="ax-erase_app.html"
 TITLE="Rule erase_app of the paper.">ax-erase_app</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#00922A">107</SPAN></TD><TD><A NAME="289"></A>
 <SPAN CLASS=i>. . . . . . . . . . . 12</SPAN>
-&#8866; erase[&#183;[4, 1], &#969;]</TD></TR>
+<SPAN CLASS=tex>\vdash \lvert 4\, 1\rvert = \omega </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>290</TD><TD><A HREF="#279">279</A>, <A
 HREF="#289">289</A></TD><TD><A HREF="ax-ar_name.html"
 TITLE="Rule ar_name of the paper.">ax-ar_name</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#009138">110</SPAN></TD><TD><A NAME="290"></A>
 <SPAN CLASS=i>. . . . . . . . . . 11</SPAN>
-&#8866; ar[;[&#183;[3, 0], ;[3, ;[&#928;[2,
-&#928;[3, &#928;[&#928;[&#183;[3, 1],
-&#183;[4, 1]], &#183;[4, &#183;[&#183;[3,
-2], 1]]]]], ;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0,
-&#8727;], ;[&#8727;, &#8709;]]]]]], 0, &#969;]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3\, 0 ;\, 3;\, (\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1));\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, 0  \mathrel{::} \omega </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>291</TD><TD><A HREF="#286">286</A>, <A HREF="#288">288</A>,
 <A HREF="#290">290</A></TD><TD><A HREF="ax-ar_lam.html"
 TITLE="Rule ar_lam of the paper.">ax-ar_lam</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#009140">112</SPAN></TD><TD><A NAME="291"></A>
 <SPAN CLASS=i>. . . . . . . . . 10</SPAN>
-&#8866; ar[;[3, ;[&#928;[2, &#928;[3,
-&#928;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 2], 1]]]]],
-;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0, &#8727;], ;[&#8727;,
-&#8709;]]]]], &#955;[&#183;[3, 0], 0], &#8608;[&#969;,
-&#969;]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3;\, (\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1));\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, (\lambda (3\, 0 ).\, 0 ) \mathrel{::} \omega  \twoheadrightarrow \omega </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>292</TD><TD><A HREF="#72">72</A></TD><TD><A
 HREF="ax-sub_geq.html"
 TITLE="Rule sub_geq of the paper.">ax-sub_geq</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#2C9100">90</SPAN></TD><TD><A NAME="292"></A>
 <SPAN CLASS=i>. . . . . . . . . . 11</SPAN>
-&#8866; sub[0, &#955;[&#183;[3, 0], 0], 4,
-3]</TD></TR>
+<SPAN CLASS=tex>\vdash [(\lambda (3\, 0 ).\, 0 ) / 0 ]\, 4 = 3</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>293</TD><TD><A HREF="#50">50</A></TD><TD><A
 HREF="ax-sub_geq.html"
 TITLE="Rule sub_geq of the paper.">ax-sub_geq</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#2C9100">90</SPAN></TD><TD><A NAME="293"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . 13</SPAN>
-&#8866; sub[0, &#955;[&#183;[3, 0], 0], 3, 2]</TD></TR>
+<SPAN CLASS=tex>\vdash [(\lambda (3\, 0 ).\, 0 ) / 0 ]\, 3 = 2</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>294</TD><TD><A HREF="#31">31</A></TD><TD><A
 HREF="ax-sub_geq.html"
 TITLE="Rule sub_geq of the paper.">ax-sub_geq</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#2C9100">90</SPAN></TD><TD><A NAME="294"></A>
 <SPAN CLASS=i>. . . . . . . . . . . . 13</SPAN>
-&#8866; sub[0, &#955;[&#183;[3, 0], 0], 1, 0]</TD></TR>
+<SPAN CLASS=tex>\vdash [(\lambda (3\, 0 ).\, 0 ) / 0 ]\, 1 = 0 </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>295</TD><TD><A HREF="#293">293</A>, <A
 HREF="#294">294</A></TD><TD><A HREF="ax-sub_app.html"
 TITLE="Rule sub_app of the paper.">ax-sub_app</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#259200">92</SPAN></TD><TD><A NAME="295"></A>
 <SPAN CLASS=i>. . . . . . . . . . . 12</SPAN>
-&#8866; sub[0, &#955;[&#183;[3, 0], 0], &#183;[3, 1],
-&#183;[2, 0]]</TD></TR>
+<SPAN CLASS=tex>\vdash [(\lambda (3\, 0 ).\, 0 ) / 0 ]\, (3\, 1) = 2\, 0 </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>296</TD><TD><A HREF="#295">295</A>, <A
 HREF="#294">294</A></TD><TD><A HREF="ax-sub_app.html"
 TITLE="Rule sub_app of the paper.">ax-sub_app</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#259200">92</SPAN></TD><TD><A NAME="296"></A>
 <SPAN CLASS=i>. . . . . . . . . . 11</SPAN>
-&#8866; sub[0, &#955;[&#183;[3, 0], 0], &#183;[&#183;[3,
-1], 1], &#183;[&#183;[2, 0], 0]]</TD></TR>
+<SPAN CLASS=tex>\vdash [(\lambda (3\, 0 ).\, 0 ) / 0 ]\, (3\, 1\, 1) = 2\, 0 \, 0 </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>297</TD><TD><A HREF="#292">292</A>, <A
 HREF="#296">296</A></TD><TD><A HREF="ax-sub_app.html"
 TITLE="Rule sub_app of the paper.">ax-sub_app</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#259200">92</SPAN></TD><TD><A NAME="297"></A>
 <SPAN CLASS=i>. . . . . . . . . 10</SPAN>
-&#8866; sub[0, &#955;[&#183;[3, 0], 0], &#183;[4,
-&#183;[&#183;[3, 1], 1]], &#183;[3,
-&#183;[&#183;[2, 0], 0]]]</TD></TR>
+<SPAN CLASS=tex>\vdash [(\lambda (3\, 0 ).\, 0 ) / 0 ]\, (4\, (3\, 1\, 1)) = 3\, (2\, 0 \, 0 )</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>298</TD><TD><A HREF="#241">241</A>, <A HREF="#150">150</A>,
 <A HREF="#261">261</A></TD><TD><A HREF="ax-beta_prime_app_family.html"
 TITLE="Rule beta_prime_app_family of the paper.">ax-beta_prime_app_family</A>&nbsp;<SPAN
 CLASS=r STYLE="color:#00915C">119</SPAN></TD><TD><A NAME="298"></A>
 <SPAN CLASS=i>. . . . . . . . . . . 12</SPAN>
-&#8866; &#946;&#8242;[&#183;[2, 0], &#183;[2, 0]]</TD></TR>
+<SPAN CLASS=tex>\vdash 2\, 0  \Downarrow 2\, 0 </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>299</TD><TD><A HREF="#298">298</A>, <A HREF="#152">152</A>,
 <A HREF="#261">261</A></TD><TD><A HREF="ax-beta_prime_app_family.html"
 TITLE="Rule beta_prime_app_family of the paper.">ax-beta_prime_app_family</A>&nbsp;<SPAN
 CLASS=r STYLE="color:#00915C">119</SPAN></TD><TD><A NAME="299"></A>
 <SPAN CLASS=i>. . . . . . . . . . 11</SPAN>
-&#8866; &#946;&#8242;[&#183;[&#183;[2, 0], 0], &#183;[&#183;[2, 0],
-0]]</TD></TR>
+<SPAN CLASS=tex>\vdash 2\, 0 \, 0  \Downarrow 2\, 0 \, 0 </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>300</TD><TD><A HREF="#260">260</A>, <A HREF="#149">149</A>,
 <A HREF="#299">299</A></TD><TD><A HREF="ax-beta_prime_app_family.html"
 TITLE="Rule beta_prime_app_family of the paper.">ax-beta_prime_app_family</A>&nbsp;<SPAN
 CLASS=r STYLE="color:#00915C">119</SPAN></TD><TD><A NAME="300"></A>
 <SPAN CLASS=i>. . . . . . . . . 10</SPAN>
-&#8866; &#946;&#8242;[&#183;[3, &#183;[&#183;[2, 0], 0]],
-&#183;[3, &#183;[&#183;[2, 0], 0]]]</TD></TR>
+<SPAN CLASS=tex>\vdash 3\, (2\, 0 \, 0 ) \Downarrow 3\, (2\, 0 \, 0 )</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>301</TD><TD><A HREF="#291">291</A>, <A HREF="#297">297</A>,
 <A HREF="#300">300</A></TD><TD><A HREF="ax-subst.html"
 TITLE="Rule subst of the paper.">ax-subst</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008E7F">128</SPAN></TD><TD><A NAME="301"></A>
 <SPAN CLASS=i>. . . . . . . . 9</SPAN>
-&#8866; subst[;[3, ;[&#928;[2, &#928;[3,
-&#928;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 2], 1]]]]],
-;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0, &#8727;], ;[&#8727;,
-&#8709;]]]]], &#955;[&#183;[3, 0], 0], &#183;[4,
-&#183;[&#183;[3, 1], 1]], &#183;[3,
-&#183;[&#183;[2, 0], 0]]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3;\, (\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1));\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, [(\lambda (3\, 0 ).\, 0 ) / 0]\, (4\, (3\, 1\, 1)) \rightsquigarrow 3\, (2\, 0 \, 0 )</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>302</TD><TD><A HREF="#270">270</A>, <A HREF="#283">283</A>,
 <A HREF="#301">301</A></TD><TD><A HREF="ax-synth_app.html"
 TITLE="Rule synth_app of the paper.">ax-synth_app</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008E87">130</SPAN></TD><TD><A NAME="302"></A>
 <SPAN CLASS=i>. . . . . . . 8</SPAN>
-&#8866; :&gt;[;[3, ;[&#928;[2, &#928;[3,
-&#928;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 2], 1]]]]],
-;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0, &#8727;], ;[&#8727;,
-&#8709;]]]]], &#183;[&#183;[&#183;[1, 0], 0], &#955;[&#183;[3, 0],
-0]], &#183;[3, &#183;[&#183;[2, 0], 0]]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3;\, (\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1));\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, 1\, 0 \, 0 \, (\lambda (3\, 0 ).\, 0 ) \mathrel{\overset{\rightarrow}{:}} 3\, (2\, 0 \, 0 )</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>303</TD><TD><A HREF="#155">155</A>, <A
 HREF="#302">302</A></TD><TD><A HREF="ax-check_family.html"
 TITLE="Rule check_family of the paper.">ax-check_family</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008D8C">131</SPAN></TD><TD><A NAME="303"></A>
 <SPAN CLASS=i>. . . . . . 7</SPAN>
-&#8866; &lt;:[;[3, ;[&#928;[2, &#928;[3,
-&#928;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 2], 1]]]]],
-;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0, &#8727;], ;[&#8727;,
-&#8709;]]]]], &#183;[&#183;[&#183;[1, 0], 0], &#955;[&#183;[3, 0],
-0]], &#183;[3, &#183;[&#183;[2, 0], 0]]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{3;\, (\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1));\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, 1\, 0 \, 0 \, (\lambda (3\, 0 ).\, 0 ) \mathrel{\overset{\leftarrow}{:}} 3\, (2\, 0 \, 0 )</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>304</TD><TD><A HREF="#148">148</A>, <A
 HREF="#303">303</A></TD><TD><A HREF="ax-check_lam.html"
 TITLE="Rule check_lam of the paper.">ax-check_lam</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008D90">132</SPAN></TD><TD><A NAME="304"></A>
 <SPAN CLASS=i>. . . . . 6</SPAN>
-&#8866; &lt;:[;[&#928;[2, &#928;[3,
-&#928;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 2], 1]]]]],
-;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0, &#8727;], ;[&#8727;,
-&#8709;]]]], &#955;[3, &#183;[&#183;[&#183;[1, 0], 0],
-&#955;[&#183;[3, 0], 0]]], &#928;[3, &#183;[3,
-&#183;[&#183;[2, 0], 0]]]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{(\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1));\, (\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, (\lambda 3.\, 1\, 0 \, 0 \, (\lambda (3\, 0 ).\, 0 )) \mathrel{\overset{\leftarrow}{:}} \Pi 3.\, 3\, (2\, 0 \, 0 )</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>305</TD><TD><A HREF="#145">145</A>, <A
 HREF="#304">304</A></TD><TD><A HREF="ax-check_lam.html"
 TITLE="Rule check_lam of the paper.">ax-check_lam</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008D90">132</SPAN></TD><TD><A NAME="305"></A>
 <SPAN CLASS=i>. . . . 5</SPAN>
-&#8866; &lt;:[;[&#928;[1, &#928;[2, 3]], ;[&#8658;[0,
-&#8727;], ;[&#8727;, &#8709;]]], &#955;[&#928;[2, &#928;[3,
-&#928;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 2], 1]]]]],
-&#955;[3, &#183;[&#183;[&#183;[1, 0], 0], &#955;[&#183;[3,
-0], 0]]]], &#928;[&#928;[2, &#928;[3,
-&#928;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 2], 1]]]]],
-&#928;[3, &#183;[3, &#183;[&#183;[2, 0],
-0]]]]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{(\Pi 1.\, \Pi 2.\, 3);\, 0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, (\lambda (\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1)).\, \lambda 3.\, 1\, 0 \, 0 \, (\lambda (3\, 0 ).\, 0 )) \mathrel{\overset{\leftarrow}{:}} \Pi (\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1)).\, \Pi 3.\, 3\, (2\, 0 \, 0 )</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>306</TD><TD><A HREF="#20">20</A>, <A
 HREF="#305">305</A></TD><TD><A HREF="ax-check_lam.html"
 TITLE="Rule check_lam of the paper.">ax-check_lam</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008D90">132</SPAN></TD><TD><A NAME="306"></A>
 <SPAN CLASS=i>. . . 4</SPAN>
-&#8866; &lt;:[;[&#8658;[0, &#8727;], ;[&#8727;, &#8709;]], &#955;[&#928;[1,
-&#928;[2, 3]], &#955;[&#928;[2, &#928;[3,
-&#928;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 2], 1]]]]],
-&#955;[3, &#183;[&#183;[&#183;[1, 0], 0], &#955;[&#183;[3,
-0], 0]]]]], &#928;[&#928;[1, &#928;[2, 3]],
-&#928;[&#928;[2, &#928;[3, &#928;[&#928;[&#183;[3,
-1], &#183;[4, 1]], &#183;[4,
-&#183;[&#183;[3, 2], 1]]]]], &#928;[3,
-&#183;[3, &#183;[&#183;[2, 0], 0]]]]]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{0  \Rightarrow {\ast} ;\, {\ast} ;\, \emptyset \}\, (\lambda (\Pi 1.\, \Pi 2.\, 3).\, \lambda (\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1)).\, \lambda 3.\, 1\, 0 \, 0 \, (\lambda (3\, 0 ).\, 0 )) \mathrel{\overset{\leftarrow}{:}} \Pi (\Pi 1.\, \Pi 2.\, 3).\, \Pi (\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1)).\, \Pi 3.\, 3\, (2\, 0 \, 0 )</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>307</TD><TD><A HREF="#5">5</A>, <A
 HREF="#306">306</A></TD><TD><A HREF="ax-check_tlam.html"
 TITLE="Rule check_tlam of the paper.">ax-check_tlam</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008D95">133</SPAN></TD><TD><A NAME="307"></A>
 <SPAN CLASS=i>. . 3</SPAN>
-&#8866; &lt;:[;[&#8727;, &#8709;], &#923;[&#8658;[0, &#8727;],
-&#955;[&#928;[1, &#928;[2, 3]], &#955;[&#928;[2,
-&#928;[3, &#928;[&#928;[&#183;[3, 1],
-&#183;[4, 1]], &#183;[4, &#183;[&#183;[3,
-2], 1]]]]], &#955;[3, &#183;[&#183;[&#183;[1, 0], 0],
-&#955;[&#183;[3, 0], 0]]]]]], &#8704;[&#8658;[0, &#8727;],
-&#928;[&#928;[1, &#928;[2, 3]], &#928;[&#928;[2,
-&#928;[3, &#928;[&#928;[&#183;[3, 1],
-&#183;[4, 1]], &#183;[4, &#183;[&#183;[3,
-2], 1]]]]], &#928;[3, &#183;[3,
-&#183;[&#183;[2, 0], 0]]]]]]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{{\ast} ;\, \emptyset \}\, (\Lambda (0  \Rightarrow {\ast} ).\, \lambda (\Pi 1.\, \Pi 2.\, 3).\, \lambda (\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1)).\, \lambda 3.\, 1\, 0 \, 0 \, (\lambda (3\, 0 ).\, 0 )) \mathrel{\overset{\leftarrow}{:}} \forall (0  \Rightarrow {\ast} ).\, \Pi (\Pi 1.\, \Pi 2.\, 3).\, \Pi (\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1)).\, \Pi 3.\, 3\, (2\, 0 \, 0 )</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>308</TD><TD><A HREF="#1">1</A>, <A
 HREF="#307">307</A></TD><TD><A HREF="ax-check_tlam.html"
 TITLE="Rule check_tlam of the paper.">ax-check_tlam</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008D95">133</SPAN></TD><TD><A NAME="308"></A>
 <SPAN CLASS=i>. 2</SPAN>
-&#8866; &lt;:[&#8709;, &#923;[&#8727;, &#923;[&#8658;[0, &#8727;],
-&#955;[&#928;[1, &#928;[2, 3]], &#955;[&#928;[2,
-&#928;[3, &#928;[&#928;[&#183;[3, 1],
-&#183;[4, 1]], &#183;[4, &#183;[&#183;[3,
-2], 1]]]]], &#955;[3, &#183;[&#183;[&#183;[1, 0], 0],
-&#955;[&#183;[3, 0], 0]]]]]]], &#8704;[&#8727;, &#8704;[&#8658;[0,
-&#8727;], &#928;[&#928;[1, &#928;[2, 3]],
-&#928;[&#928;[2, &#928;[3, &#928;[&#928;[&#183;[3,
-1], &#183;[4, 1]], &#183;[4,
-&#183;[&#183;[3, 2], 1]]]]], &#928;[3,
-&#183;[3, &#183;[&#183;[2, 0], 0]]]]]]]]</TD></TR>
+<SPAN CLASS=tex>\vdash \{\emptyset \}\, (\Lambda {\ast} .\, \Lambda (0  \Rightarrow {\ast} ).\, \lambda (\Pi 1.\, \Pi 2.\, 3).\, \lambda (\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1)).\, \lambda 3.\, 1\, 0 \, 0 \, (\lambda (3\, 0 ).\, 0 )) \mathrel{\overset{\leftarrow}{:}} \forall {\ast} .\, \forall (0  \Rightarrow {\ast} ).\, \Pi (\Pi 1.\, \Pi 2.\, 3).\, \Pi (\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1)).\, \Pi 3.\, 3\, (2\, 0 \, 0 )</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>309</TD><TD><A HREF="#308">308</A></TD><TD><A
 HREF="ax-proof.html" TITLE="Rule proof of the paper.">ax-proof</A>&nbsp;<SPAN
 CLASS=r STYLE="color:#008BA7">137</SPAN></TD><TD><A NAME="309"></A>
 <SPAN CLASS=i>1</SPAN>
-&#8866; :?[&#923;[&#8727;, &#923;[&#8658;[0, &#8727;], &#955;[&#928;[1,
-&#928;[2, 3]], &#955;[&#928;[2, &#928;[3,
-&#928;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 2], 1]]]]],
-&#955;[3, &#183;[&#183;[&#183;[1, 0], 0], &#955;[&#183;[3,
-0], 0]]]]]]], &#8704;[&#8727;, &#8704;[&#8658;[0, &#8727;], &#928;[&#928;[1,
-&#928;[2, 3]], &#928;[&#928;[2, &#928;[3,
-&#928;[&#928;[&#183;[3, 1], &#183;[4, 1]],
-&#183;[4, &#183;[&#183;[3, 2], 1]]]]],
-&#928;[3, &#183;[3, &#183;[&#183;[2, 0],
-0]]]]]]]]</TD></TR>
+<SPAN CLASS=tex>\vdash (\Lambda {\ast} .\, \Lambda (0  \Rightarrow {\ast} ).\, \lambda (\Pi 1.\, \Pi 2.\, 3).\, \lambda (\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1)).\, \lambda 3.\, 1\, 0 \, 0 \, (\lambda (3\, 0 ).\, 0 )) : \forall {\ast} .\, \forall (0  \Rightarrow {\ast} ).\, \Pi (\Pi 1.\, \Pi 2.\, 3).\, \Pi (\Pi 2.\, \Pi 3.\, \Pi (\Pi (3\, 1).\, 4\, 1).\, 4\, (3\, 2\, 1)).\, \Pi 3.\, 3\, (2\, 0 \, 0 )</SPAN></TD></TR>
 </TABLE></CENTER>
 <CENTER><TABLE CELLSPACING=5><TR><TD ALIGN=LEFT><FONT SIZE=-1><B>Colors of
 variables:</B> &nbsp; &nbsp;<span
 style="font-style: italic">variable</span></FONT></TD></TR>
 <TR><TD ALIGN=LEFT><FONT SIZE=-1><B>This proof depends on syntax axioms:</B> 
-&nbsp;&#8608;<A HREF="s.aarr.2.html">s.aarr.2</A>&nbsp;<SPAN CLASS=r
-STYLE="color:#FB0000">1</SPAN> &nbsp;&#8704;<A
+&nbsp;<SPAN CLASS=tex>{\twoheadrightarrow}</SPAN> <A HREF="s.aarr.2.html">s.aarr.2</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#FB0000">1</SPAN> &nbsp;<SPAN CLASS=tex>\forall</SPAN> <A
 HREF="s.all.2.html">s.all.2</A>&nbsp;<SPAN CLASS=r
-STYLE="color:#FA0200">3</SPAN> &nbsp;&#183;<A
+STYLE="color:#FA0200">3</SPAN> &nbsp;<SPAN CLASS=tex>{\cdot}</SPAN> <A
 HREF="s.app.2.html">s.app.2</A>&nbsp;<SPAN CLASS=r
-STYLE="color:#F90400">4</SPAN> &nbsp;;<A
+STYLE="color:#F90400">4</SPAN> &nbsp;<SPAN CLASS=tex>{;}</SPAN> <A
 HREF="s.cons.2.html">s.cons.2</A>&nbsp;<SPAN CLASS=r
-STYLE="color:#F21D00">14</SPAN> &nbsp;&#8709;<A
+STYLE="color:#F21D00">14</SPAN> &nbsp;<SPAN CLASS=tex>\emptyset</SPAN> <A
 HREF="s.empty.0.html">s.empty.0</A>&nbsp;<SPAN CLASS=r
-STYLE="color:#F02400">16</SPAN> &nbsp;&#8658;<A
+STYLE="color:#F02400">16</SPAN> &nbsp;<SPAN CLASS=tex>{\Rightarrow}</SPAN> <A
 HREF="s.karr.2.html">s.karr.2</A>&nbsp;<SPAN CLASS=r
-STYLE="color:#E04200">25</SPAN> &nbsp;&#955;<A
+STYLE="color:#E04200">25</SPAN> &nbsp;<SPAN CLASS=tex>\lambda</SPAN> <A
 HREF="s.lam.2.html">s.lam.2</A>&nbsp;<SPAN CLASS=r
-STYLE="color:#DC4800">27</SPAN> &nbsp;&#969;<A
+STYLE="color:#DC4800">27</SPAN> &nbsp;<SPAN CLASS=tex>\omega</SPAN> <A
 HREF="s.omega.0.html">s.omega.0</A>&nbsp;<SPAN CLASS=r
-STYLE="color:#C75B00">36</SPAN> &nbsp;&#928;<A
+STYLE="color:#C75B00">36</SPAN> &nbsp;<SPAN CLASS=tex>\Pi</SPAN> <A
 HREF="s.pi.2.html">s.pi.2</A>&nbsp;<SPAN CLASS=r
-STYLE="color:#C45D00">37</SPAN> &nbsp;&#8727;<A
+STYLE="color:#C45D00">37</SPAN> &nbsp;<SPAN CLASS=tex>{\ast}</SPAN> <A
 HREF="s.star.0.html">s.star.0</A>&nbsp;<SPAN CLASS=r
-STYLE="color:#B86600">41</SPAN> &nbsp;s<A
+STYLE="color:#B86600">41</SPAN> &nbsp;<SPAN CLASS=tex>\mathrm{s}</SPAN> <A
 HREF="s.succ.1.html">s.succ.1</A>&nbsp;<SPAN CLASS=r
-STYLE="color:#B06D00">44</SPAN> &nbsp;&#923;<A
+STYLE="color:#B06D00">44</SPAN> &nbsp;<SPAN CLASS=tex>\Lambda</SPAN> <A
 HREF="s.tlam.2.html">s.tlam.2</A>&nbsp;<SPAN CLASS=r
-STYLE="color:#A77200">47</SPAN> &nbsp;0<A
+STYLE="color:#A77200">47</SPAN> &nbsp;<SPAN CLASS=tex>0</SPAN> <A
 HREF="s.zero.0.html">s.zero.0</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#9F7700">50</SPAN></FONT></TD></TR>
 <TR><TD ALIGN=LEFT><FONT SIZE=-1><B>This proof depends on axioms:</B> &nbsp;<A

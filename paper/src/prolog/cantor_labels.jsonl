@@ -1,13 +1,13 @@
-{"ctx":"Gamma","kind":"check_lam","path": [],"subj":"lam(A, i) dots.c","tag":"bar","type":"tfun(A, S, F, i) tzok(\"IsPow\"(A, S)) -> tzok(\"IsFun\"(F)) -> tzok(not \"Onto\")"}
-{"ctx":"Gamma_(A)","kind":"check_lam","path": [2 ],"subj":"lam(S, i) dots.c","tag":"bar","type":"tfun(S, F, i) tzok(\"IsPow\"(A, S)) -> tzok(\"IsFun\"(F)) -> tzok(not \"Onto\")"}
-{"ctx":"Gamma_(S)","kind":"check_lam","path": [2, 2 ],"subj":"lam(F, i) dots.c","tag":"bar","type":"tfun(F, i) tzok(\"IsPow\"(A, S)) -> tzok(\"IsFun\"(F)) -> tzok(not \"Onto\")"}
-{"ctx":"Gamma_(F)","kind":"check_lam","path": [2, 2, 2 ],"subj":"lam(h_s, tzok(\"IsPow\"(A, S))) dots.c","tag":"bar","type":"tzok(\"IsPow\"(A, S)) -> tzok(\"IsFun\"(F)) -> tzok(not \"Onto\")"}
-{"ctx":"Gamma_(h_s)","kind":"check_lam","path": [2, 2, 2, 2 ],"subj":"lam(h_f, tzok(\"IsFun\"(F))) dots.c","tag":"bar","type":"tzok(\"IsFun\"(F)) -> tzok(not \"Onto\")"}
-{"ctx":"Gamma_(h_f)","kind":"check_family","path": [2, 2, 2, 2, 2 ],"subj":"cn(\"ok/⇒i\")(\"Onto\", bot, dots.c)","tag":"bar","type":"tzok(not \"Onto\")"}
+{"ctx":"Gamma","kind":"check_lam","path": [],"subj":"lam(A, i) dots.c","tag":"bar","type":"tfun(A, S, F, i) tzok(\"IsPow\"(A, S)) -> tzok(\"IsFun\"(F)) -> tzok(not \"Surj\")"}
+{"ctx":"Gamma_(A)","kind":"check_lam","path": [2 ],"subj":"lam(S, i) dots.c","tag":"bar","type":"tfun(S, F, i) tzok(\"IsPow\"(A, S)) -> tzok(\"IsFun\"(F)) -> tzok(not \"Surj\")"}
+{"ctx":"Gamma_(S)","kind":"check_lam","path": [2, 2 ],"subj":"lam(F, i) dots.c","tag":"bar","type":"tfun(F, i) tzok(\"IsPow\"(A, S)) -> tzok(\"IsFun\"(F)) -> tzok(not \"Surj\")"}
+{"ctx":"Gamma_(F)","kind":"check_lam","path": [2, 2, 2 ],"subj":"lam(h_s, tzok(\"IsPow\"(A, S))) dots.c","tag":"bar","type":"tzok(\"IsPow\"(A, S)) -> tzok(\"IsFun\"(F)) -> tzok(not \"Surj\")"}
+{"ctx":"Gamma_(h_s)","kind":"check_lam","path": [2, 2, 2, 2 ],"subj":"lam(h_f, tzok(\"IsFun\"(F))) dots.c","tag":"bar","type":"tzok(\"IsFun\"(F)) -> tzok(not \"Surj\")"}
+{"ctx":"Gamma_(h_f)","kind":"check_family","path": [2, 2, 2, 2, 2 ],"subj":"cn(\"ok/⇒i\")(\"Surj\", bot, dots.c)","tag":"bar","type":"tzok(not \"Surj\")"}
 {"ctx":"Gamma_(h_f)","kind":"synth","path": [2, 2, 2, 2, 2, 1, 1, 1 ],"subj":"cn(\"ok/⇒i\")","tag":"bar","type":"tfun(P, Q, o) (tzok(P) -> tzok(Q)) -> tzok(P => Q)"}
-{"ctx":"Gamma_(h_f)","kind":"synth","path": [2, 2, 2, 2, 2, 1, 1 ],"subj":"cn(\"ok/⇒i\")(\"Onto\")","tag":"bar","type":"tfun(P, o) (tzok(\"Onto\") -> tzok(P)) -> tzok(\"Onto\" => P)"}
-{"ctx":"Gamma_(h_f)","kind":"synth","path": [2, 2, 2, 2, 2, 1 ],"subj":"cn(\"ok/⇒i\")(\"Onto\", bot)","tag":"bar","type":"(tzok(\"Onto\") -> tzok(bot)) -> tzok(\"Onto\" => bot)"}
-{"ctx":"Gamma_(h_f)","kind":"check_lam","path": [2, 2, 2, 2, 2, 2 ],"subj":"lam(h_o, tzok(\"Onto\")) dots.c","tag":"bar","type":"tzok(\"Onto\") -> tzok(bot)"}
+{"ctx":"Gamma_(h_f)","kind":"synth","path": [2, 2, 2, 2, 2, 1, 1 ],"subj":"cn(\"ok/⇒i\")(\"Surj\")","tag":"bar","type":"tfun(P, o) (tzok(\"Surj\") -> tzok(P)) -> tzok(\"Surj\" => P)"}
+{"ctx":"Gamma_(h_f)","kind":"synth","path": [2, 2, 2, 2, 2, 1 ],"subj":"cn(\"ok/⇒i\")(\"Surj\", bot)","tag":"bar","type":"(tzok(\"Surj\") -> tzok(bot)) -> tzok(\"Surj\" => bot)"}
+{"ctx":"Gamma_(h_f)","kind":"check_lam","path": [2, 2, 2, 2, 2, 2 ],"subj":"lam(h_o, tzok(\"Surj\")) dots.c","tag":"bar","type":"tzok(\"Surj\") -> tzok(bot)"}
 {"ctx":"Gamma_(h_o)","kind":"check_family","path": [2, 2, 2, 2, 2, 2, 2 ],"subj":"cn(\"with-sep\")(bot, \"Fd\", A, lam(D, i) lam(h_d, tzok(\"Sep\")) \"Body\")","tag":"bar","type":"tzok(bot)"}
 {"ctx":"Gamma_(h_o)","kind":"synth","path": [2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1 ],"subj":"cn(\"with-sep\")","tag":"bar","type":"tfun(P, o) tfun(G, i -> o) tfun(x, i) (tfun(y, i) tzok(\"IsSep\"(lam(z, i) G(z), x, y)) -> tzok(P)) -> tzok(P)"}
 {"ctx":"Gamma_(h_o)","kind":"synth","path": [2, 2, 2, 2, 2, 2, 2, 1, 1, 1 ],"subj":"cn(\"with-sep\")(bot)","tag":"bar","type":"tfun(G, i -> o) tfun(x, i) (tfun(y, i) tzok(\"IsSep\"(lam(z, i) G(z), x, y)) -> tzok(bot)) -> tzok(bot)"}
@@ -25,10 +25,10 @@
 {"ctx":"Gamma_(h_d)","kind":"synth","path": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 1, 1 ],"subj":"cn(\"ok/⇒e\")(D in S, \"SigD\")","tag":"bar","type":"tzok(D in S => \"SigD\") -> tzok(D in S) -> tzok(\"SigD\")"}
 {"ctx":"Gamma_(h_d)","kind":"check_family","path": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 1, 2 ],"subj":"cn(\"apply-all\")(lam(x, i) x in S => (exists y . y in A and \"Ap\"(F, y, x)), D, h_o)","tag":"bar","type":"tzok(D in S => \"SigD\")"}
 {"ctx":"Gamma_(h_d)","kind":"synth","path": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 1, 2, 1, 1, 1 ],"subj":"cn(\"apply-all\")","tag":"bar","type":"tfun(G, i -> o) tfun(x, i) tzok(forall y . G(y)) -> tzok(G(x))"}
-{"ctx":"Gamma_(h_d)","kind":"synth","path": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 1, 2, 1, 1 ],"subj":"cn(\"apply-all\")(lam(x, i) x in S => (exists y . y in A and \"Ap\"(F, y, x)))","tag":"bar","type":"tfun(z, i) tzok(\"Onto\") -> tzok(z in S => (exists y . y in A and \"Ap\"(F, y, z)))"}
-{"ctx":"Gamma_(h_d)","kind":"synth","path": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 1, 2, 1 ],"subj":"cn(\"apply-all\")(lam(x, i) x in S => (exists y . y in A and \"Ap\"(F, y, x)), D)","tag":"bar","type":"tzok(\"Onto\") -> tzok(D in S => \"SigD\")"}
-{"ctx":"Gamma_(h_d)","kind":"check_family","path": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 1, 2, 2 ],"subj":"h_o","tag":"bar","type":"tzok(\"Onto\")"}
-{"ctx":"Gamma_(h_d)","kind":"synth","path": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 1, 2, 2 ],"subj":"h_o","tag":"bar","type":"tzok(\"Onto\")"}
+{"ctx":"Gamma_(h_d)","kind":"synth","path": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 1, 2, 1, 1 ],"subj":"cn(\"apply-all\")(lam(x, i) x in S => (exists y . y in A and \"Ap\"(F, y, x)))","tag":"bar","type":"tfun(z, i) tzok(\"Surj\") -> tzok(z in S => (exists y . y in A and \"Ap\"(F, y, z)))"}
+{"ctx":"Gamma_(h_d)","kind":"synth","path": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 1, 2, 1 ],"subj":"cn(\"apply-all\")(lam(x, i) x in S => (exists y . y in A and \"Ap\"(F, y, x)), D)","tag":"bar","type":"tzok(\"Surj\") -> tzok(D in S => \"SigD\")"}
+{"ctx":"Gamma_(h_d)","kind":"check_family","path": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 1, 2, 2 ],"subj":"h_o","tag":"bar","type":"tzok(\"Surj\")"}
+{"ctx":"Gamma_(h_d)","kind":"synth","path": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 1, 2, 2 ],"subj":"h_o","tag":"bar","type":"tzok(\"Surj\")"}
 {"ctx":"Gamma_(h_d)","kind":"synth","path": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 1, 2 ],"subj":"cn(\"apply-all\")(lam(x, i) x in S => (exists y . y in A and \"Ap\"(F, y, x)), D, h_o)","tag":"bar","type":"tzok(D in S => \"SigD\")"}
 {"ctx":"Gamma_(h_d)","kind":"synth","path": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 1 ],"subj":"cn(\"ok/⇒e\")(D in S, \"SigD\", dots.c)","tag":"bar","type":"tzok(D in S) -> tzok(\"SigD\")"}
 {"ctx":"Gamma_(h_d)","kind":"check_family","path": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 2 ],"subj":"cn(\"pow-intro\")(A, D, S, h_s, cn(\"sep⊆\")(A, D, \"Fd\", h_d))","tag":"bar","type":"tzok(D in S)"}
@@ -242,8 +242,8 @@
 {"ctx":"Gamma_(h_h)","kind":"synth","path": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2 ],"subj":"cn(\"ok/⇒e\")(X in D, bot, \"XnotD\", \"XinD\")","tag":"bar","type":"tzok(bot)"}
 {"ctx":"Gamma_(h_d)","kind":"synth","path": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2 ],"subj":"cn(\"any-elim\")(bot, lam(y, i) y in A and \"Ap\"(F, y, D), \"Hex\", dots.c)","tag":"bar","type":"tzok(bot)"}
 {"ctx":"Gamma_(h_o)","kind":"synth","path": [2, 2, 2, 2, 2, 2, 2 ],"subj":"cn(\"with-sep\")(bot, \"Fd\", A, dots.c)","tag":"bar","type":"tzok(bot)"}
-{"ctx":"Gamma_(h_f)","kind":"synth","path": [2, 2, 2, 2, 2 ],"subj":"cn(\"ok/⇒i\")(\"Onto\", bot, dots.c)","tag":"bar","type":"tzok(\"Onto\" => bot)"}
-{"ctx":"Gamma_(h_f)","path": [2, 2, 2, 2, 2, 1, 1, 2 ],"subj":"\"Onto\"","tag":"data","type":"o"}
+{"ctx":"Gamma_(h_f)","kind":"synth","path": [2, 2, 2, 2, 2 ],"subj":"cn(\"ok/⇒i\")(\"Surj\", bot, dots.c)","tag":"bar","type":"tzok(\"Surj\" => bot)"}
+{"ctx":"Gamma_(h_f)","path": [2, 2, 2, 2, 2, 1, 1, 2 ],"subj":"\"Surj\"","tag":"data","type":"o"}
 {"ctx":"Gamma_(h_f)","path": [2, 2, 2, 2, 2, 1, 2 ],"subj":"bot","tag":"data","type":"o"}
 {"ctx":"Gamma_(h_o)","path": [2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 2 ],"subj":"bot","tag":"data","type":"o"}
 {"ctx":"Gamma_(h_o)","path": [2, 2, 2, 2, 2, 2, 2, 1, 1, 2 ],"subj":"\"Fd\"","tag":"data","type":"i -> o"}

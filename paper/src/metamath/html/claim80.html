@@ -1,5 +1,4 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
-    "http://www.w3.org/TR/html4/loose.dtd">
+<!DOCTYPE html>
 <HTML LANG="EN-US">
 <HEAD>
 <META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
@@ -19,6 +18,8 @@ img { margin-bottom: -4px }
 
 <TITLE>claim80 - SELF in Metamath</TITLE>
 <LINK REL="shortcut icon" HREF="favicon.ico" TYPE="image/x-icon">
+<SCRIPT DEFER SRC="tex.js"></SCRIPT>
+<SCRIPT DEFER SRC="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js"></SCRIPT>
 </HEAD>
 <BODY BGCOLOR="#FFFFFF">
 <TABLE BORDER=0 CELLSPACING=0 CELLPADDING=0 WIDTH="100%">
@@ -74,7 +75,7 @@ SUMMARY="Assertion">
 <TR><TH>Ref
 </TH><TH>Expression</TH></TR>
 <TR ALIGN=LEFT><TD><FONT COLOR="#006633"><B>claim80</B></FONT></TD><TD>
-&#8866; &#8712;[;[&#8727;, &#8709;], 0, &#8727;]</TD></TR>
+<SPAN CLASS=tex>\vdash \{{\ast} ;\, \emptyset \}\, 0  \in {\ast} </SPAN></TD></TR>
 </TABLE></CENTER>
 
 
@@ -89,42 +90,42 @@ SUMMARY="Proof of theorem">
 TITLE="Rule index_zero of the paper.">ax-index_zero</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#059311">101</SPAN></TD><TD><A NAME="1"></A>
 <SPAN CLASS=i>. . 3</SPAN>
-&#8866; index[;[&#8727;, &#8709;], 0, &#8727;]</TD></TR>
+<SPAN CLASS=tex>\vdash \{{\ast} ;\, \emptyset \} \mathbin{@} 0  = {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>2</TD><TD>&nbsp;</TD><TD><A HREF="ax-shift_star.html"
 TITLE="Rule shift_star of the paper.">ax-shift_star</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#379000">87</SPAN></TD><TD><A NAME="2"></A>
 <SPAN CLASS=i>. . 3</SPAN>
-&#8866; &#8593;[0, 1, &#8727;, &#8727;]</TD></TR>
+<SPAN CLASS=tex>\vdash {\uparrow}^{1}_{0 }\, {\ast}  = {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>3</TD><TD><A HREF="#1">1</A>, <A HREF="#2">2</A></TD><TD><A
 HREF="ax-at_index.html"
 TITLE="Rule at_index of the paper.">ax-at_index</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#009317">103</SPAN></TD><TD><A NAME="3"></A>
 <SPAN CLASS=i>. 2</SPAN>
-&#8866; at[;[&#8727;, &#8709;], 0, &#8727;]</TD></TR>
+<SPAN CLASS=tex>\vdash \{{\ast} ;\, \emptyset \}_{0 } = {\ast} </SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>4</TD><TD>&nbsp;</TD><TD><A HREF="ax-kind_star.html"
 TITLE="Rule kind_star of the paper.">ax-kind_star</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#678900">71</SPAN></TD><TD><A NAME="4"></A>
 <SPAN CLASS=i>. 2</SPAN>
-&#8866; kind[&#8727;]</TD></TR>
+<SPAN CLASS=tex>\vdash {\ast} \ \mathrm{kind}</SPAN></TD></TR>
 <TR ALIGN=LEFT><TD>5</TD><TD><A HREF="#3">3</A>, <A HREF="#4">4</A></TD><TD><A
 HREF="ax-memb_name.html"
 TITLE="Rule memb_name of the paper.">ax-memb_name</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#008C99">134</SPAN></TD><TD><A NAME="5"></A>
 <SPAN CLASS=i>1</SPAN>
-&#8866; &#8712;[;[&#8727;, &#8709;], 0, &#8727;]</TD></TR>
+<SPAN CLASS=tex>\vdash \{{\ast} ;\, \emptyset \}\, 0  \in {\ast} </SPAN></TD></TR>
 </TABLE></CENTER>
 <CENTER><TABLE CELLSPACING=5><TR><TD ALIGN=LEFT><FONT SIZE=-1><B>Colors of
 variables:</B> &nbsp; &nbsp;<span
 style="font-style: italic">variable</span></FONT></TD></TR>
 <TR><TD ALIGN=LEFT><FONT SIZE=-1><B>This proof depends on syntax axioms:</B> 
-&nbsp;;<A HREF="s.cons.2.html">s.cons.2</A>&nbsp;<SPAN CLASS=r
-STYLE="color:#F21D00">14</SPAN> &nbsp;&#8709;<A
+&nbsp;<SPAN CLASS=tex>{;}</SPAN> <A HREF="s.cons.2.html">s.cons.2</A>&nbsp;<SPAN CLASS=r
+STYLE="color:#F21D00">14</SPAN> &nbsp;<SPAN CLASS=tex>\emptyset</SPAN> <A
 HREF="s.empty.0.html">s.empty.0</A>&nbsp;<SPAN CLASS=r
-STYLE="color:#F02400">16</SPAN> &nbsp;&#8727;<A
+STYLE="color:#F02400">16</SPAN> &nbsp;<SPAN CLASS=tex>{\ast}</SPAN> <A
 HREF="s.star.0.html">s.star.0</A>&nbsp;<SPAN CLASS=r
-STYLE="color:#B86600">41</SPAN> &nbsp;s<A
+STYLE="color:#B86600">41</SPAN> &nbsp;<SPAN CLASS=tex>\mathrm{s}</SPAN> <A
 HREF="s.succ.1.html">s.succ.1</A>&nbsp;<SPAN CLASS=r
-STYLE="color:#B06D00">44</SPAN> &nbsp;0<A
+STYLE="color:#B06D00">44</SPAN> &nbsp;<SPAN CLASS=tex>0</SPAN> <A
 HREF="s.zero.0.html">s.zero.0</A>&nbsp;<SPAN CLASS=r
 STYLE="color:#9F7700">50</SPAN></FONT></TD></TR>
 <TR><TD ALIGN=LEFT><FONT SIZE=-1><B>This proof depends on axioms:</B> &nbsp;<A

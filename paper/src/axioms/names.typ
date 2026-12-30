@@ -36,7 +36,7 @@ Read as a de Bruijn index, the name $s[s[0]]$, that is $2$, skips the two most r
 We require several operations on names.
 
 #definition[Addition][
-  The judgement $+[A, B, C]$ models the statement $A + B = C$. It is defined by the following rules:#footnote[The formalization of SELF in the Rocq prover @rocq, distributed with this paper, defines addition by recursion on the first argument instead of the second. The two relations coincide, and the formalization proves the corresponding inversion principles on the second argument.]
+  The judgement $+[A, B, C]$ models the statement $A + B = C$. It is defined by the following rules:#footnote[The formalization of SELF in the Rocq prover @rocq (@sec:code) defines addition by recursion on the first argument instead of the second. The two relations coincide, and the formalization proves the corresponding inversion principles on the second argument.]
   $
     group(
       rule(

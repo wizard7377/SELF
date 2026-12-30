@@ -3,7 +3,7 @@
 == Shifting and Substitution <sec:shifting>
 
 #note[Conventional notation][
-  From here to the end of @sec:axioms, each rule is followed, in grey, by the same rule in a conventional notation, for ease of reading; the prefix form remains the definition.
+  From here to the end of @sec:axioms, each rule is followed, in gray, by the same rule in a conventional notation, for ease of reading; the prefix form remains the definition.
   The conventional notation keeps $tack$ for the metalogic, and writes a context in braces, newest entry first as the prefix form does: ${S \; Gamma}$ is $cons[S, Gamma]$.
 
   #align(center, table(

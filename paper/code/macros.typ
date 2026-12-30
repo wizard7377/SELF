@@ -5,7 +5,12 @@
 #import "@preview/gentle-clues:1.3.1" as clue
 #import "@preview/ascii-ipa:2.2.0": xsampa
 #import "@preview/lovelace:0.3.1" as lovelace
-#import theoretic.presets.bar: *
+// The plain, amsthm-like style: bold heads, italic theorem bodies, upright definitions.
+#import theoretic.presets.basic: *
+// Numbered, unlike the preset's, so that a remark is cited by number like a theorem.
+#let remark = theorem.with(variant: "remark", supplement: "Remark", kind: "remark")
+// amsthm's open square, not the preset's filled one.
+#let proof = proof.with(suffix: sym.square.stroked)
 
 #import "@preview/cetz:0.5.3": canvas, draw, tree
 // A derivation as a cetz tree node: the conclusion, tagged with its rule's
@@ -96,8 +101,9 @@
 #let tnat = $bb(N)$
 
 
-// `tfun(X, T) U` is $Pi X : T . U$ and `tlam(X, K) Y` is $Lambda X : K . Y$.
+// `tfun(X, T) U` is $Pi X : T . U$, `lam(X, T) Y` is $lambda X : T . Y$ and `tlam(X, K) Y` is $Lambda X : K . Y$.
 #let tfun(..X, T) = X.pos().map(x => $Pi #x : #T . thin$).join()
+#let lam(..X, T) = X.pos().map(x => $lambda #x : #T . thin$).join()
 #let tlam(..X, T) = X.pos().map(x => $Lambda #x : #T . thin$).join()
 #let tzok = mono("ok")
 

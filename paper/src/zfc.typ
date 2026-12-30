@@ -2,7 +2,6 @@
 
 // Local notation for this section only.
 #let iff = $arrow.l.r.double$
-#let lam(x, T) = $lambda #x : #T . thin$
 #import "cantor.typ": cantor-trees, cantor-figure
 
 = Case Study: Zermelo–Fraenkel Set Theory <sec:zfc>
@@ -268,14 +267,14 @@ The rest of the development is divided into theorem modules.
 The `cardinality` module proves Cantor's theorem @jech2003[thm. 3.1]: no function maps a set onto its power set.
 Its main lemma is
 $
-  cn("cantor_raw") : tfun(A, S, F, i) tzok("IsPow"(A, S)) -> tzok("IsFun"(F)) -> tzok(not "Onto"),
+  cn("cantor_raw") : tfun(A, S, F, i) tzok("IsPow"(A, S)) -> tzok("IsFun"(F)) -> tzok(not "Surj"),
 $
-where $"Onto"$ is a name for $forall y . y in S => exists x . x in A and "Ap"(F, x, y)$, that $F$ maps $A$ onto $S$, and not the $delta$-definition $"Onto"$ of @tab:zf-defs.
+where $"Surj"$ is a name for $forall y . y in S => exists x . x in A and "Ap"(F, x, y)$, that $F$ maps $A$ onto $S$.
 The lemma $cn("cantor")$ states the same as one closed formula.
 
 The proof is Jech's.
 Its first two hypotheses are named $h_s : tzok("IsPow"(A, S))$ and $h_f : tzok("IsFun"(F))$.
-Assuming $h_o : tzok("Onto")$, separation gives the diagonal set $D$, with $h_d : tzok("Sep")$, where
+Assuming $h_o : tzok("Surj")$, separation gives the diagonal set $D$, with $h_d : tzok("Sep")$, where
 $
   "Fd" := lam(x, i) forall T_1 . "Ap"(F, x, T_1) => x in.not T_1 quad "and" quad "Sep" := "IsSep"("Fd", A, D),
 $
@@ -295,7 +294,7 @@ The ambient context was strengthened to the 25 entries that the proof and its ty
 The derivation has 36,878,083 bars, and the program finds and checks it from $epsilon$ in about seven minutes.
 Almost all of those bars derive side premises: names, shifting, lookup, arities and hereditary substitution.
 Only 245 are typing bars at a position of the proof term: 15 by $<:_lambda$, 52 by $<:_"family"$, 52 by $:>_tname$ and 126 by $:>_"app"$.
-The other typing bars check the 75 formulas that the proof passes as arguments, such as $"Onto"$ and $bot$ in $cn("ok/⇒i")("Onto", bot, dots.c)$.
+The other typing bars check the 75 formulas that the proof passes as arguments, such as $"Surj"$ and $bot$ in $cn("ok/⇒i")("Surj", bot, dots.c)$.
 
 @app:cantor draws those 245 bars in the conventional notation of @sec:axioms, with these abbreviations.
 - Variables are named rather than numbered. $Gamma_x$ is the ambient context extended by every binder of the proof in scope, $x$ the innermost; $Gamma_(h_f)$, for instance, is $Gamma$ extended by $A, S, F : i$, $h_s$ and $h_f$.

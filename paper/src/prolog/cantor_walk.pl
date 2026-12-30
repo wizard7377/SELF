@@ -17,7 +17,7 @@
 %
 % The labels come from walking the surface proof beside its core term: the
 % surface term still has the source's names, so a formula or sub-proof that
-% the source names (Onto, Fd, XnotD, ...) prints as that name.
+% the source names (Surj, Fd, XnotD, ...) prints as that name.
 
 :- use_module('../../../src/elab').
 :- use_module(library(json)).
@@ -200,7 +200,7 @@ pick(A, X) :-
 
 % --- named values: a source variable bound to a formula or a proof -----------
 proof_name(A, N) :- named(N, V), V == A, proof_valued(N).
-proof_valued(N) :- \+ memberchk(N, ['Onto', 'Fd', 'Sep', 'DX', 'SigD']).
+proof_valued(N) :- \+ memberchk(N, ['Surj', 'Fd', 'Sep', 'DX', 'SigD']).
 
 % --- Typst printing ------------------------------------------------------------
 % t(+Term, -String, -Prec, -Open): Open when the rightmost part is a binder.

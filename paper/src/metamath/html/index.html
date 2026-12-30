@@ -5,7 +5,7 @@
 h1,h2{font-weight:normal}code{font-size:95%}li{margin:.15em 0}</style>
 </head><body>
 <h1>SELF in Metamath</h1>
-<p>The rules of SELF, the Simplified Edinburgh Logical Framework, as a Metamath database: each rule is an axiom whose premises are its hypotheses, and each structure f[X<sub>1</sub>, &hellip;, X<sub>n</sub>] is built by one syntax axiom per constructor and arity. Statements are printed in the paper's prefix notation, with s[0], s[s[0]], &hellip; written as the numerals 1, 2, &hellip;, as in the paper; the database itself spells them out.</p>
+<p>The rules of SELF, the Simplified Edinburgh Logical Framework, as a Metamath database: each rule is an axiom whose premises are its hypotheses, and each structure f[X<sub>1</sub>, &hellip;, X<sub>n</sub>] is built by one syntax axiom per constructor and arity. The database states everything in the paper's prefix notation, with s[0], s[s[0]], &hellip; spelled out. The pages print each statement in the conventional notation of the paper's axioms section instead, with those as the numerals 1, 2, &hellip; and s[s[N]] as N + 2, and typeset it with MathJax, which the pages load from a CDN: offline, each shows as its TeX source.</p>
 <p>Every proof below is checked by Metamath's own verifier against those axioms alone. The <a href="mmtheorems.html">theorem list</a> has every statement in order.</p>
 <p>The paper: <a href="../../../main.pdf">main.pdf</a>. The database: <a href="../../../src/metamath/self.mm">self.mm</a>.</p>
 <h2>Basic ZF lemmas</h2>
